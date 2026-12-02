@@ -52,7 +52,6 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/giant-type-pass/moment.js">
 <link rel="modulepreload" href="assets/moments/iris-opens-late/moment.js">
 <script>document.documentElement.classList.add('sc-js');setTimeout(()=>document.documentElement.classList.add('sc-safe'),2500)</script>
 <!-- page CSS: the client's brand rules, and what sits inside the visuals -->
@@ -124,8 +123,6 @@
 
   /* the statement */
 
-  .gx-promise-photo { min-height: 560px; }
-  @media (max-width: 1023px) { .gx-promise-photo { min-height: 320px; } }
   /* the feature cards' windows: Groom-X's own screens */
   .cx-feat__head { justify-items: start; text-align: left; }
   .gx-thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px 14px; }
@@ -167,8 +164,11 @@
   .gx-ava { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 14px; flex: none; }
   .gx-logos { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s-4); margin-top: var(--s-8); align-items: center; }
   .gx-logos img { width: 100%; height: 96px; object-fit: contain; display: block; }
-  @media (min-width: 640px) and (max-width: 1023px) { .gx-logos { display: flex; flex-wrap: wrap; justify-content: center; } .gx-logos img { width: calc((100% - 3 * var(--s-4)) / 4); } }
-  @media (max-width: 639px) { .gx-quotes > figure:nth-child(3) { display: none; } .gx-quotes blockquote { font-size: 16px; } .gx-logos { margin-top: var(--s-6); } .gx-logos { display: flex; flex-wrap: wrap; justify-content: center; } .gx-logos img { width: calc((100% - 2 * var(--s-4)) / 3); height: 44px; } }
+  .gx-logos > a { display: block; border-radius: 12px; transition: translate .4s cubic-bezier(.16,1,.3,1), opacity .3s; }
+  .gx-logos > a:hover { translate: 0 -3px; }
+  .gx-logos > a:focus-visible { outline: 2px solid #9C4C97; outline-offset: 4px; }
+  @media (min-width: 640px) and (max-width: 1023px) { .gx-logos { display: flex; flex-wrap: wrap; justify-content: center; } .gx-logos > a { width: calc((100% - 3 * var(--s-4)) / 4); } }
+  @media (max-width: 639px) { .gx-quotes > figure:nth-child(3) { display: none; } .gx-quotes blockquote { font-size: 16px; } .gx-logos { margin-top: var(--s-6); } .gx-logos { display: flex; flex-wrap: wrap; justify-content: center; } .gx-logos > a { width: calc((100% - 2 * var(--s-4)) / 3); } .gx-logos img { height: 44px; } }
 
   .gx-contacts { list-style: none; margin: var(--s-5) 0 0; padding: 0; display: grid; gap: var(--s-4); }
   .gx-contacts li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: var(--s-3); align-items: center; }
@@ -212,9 +212,6 @@
   main > section.section > .wrap, footer.closing > .wrap { height: auto; }
   main > section.section > .wrap > .fill { flex: none; }
   main > section.section.g2 > .wrap { grid-template-rows: auto auto; row-gap: var(--s-8); }
-  #who-we-are .gx-promise-photo { height: 560px; aspect-ratio: auto; }
-  @media (max-width: 1023px) { #who-we-are .gx-promise-photo { height: 420px; } }
-  @media (max-width: 639px) { #who-we-are .gx-promise-photo { height: 320px; } }
   @media (max-width: 639px) { main > section.section.g2 > .wrap { row-gap: var(--s-6); } }
   /* ===== CLOSING THE COMMUNICATION GAP: iris opens on the brand's dark ground ===== */
   #numbers.gx-gap { --accent: #6fc6dc; color: #fff; isolation: isolate;
@@ -602,20 +599,13 @@
     .frag { font-size: 13px; } .gr-kpi b { font-size: 22px; }
   }
   /* ===== copy pass: company statements, Why Groom-X, numbers lead ===== */
-  .gx-company { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-8); padding-top: var(--s-7); border-top: 1px solid var(--line); }
-  .gx-company article { display: grid; align-content: start; gap: var(--s-3); }
-  .gx-company__n { font-size: 13px; font-weight: 600; letter-spacing: .04em; color: #9C4C97; }
-  .gx-company h3 { margin: 0; font-size: 22px; line-height: 1.25; letter-spacing: -.01em; }
-  .gx-company p { margin: 0; color: var(--muted); line-height: 1.6; }
-  .gx-who-card .gx-promise-card__img { aspect-ratio: 4 / 5; }
   .gx-num-lead { margin: var(--s-5) 0 var(--s-7); max-width: 52ch; color: var(--muted); font-size: var(--t-lead); line-height: 1.55; }
   #numbers h2 { margin: 0; }
   .gx-num-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6); }
   .gx-num-cta { margin-top: var(--s-7); }
   .gx-partners-h { margin: var(--s-8) 0 var(--s-5); font-size: 22px; }
   @media (max-width: 1023px) {
-    .gx-company { grid-template-columns: 1fr; gap: var(--s-6); }
-  }
+    }
   @media (max-width: 639px) { .gx-num-row { grid-template-columns: 1fr; } }
   /* ===== FOOTER: after tasteskill.dev's footer, in the Pet-X brand. The CTA's night (#0b0a16) carries on as the
      footer's ground; the name rises letter by letter out of a pink sunrise as the page reaches its end. ===== */
@@ -707,10 +697,10 @@
   .ba-slide.is-on .ba-bars i { transform: scaleY(1); transition-delay: calc(.7s + var(--k, 0) * .05s); }
   /* pinned on wide screens: the scene holds for three screens while the steps play */
   @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
-    #features.gx-ba.is-live { height: 400svh; }
-    #features.gx-ba.is-live > .ba-stage { position: sticky; top: 0; height: 100svh; padding: calc(var(--nav, 72px) + 16px) 24px 24px; overflow: clip; }
-    .is-live .ba-frame { margin-bottom: 40px; }
-    .is-live .ba-steps { padding-bottom: 72px; }
+    #features.gx-ba.is-live { height: calc(400svh - var(--nav, 72px) * 4); }
+    #features.gx-ba.is-live > .ba-stage { position: sticky; top: var(--nav, 72px); height: calc(100svh - var(--nav, 72px)); padding: 8px 24px; overflow: clip; }
+    .is-live .ba-frame { margin-bottom: 28px; }
+    .is-live .ba-steps { padding-bottom: 64px; }
     .is-live .ba-step { transition: transform .5s var(--b-ease); }
     .is-live .ba-title { color: var(--b-ink3); }
     .is-live .ba-step[data-on] .ba-title { color: var(--b-ink); }
@@ -833,40 +823,124 @@
     .gx-mosaic img:nth-child(3) { grid-column: 1 / -1; }
     .gx-mosaic img { border-radius: 10px; }
   }
-  /* the photograph's URL sits here so it resolves against the page, not the moment's stylesheet */
-  #who-we-are .mo-gt__type { padding-bottom: .16em; margin-bottom: -.16em; background-image: linear-gradient(var(--mo-tint), var(--mo-tint)), url("img/cat-shampoo-900.webp"); }
-  /* promise: the giant type with the style preview it promises beside it */
-  .gx-promise-head { display: grid; grid-template-columns: minmax(0, 1fr) clamp(150px, calc(28vw - 130px), 280px); gap: var(--s-6); align-items: start; }
-  .gx-promise-card { margin: 0; padding-top: .9vw; display: grid; gap: 0; }
-  @media (min-width: 1024px) and (max-width: 1279px) { #who-we-are .mo-gt__type { font-size: 10.4vw; } }
-  .gx-ba { position: relative; }
-  .gx-ba__tag { display: inline-block; margin-bottom: var(--s-2); padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .02em;
-    background: rgb(35 32 74 / .07); color: #23204A; }
-  .gx-ba__tag--after { background: rgb(21 139 81 / .12); color: #158B51; }
-  .gx-ba__ask { margin: 0; padding: 14px 16px; border-radius: 16px 16px 16px 4px; background: #f6f2f7; box-shadow: inset 0 0 0 1px rgb(35 32 74 / .06);
-    font-size: 14px; line-height: 1.5; color: #23204A; }
-  .gx-ba__by { display: block; margin-top: var(--s-2); font-size: 13px; line-height: 1.45; color: var(--muted); }
-  .gx-ba__link { display: grid; place-items: center; height: 40px; color: #9C4C97; }
-  .gx-ba__link svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .gx-promise-card__img { aspect-ratio: 1 / 1; overflow: hidden; border-radius: 18px; background: #f3eef4; box-shadow: 0 0 0 1px rgb(35 32 74 / .06), 0 30px 60px -30px rgb(48 25 56 / .45); }
-  .gx-promise-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  /* the instruction comes first, then the arrow, then the preview settles from a slight zoom */
+  /* WHO WE ARE: photo-band. The photograph is dimmed to 38% over the Pet-X night (client's ask) so the white statement
+     reads anywhere on it; it settles from a slight zoom and drifts a little with the scroll */
+  .gx-band { position: relative; isolation: isolate; overflow: hidden; min-height: min(640px, 80svh); display: grid; align-items: end;
+    margin-inline: 16px; border-radius: 28px; box-shadow: 0 40px 80px -48px rgb(35 32 74 / .55);
+    background: linear-gradient(135deg, #23204A, #301938); color: #fff; }
+  .gx-band__img { position: absolute; inset: -6% 0; z-index: -2; width: 100%; height: 112%; object-fit: cover; object-position: 50% 58%;
+    opacity: .38; }
+  @media (min-width: 1024px) {
+    .gx-band__img { left: auto; right: 0; width: 64%; object-position: 50% 55%;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%); mask-image: linear-gradient(90deg, transparent 0%, #000 38%); }
+  }
+  .gx-band::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(90deg, rgb(11 10 22 / .72) 0%, rgb(11 10 22 / .35) 55%, rgb(11 10 22 / 0) 100%), linear-gradient(0deg, rgb(11 10 22 / .55), rgb(11 10 22 / 0) 55%); }
+  .gx-band__wrap { padding-block: 96px 72px; }
+  .gx-band__text { display: grid; justify-items: start; gap: var(--s-5); max-width: 600px; }
+  .gx-band__text h2 { margin: 0; color: #fff; }
+  .gx-band__text p { margin: 0; font-size: 20px; line-height: 1.6; color: rgb(255 255 255 / .82); }
+  .gx-band__text .link { color: #fff; text-decoration-color: rgb(255 255 255 / .45); }
+  .gx-band__wrap { position: relative; z-index: 1; }
+  /* word-highlight (skill moment): the statement rests at half white and turns white word by word as it crosses the
+     middle of the screen, Groom-X in the Pet-X pink; it runs back on the way up */
+  .gx-band__text p .w { color: rgb(255 255 255 / var(--a, .38)); transition: color .25s linear; }
+  .gx-band__text p .w.is-key { color: color-mix(in oklab, #f2c4ea calc(var(--k, 0) * 100%), rgb(255 255 255 / .38)); }
+  .gx-band-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); padding-top: 56px; }
+  .gx-band-row article { display: grid; align-content: start; gap: var(--s-3); padding-top: 20px; border-top: 1px solid var(--line); }
+  .gx-band-row__n { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-bottom: 6px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff;
+    background: linear-gradient(90deg, #444798, #9C4C97); }
+  .gx-band-row h3 { margin: 0; font-size: 22px; line-height: 1.25; letter-spacing: -.01em; }
+  .gx-band-row p { margin: 0; color: var(--muted); line-height: 1.6; }
   @media (prefers-reduced-motion: no-preference) {
-    .gx-promise-card .gx-ba--before, .gx-promise-card .gx-ba__link, .gx-promise-card .gx-ba--after { opacity: 0; translate: 0 14px; transition: opacity .6s ease, translate .9s cubic-bezier(.16,1,.3,1); }
-    .gx-promise-card .gx-promise-card__img img { transform: scale(1.12); transition: transform 1.4s cubic-bezier(.16,1,.3,1) .5s; }
-    .gx-promise-card.is-in .gx-ba--before, .gx-promise-card.is-in .gx-ba__link, .gx-promise-card.is-in .gx-ba--after { opacity: 1; translate: 0 0; }
-    .gx-promise-card.is-in .gx-ba__link { transition-delay: .25s; }
-    .gx-promise-card.is-in .gx-ba--after { transition-delay: .45s; }
-    .gx-promise-card.is-in .gx-promise-card__img img { transform: scale(1); }
+    .gx-band__text > * { opacity: 0; translate: 0 20px; transition: opacity .8s ease, translate 1s cubic-bezier(.16,1,.3,1); }
+    .gx-band__text > :nth-child(2) { transition-delay: .1s; } .gx-band__text > :nth-child(3) { transition-delay: .2s; }
+    .gx-band.is-in .gx-band__text > * { opacity: 1; translate: 0 0; }
+    .gx-band-row [data-in] { opacity: 0; translate: 0 22px; transition: opacity .8s ease calc(var(--i) * 100ms), translate 1s cubic-bezier(.16,1,.3,1) calc(var(--i) * 100ms); }
+    .gx-band-row.is-in [data-in] { opacity: 1; translate: 0 0; }
+    /* picture-develops (skill moment, film look): the photograph comes up like a print in the developer tray, a faint grey
+       print first, its darks arriving before its light tones, then its colour, settling from a slight zoom, once */
+    .gx-band__img { opacity: 0; }
+    .gx-band.is-in .gx-band__img { animation: gx-develop 2.2s cubic-bezier(.22,.61,.36,1) .15s both; }
+    @keyframes gx-develop {
+      0%   { opacity: .1;  filter: grayscale(1) contrast(.45) brightness(1.7); scale: 1.1; }
+      45%  { opacity: .32; filter: grayscale(1) contrast(1.15) brightness(.95); }
+      100% { opacity: .38; filter: grayscale(0) contrast(1) brightness(1); scale: 1; }
+    }
+    /* a slow sheen passes once across the panel after the print has developed */
+    .gx-band::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+      background: linear-gradient(105deg, transparent 35%, rgb(242 196 234 / .14) 48%, rgb(255 255 255 / .06) 52%, transparent 65%); translate: -100% 0; }
+    .gx-band.is-in::before { animation: gx-sheen 2.4s cubic-bezier(.65,0,.35,1) 1.6s both; }
+    @keyframes gx-sheen { 0% { opacity: 1; translate: -100% 0; } 100% { opacity: 1; translate: 100% 0; } }
   }
   @media (max-width: 1023px) {
-    .gx-promise-head { grid-template-columns: 1fr; }
-    .gx-promise-card { grid-row: 2; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); align-items: center; padding-top: 0; margin-top: var(--s-6); }
-    .gx-ba__link svg { transform: rotate(-90deg); }
+    .gx-band { min-height: 560px; }
+    .gx-band__wrap { padding-block: 80px 48px; }
+    .gx-band__text p { font-size: 18px; }
+    .gx-band-row { grid-template-columns: 1fr; gap: var(--s-6); padding-top: 40px; }
   }
   @media (max-width: 639px) {
-    .gx-promise-card { grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); }
-    .gx-ba__ask { font-size: 13px; padding: 12px; }
+    .gx-band { min-height: 520px; margin-inline: 8px; border-radius: 20px; }
+    .gx-band__img { object-position: 55% 30%; }
+    .gx-band::after { background: linear-gradient(0deg, rgb(11 10 22 / .8) 10%, rgb(11 10 22 / .2) 75%); }
+  }
+  /* FAQ: the left column stays in place while the questions scroll past it (sticky, on the page's smooth scroll); the
+     question at the middle of the screen is in full ink and the others rest lighter; a bar under the heading counts
+     through the seven */
+  .gx-faq-prog { display: none; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .gx-faq-prog__n { color: #9C4C97; min-width: 2ch; }
+  .gx-faq-prog__bar { position: relative; flex: 0 1 220px; height: 3px; border-radius: 3px; background: rgb(35 32 74 / .1); overflow: hidden; }
+  .gx-faq-prog__bar i { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #444798, #9C4C97); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+  @media (min-width: 1024px) {
+    #faq .gx-faq-side { position: sticky; top: calc(var(--nav, 72px) + 40px); align-self: start; }
+    .gx-faq-prog { display: flex; }
+    #faq .faq__item { transition: opacity .45s ease; }
+    #faq .faq__item > * { transition: translate .6s cubic-bezier(.16,1,.3,1); }
+    #faq.is-tracking .faq__item { opacity: .42; }
+    #faq.is-tracking .faq__item.is-on { opacity: 1; }
+    #faq.is-tracking .faq__item.is-on > * { translate: 8px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { #faq.is-tracking .faq__item { opacity: 1; } #faq.is-tracking .faq__item > * { translate: none; } }
+  /* BOOKS: photo-chapters. Live: the section is 300svh, its stage sticky under the nav, and each chapter after the first
+     wipes up over the last (clip-path) while it settles from a slight zoom */
+  #books.bk { padding: 0; height: auto; }
+  .bk-pin { position: relative; }
+  .bk-stage { padding-block: var(--gx-pt) var(--gx-pb); }
+  .bk-wrap { display: flex; flex-direction: column; gap: 32px; height: 100%; }
+  .bk-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px; }
+  .bk-head h2 { margin: 0 0 12px; }
+  .bk-head p { margin: 0; max-width: 52ch; color: var(--muted); font-size: 18px; line-height: 1.6; }
+  .bk-frame { position: relative; display: grid; gap: 24px; }
+  .bk-ch { position: relative; overflow: hidden; border-radius: 28px; aspect-ratio: 16 / 7.4; background: #23204A; isolation: isolate; }
+  .bk-ch__bg { position: absolute; inset: -12%; z-index: -1; width: 124%; height: 124%; max-width: none; object-fit: cover; filter: blur(32px) saturate(1.25) brightness(.78); }
+  .bk-ch__book { position: absolute; right: 12%; top: 50%; height: 80%; aspect-ratio: 3 / 4; translate: 0 -50%; scale: var(--z, 1);
+    border-radius: 4px 10px 10px 4px; overflow: hidden; box-shadow: 0 2px 4px rgb(0 0 0 / .2), 0 40px 70px -30px rgb(0 0 0 / .65); }
+  .bk-ch__book img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bk-ch__book::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgb(0 0 0 / .22) 0, rgb(255 255 255 / .18) 2.5%, rgb(0 0 0 / .08) 4%, transparent 9%), linear-gradient(115deg, rgb(255 255 255 / .16), transparent 40%); }
+  .bk-ch__panel { position: absolute; left: 28px; bottom: 28px; width: min(420px, calc(100% - 56px)); display: grid; justify-items: start; gap: 8px; padding: 24px 26px; border-radius: 20px; background: #fff; }
+  .bk-ch__panel h3 { margin: 0; font-size: 22px; line-height: 1.25; letter-spacing: -.01em; }
+  .bk-ch__panel p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+  .bk-ch__panel .bk-ch__facts { font-size: 14px; } .bk-ch__facts b { color: var(--ink); font-weight: 600; }
+  .bk-ch__panel .link { margin-top: 6px; }
+  .bk-ch__n { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-bottom: 4px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; background: linear-gradient(90deg, #444798, #9C4C97); }
+  .bk-dots { display: none; }
+  #books.is-live .bk-pin { height: 300svh; }
+  #books.is-live .bk-stage { position: sticky; top: var(--nav, 72px); height: calc(100svh - var(--nav, 72px)); padding-block: 32px; }
+  #books.is-live .bk-frame { flex: 1 1 0; min-height: 0; display: block; }
+  #books.is-live .bk-ch { position: absolute; inset: 0; aspect-ratio: auto; z-index: var(--i); }
+  #books.is-live .bk-ch:not(:first-child) { clip-path: inset(var(--wipe, 100%) 0 0 0 round 28px); }
+  #books.is-live .bk-dots { position: absolute; z-index: 9; right: 24px; bottom: 24px; display: flex; gap: 6px; }
+  .bk-dots i { width: 8px; height: 8px; border-radius: 99px; background: rgb(255 255 255 / .4); transition: width .5s cubic-bezier(.16,1,.3,1), background .3s; }
+  .bk-dots i.on { width: 24px; background: #fff; }
+  @media (max-width: 767px) {
+    .bk-ch { aspect-ratio: 4 / 5; }
+    .bk-ch__book { right: 50%; top: 8%; height: 46%; translate: 50% 0; }
+    .bk-ch__panel { left: 16px; bottom: 16px; width: calc(100% - 32px); padding: 18px; }
+    .bk-ch__panel h3 { font-size: 19px; }
+    .bk-head p { font-size: 16px; }
+    #books.is-live .bk-stage { padding-block: 20px; }
+    #books.is-live .bk-head p { display: none; }
   }
   .gx-tab-short { display: none; }
   @media (max-width: 639px) { .gx-tab-long { display: none; } .gx-tab-short { display: inline; } }
@@ -878,7 +952,7 @@
      deal: hero centred (kept from the approved V1 direction), nav nav-mega (nav--tone), close close-word,
            footer footer-columns on footer--dark, rhythm dark-band, buttons pill (the client's gradient pills), mark: the client's logo
      scene: parts-lock-into-the-whole (#how, the page's one effect)
-     moments: giant-type-pass (#who-we-are), iris-opens-late (#numbers)
+     moments: iris-opens-late (#numbers)
      fx-pricing (#pricing) -->
 
 <header class="nav nav--tone">
@@ -888,12 +962,12 @@
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#top" aria-current="page">Home</a></div>
       <div class="nav__item"><a class="nav__link" href="https://petxusa.com/books/">Books</a></div>
-      <div class="nav__item"><a class="nav__link" href="#features">GroomX</a></div>
-      <div class="nav__item"><a class="nav__link" href="#who-we-are">About Us</a></div>
-      <div class="nav__item"><a class="nav__link" href="#contact">Contact Us</a></div>
+      <div class="nav__item"><a class="nav__link" href="https://petxusa.com/groomx/">GroomX</a></div>
+      <div class="nav__item"><a class="nav__link" href="https://petxusa.com/about-us/">About Us</a></div>
+      <div class="nav__item"><a class="nav__link" href="https://petxusa.com/contact-us/">Contact Us</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="http://app.groomx.net/auth/signup">Get Started</a>
+      <a class="btn btn--primary" href="https://petxusa.com/groomx/">Get Started</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -909,12 +983,12 @@
     <div class="gx-hero__top">
       <div class="gx-hero__glow" aria-hidden="true"><div class="gx-hero__sun"><div class="gx-hero__core"></div></div></div>
       <div class="gx-hero__copy">
-        <a class="gx-hero__pill" href="#features"><img src="img/petx-mark-64.png" width="26" height="26" alt=""><span><b>Groom-X</b><span class="gx-hero__more">: The First Check-In Assistant Tool for Pet Grooming</span></span><svg class="gx-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="gx-hero__pill" href="https://petxusa.com/groomx/"><img src="img/petx-mark-64.png" width="26" height="26" alt=""><span><b>Groom-X</b><span class="gx-hero__more">: The First Check-In Assistant Tool for Pet Grooming</span></span><svg class="gx-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <h1 id="hero-h"><span class="gx-line"><span class="gx-w"><span style="--w:0">Building</span></span> <span class="gx-w"><span style="--w:1">Connections,</span></span></span> <span class="gx-line"><span class="gx-w gx-accent"><span style="--w:2">One</span></span> <span class="gx-w gx-accent"><span style="--w:3">Pet</span></span> <span class="gx-w"><span style="--w:4">at</span></span> <span class="gx-w"><span style="--w:5">a</span></span> <span class="gx-w"><span style="--w:6">Time</span></span></span></h1>
         <p class="gx-hero__lead">Pet-X is perfect for all kinds of pet grooming businesses, from independent groomers and small shops to large grooming chains and franchises.</p>
         <div class="gx-hero__actions">
           <a class="btn btn--primary" href="#who-we-are">Get Started<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn gx-btn-light" href="#who-we-are">About Us<svg class="gx-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn gx-btn-light" href="https://petxusa.com/about-us/">About Us<svg class="gx-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
     </div>
@@ -931,24 +1005,24 @@
     </div>
   </section>
 
-  <!-- WHO WE ARE (moment: giant-type-pass): the company's statement at 12vw, the shampoo photograph passing through its letters;
-       the groomer photograph beside it, then the company's three commitments -->
-  <section class="section" id="who-we-are" data-moment="giant-type-pass" data-moment-opts='{"image": "img/cat-shampoo-900.webp", "travel": 60, "focusY": 58}' aria-labelledby="promise-h">
+  <!-- WHO WE ARE (skill: photo-band, product and service): the groomer photograph across the screen as the section's
+       layer, dimmed into the Pet-X night so the statement reads on it; the company's three commitments in a row below -->
+  <section class="section gx-band-sec" id="who-we-are" aria-labelledby="promise-h">
+    <div class="gx-band">
+      <img class="gx-band__img" src="img/who-pom-784.webp" width="748" height="598" alt="" loading="lazy">
+      <div class="wrap gx-band__wrap">
+        <div class="gx-band__text">
+          <h2 id="promise-h">Who We Are</h2>
+          <p>Pet-X Solutions was born by the passion and experience of our CEO and Technical Consultants to help pet professionals succeed and have happier and more loyal customers. Our main product, Groom-X, uses advanced technology to bridge the gap in communication between pet owners and pet groomers.</p>
+          <a class="link" href="https://petxusa.com/about-us/">About Us</a>
+        </div>
+      </div>
+    </div>
     <div class="wrap">
-      <div class="gx-promise-head">
-        <h2 class="mo-gt__type" id="promise-h">Who<br>We Are</h2>
-        <figure class="gx-promise-card gx-who-card">
-          <div class="gx-promise-card__img"><img src="img/who-groomer-640.webp" width="640" height="644" alt="A groomer drying a Pomeranian on the grooming table" loading="lazy"></div>
-        </figure>
-      </div>
-      <div class="mo-gt__row">
-        <p>Pet-X Solutions was born by the passion and experience of our CEO and Technical Consultants to help pet professionals succeed and have happier and more loyal customers. Our main product, Groom-X, uses advanced technology to bridge the gap in communication between pet owners and pet groomers.</p>
-        <a class="link" href="https://petxusa.com/about-us/">About Us</a>
-      </div>
-      <div class="gx-company">
-        <article><span class="gx-company__n">01</span><h3>Leaders in Pet Industry Technology</h3><p>Pet‑X Solutions is the creator of the world’s first Check-In Assistant application dedicated to the pet industry. Our smart, easy to use solutions, help pet professionals succeed and delight their customers. Partner with us to enhance your pet services and build stronger connections with your clients.</p></article>
-        <article><span class="gx-company__n">02</span><h3>Bringing the Pet Industry to the Next Level</h3><p>Pet‑X Solutions is committed to creating a world where pet professionals and pet owners connect easily. Our long-term vision is to make sure that every pet receives the best care, leading to healthier and happier lives. By updating grooming services with innovative technology, we aim to set new standards of quality and satisfaction in the industry.</p></article>
-        <article><span class="gx-company__n">03</span><h3>Serving the United States, Canada and Beyond</h3><p>Pet‑X Solutions’ tools are currently available across Canada, the United States, and its territories. We are excited to grow our reach to Europe and Latin America, bringing our innovative solutions to pet professionals worldwide.</p></article>
+      <div class="gx-band-row">
+        <article data-in style="--i:0"><span class="gx-band-row__n">01</span><h3>Leaders in Pet Industry Technology</h3><p>Pet‑X Solutions is the creator of the world’s first Check-In Assistant application dedicated to the pet industry. Our smart, easy to use solutions, help pet professionals succeed and delight their customers. Partner with us to enhance your pet services and build stronger connections with your clients.</p></article>
+        <article data-in style="--i:1"><span class="gx-band-row__n">02</span><h3>Bringing the Pet Industry to the Next Level</h3><p>Pet‑X Solutions is committed to creating a world where pet professionals and pet owners connect easily. Our long-term vision is to make sure that every pet receives the best care, leading to healthier and happier lives. By updating grooming services with innovative technology, we aim to set new standards of quality and satisfaction in the industry.</p></article>
+        <article data-in style="--i:2"><span class="gx-band-row__n">03</span><h3>Serving the United States, Canada and Beyond</h3><p>Pet‑X Solutions’ tools are currently available across Canada, the United States, and its territories. We are excited to grow our reach to Europe and Latin America, bringing our innovative solutions to pet professionals worldwide.</p></article>
       </div>
     </div>
   </section>
@@ -963,7 +1037,7 @@
         <h2 id="numbers-h">Closing the Communication Gap</h2>
         <p class="gx-gap__lead">Our first product Groom-X was born from years of observing the frustration caused by miscommunication between pet parents and pet professionals. Our founder saw how unclear expectations often led to dissatisfaction and negative reviews resulting in a loss of revenue.</p>
         <p class="gx-gap__body">The goal of Groom-X is to eliminate these challenges, creating a seamless and positive experience for both pet professionals and pet parents.</p>
-        <a class="btn btn--primary" href="http://app.groomx.net/auth/signup">Get Started<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <a class="btn btn--primary" href="https://petxusa.com/groomx/">Get Started<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <div class="gx-gap__visual">
         <div class="gx-gap__glow" aria-hidden="true"></div>
@@ -984,7 +1058,7 @@
       <div class="gx-feats__head">
         <span class="eyebrow" data-enter style="--enter-i:0"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.2 16.8 10.7 9.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m11.3 8.7 1.6-1.6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M15 1.6c.3 1.6 1.4 2.7 3 3-1.6.3-2.7 1.4-3 3-.3-1.6-1.4-2.7-3-3 1.6-.3 2.7-1.4 3-3z" fill="currentColor"/><path d="M6.5 2.8c.2.9.9 1.6 1.8 1.8-.9.2-1.6.9-1.8 1.8-.2-.9-.9-1.6-1.8-1.8.9-.2 1.6-.9 1.8-1.8z" fill="currentColor" opacity=".55"/></svg>Groom-X</span>
         <h2 id="why-h" data-enter style="--enter-i:1">Why Groom-X?</h2>
-        <a class="btn btn--primary" data-enter style="--enter-i:2" href="https://petxusa.com/groomx/#wait">Get Yours Now!<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <a class="btn btn--primary" data-enter style="--enter-i:2" href="https://petxusa.com/groomx/#pricing-table">Get Yours Now!<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
     </div>
     <div class="wrap feats">
@@ -1123,7 +1197,7 @@
           <p class="pg-for">Independent 1 Groomer operations<br>Approx. 5 grooms/day</p>
           <p class="pg-price"><span class="pg-sr" data-sr></span><span class="pg-odo" aria-hidden="true"><span class="pg-cur">$</span><span class="pg-col" data-c="i0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i2"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-dot">.</span><span class="pg-col" data-c="c0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="c1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span><span class="pg-per"><span class="pg-swap is-on" data-mode="m">/month</span><span class="pg-swap" data-mode="y">/year</span></span></p>
           <p class="pg-billed"><span class="pg-swap is-on" data-mode="m"><s>$45.99</s> +taxes, billed monthly</span><span class="pg-swap" data-mode="y"><s>$530.99</s> +taxes, billed yearly</span></p>
-          <a class="pg-btn" href="http://app.groomx.net/auth/signup">Get Started</a>
+          <a class="pg-btn" href="https://app.groomx.net/auth/signup">Get Started</a>
           <ul class="pg-list"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>80 Images/month</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>FREE Tool Maintenance Alerts (optional)</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>24/7 Support</li></ul>
         </article>
         <article class="pg-card is-featured" data-m="45.99" data-y="485.99">
@@ -1131,7 +1205,7 @@
           <p class="pg-for">Small Salons<br>Approx. 15 grooms/day</p>
           <p class="pg-price"><span class="pg-sr" data-sr></span><span class="pg-odo" aria-hidden="true"><span class="pg-cur">$</span><span class="pg-col" data-c="i0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i2"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-dot">.</span><span class="pg-col" data-c="c0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="c1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span><span class="pg-per"><span class="pg-swap is-on" data-mode="m">/month</span><span class="pg-swap" data-mode="y">/year</span></span></p>
           <p class="pg-billed"><span class="pg-swap is-on" data-mode="m"><s>$53.99</s> +taxes, billed monthly</span><span class="pg-swap" data-mode="y"><s>$573.99</s> +taxes, billed yearly</span></p>
-          <a class="pg-btn pg-btn--primary" href="http://app.groomx.net/auth/signup">Get Started</a>
+          <a class="pg-btn pg-btn--primary" href="https://app.groomx.net/auth/signup">Get Started</a>
           <ul class="pg-list"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>300 Images/month</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>FREE Tool Maintenance Alerts (optional)</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>24/7 Support</li></ul>
         </article>
         <article class="pg-card" data-m="49.99" data-y="529.99">
@@ -1139,7 +1213,7 @@
           <p class="pg-for">Small/Medium Salons<br>Approx. 25 grooms/day</p>
           <p class="pg-price"><span class="pg-sr" data-sr></span><span class="pg-odo" aria-hidden="true"><span class="pg-cur">$</span><span class="pg-col" data-c="i0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i2"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-dot">.</span><span class="pg-col" data-c="c0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="c1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span><span class="pg-per"><span class="pg-swap is-on" data-mode="m">/month</span><span class="pg-swap" data-mode="y">/year</span></span></p>
           <p class="pg-billed"><span class="pg-swap is-on" data-mode="m"><s>$59.99</s> +taxes, billed monthly</span><span class="pg-swap" data-mode="y"><s>$633.99</s> +taxes, billed yearly</span></p>
-          <a class="pg-btn" href="http://app.groomx.net/auth/signup">Get Started</a>
+          <a class="pg-btn" href="https://app.groomx.net/auth/signup">Get Started</a>
           <ul class="pg-list"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>500 Images/month</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>FREE Tool Maintenance Alerts (optional)</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>24/7 Support</li></ul>
         </article>
         <article class="pg-card" data-m="59.99" data-y="635.99">
@@ -1147,7 +1221,7 @@
           <p class="pg-for">Medium/Large Salons<br>Approx. 35 grooms/day</p>
           <p class="pg-price"><span class="pg-sr" data-sr></span><span class="pg-odo" aria-hidden="true"><span class="pg-cur">$</span><span class="pg-col" data-c="i0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i2"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-dot">.</span><span class="pg-col" data-c="c0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="c1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span><span class="pg-per"><span class="pg-swap is-on" data-mode="m">/month</span><span class="pg-swap" data-mode="y">/year</span></span></p>
           <p class="pg-billed"><span class="pg-swap is-on" data-mode="m"><s>$63.99</s> +taxes, billed monthly</span><span class="pg-swap" data-mode="y"><s>$675.99</s> +taxes, billed yearly</span></p>
-          <a class="pg-btn" href="http://app.groomx.net/auth/signup">Get Started</a>
+          <a class="pg-btn" href="https://app.groomx.net/auth/signup">Get Started</a>
           <ul class="pg-list"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>700 AI-images/month</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>FREE Tool Maintenance Alerts (optional)</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>24/7 Support</li></ul>
         </article>
         <article class="pg-card is-featured" data-m="65.99" data-y="698.99">
@@ -1155,7 +1229,7 @@
           <p class="pg-for">Large Salons<br>Approx. 50 grooms/day</p>
           <p class="pg-price"><span class="pg-sr" data-sr></span><span class="pg-odo" aria-hidden="true"><span class="pg-cur">$</span><span class="pg-col" data-c="i0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i2"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-dot">.</span><span class="pg-col" data-c="c0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="c1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span><span class="pg-per"><span class="pg-swap is-on" data-mode="m">/month</span><span class="pg-swap" data-mode="y">/year</span></span></p>
           <p class="pg-billed"><span class="pg-swap is-on" data-mode="m"><s>$69.99</s> +taxes, billed monthly</span><span class="pg-swap" data-mode="y"><s>$740.99</s> +taxes, billed yearly</span></p>
-          <a class="pg-btn pg-btn--primary" href="http://app.groomx.net/auth/signup">Get Started</a>
+          <a class="pg-btn pg-btn--primary" href="https://app.groomx.net/auth/signup">Get Started</a>
           <ul class="pg-list"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>1000 Images/month</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>FREE Tool Maintenance Alerts (optional)</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>24/7 Support</li></ul>
         </article>
         <article class="pg-card" data-m="69.99" data-y="740.99">
@@ -1163,13 +1237,68 @@
           <p class="pg-for">High Volume Salons opened 7 days<br>Approx. 50 grooms/day x7 days</p>
           <p class="pg-price"><span class="pg-sr" data-sr></span><span class="pg-odo" aria-hidden="true"><span class="pg-cur">$</span><span class="pg-col" data-c="i0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i2"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-dot">.</span><span class="pg-col" data-c="c0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="c1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span><span class="pg-per"><span class="pg-swap is-on" data-mode="m">/month</span><span class="pg-swap" data-mode="y">/year</span></span></p>
           <p class="pg-billed"><span class="pg-swap is-on" data-mode="m"><s>$75.99</s> +taxes, billed monthly</span><span class="pg-swap" data-mode="y"><s>$803.99</s> +taxes, billed yearly</span></p>
-          <a class="pg-btn" href="http://app.groomx.net/auth/signup">Get Started</a>
+          <a class="pg-btn" href="https://app.groomx.net/auth/signup">Get Started</a>
           <ul class="pg-list"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>1200 Images/month</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>FREE Tool Maintenance Alerts (optional)</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>24/7 Support</li></ul>
         </article>
       </div>
       <i class="pg-cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3.5 19 11l-6.2 1.6L9.6 19Z"/></svg></i>
     </div>
   </section>
+
+  <!-- BOOKS (skill moment: photo-chapters, product/service pages): the section holds on screen while one wide frame per book
+       is uncovered by the next from its foot upward, settling from a slight zoom; a panel on the lower left names that book.
+       The covers stand on a blurred, enlarged copy of themselves, since the books have no photographs of their own.
+       Not live (reduced motion, screens under 600px tall): the three frames stack, each with its panel. -->
+  <section class="section bk" id="books" aria-labelledby="books-h">
+    <div class="bk-pin">
+      <div class="bk-stage">
+        <div class="wrap bk-wrap">
+          <div class="bk-head">
+            <div><h2 id="books-h">Choose Your Groom-X Book</h2>
+            <p>Professional visual grooming references designed to make client consultations clearer, faster, and easier.</p></div>
+            <a class="link" href="https://petxusa.com/books/">All books</a>
+          </div>
+          <div class="bk-frame">
+          <article class="bk-ch" style="--i:0" aria-labelledby="bk-t0">
+            <img class="bk-ch__bg" src="img/book-groomx-360.webp" alt="" width="360" height="460" loading="lazy">
+            <div class="bk-ch__book"><img src="img/book-groomx-720.webp" srcset="img/book-groomx-360.webp 360w, img/book-groomx-720.webp 720w" sizes="(min-width: 1024px) 360px, 60vw" width="720" height="932" alt="The Groom-X Book cover" loading="lazy"></div>
+            <div class="bk-ch__panel">
+              <span class="bk-ch__n">01</span>
+              <h3 id="bk-t0">The Groom-X Book</h3>
+              <p>The Visual Reference for Better Grooming Communication</p>
+              <p class="bk-ch__facts">90 pages · 60+ breeds · Print · Ebook · from <b>$46.99</b></p>
+              <a class="link" href="https://petxusa.com/groomx-book/">View Book</a>
+            </div>
+          </article>
+          <article class="bk-ch" style="--i:1" aria-labelledby="bk-t1">
+            <img class="bk-ch__bg" src="img/book-cat-360.webp" alt="" width="360" height="460" loading="lazy">
+            <div class="bk-ch__book"><img src="img/book-cat-720.webp" srcset="img/book-cat-360.webp 360w, img/book-cat-720.webp 720w" sizes="(min-width: 1024px) 360px, 60vw" width="720" height="1080" alt="Groom-X Book Cat Edition cover" loading="lazy"></div>
+            <div class="bk-ch__panel">
+              <span class="bk-ch__n">02</span>
+              <h3 id="bk-t1">Groom-X Book – Cat Edition</h3>
+              <p>The Visual Guide to Better Grooming Communication</p>
+              <p class="bk-ch__facts">50 pages · 24 cat breeds · Print · Ebook · from <b>$30.99</b></p>
+              <a class="link" href="https://petxusa.com/groomx-book-cat-edition/">View Book</a>
+            </div>
+          </article>
+          <article class="bk-ch" style="--i:2" aria-labelledby="bk-t2">
+            <img class="bk-ch__bg" src="img/book-puppy-360.webp" alt="" width="360" height="460" loading="lazy">
+            <div class="bk-ch__book"><img src="img/book-puppy-720.webp" srcset="img/book-puppy-360.webp 360w, img/book-puppy-720.webp 720w" sizes="(min-width: 1024px) 360px, 60vw" width="720" height="1011" alt="The Puppy Cut cover" loading="lazy"></div>
+            <div class="bk-ch__panel">
+              <span class="bk-ch__n">03</span>
+              <h3 id="bk-t2">The Puppy Cut</h3>
+              <p>A Groomer's Guide: Groomer-Client Communication</p>
+              <p class="bk-ch__facts">Print · Ebook · from <b>$49.99</b></p>
+              <a class="link" href="https://petxusa.com/puppy-cut/">View Book</a>
+            </div>
+          </article>
+            <div class="bk-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 
   <!-- REVIEWS: the client's three published reviews as a stack of cards on the near-black brand ground; the front card's
        quote mark pops, then it swipes off to the left and the stack steps forward. Pauses on hover and focus. -->
@@ -1185,13 +1314,13 @@
       <div class="rv-foot"><span class="rv-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
       <h3 class="gx-partners-h">Our Partners</h3>
       <div class="gx-logos" role="list" aria-label="Our Partners">
-        <img width="400" height="400" role="listitem" src="img/TDG-Logo-Transparent-1-400x400-1.webp" alt="The Dog Gurus" loading="lazy">
-        <img width="150" height="150" role="listitem" src="img/Untitled-3.png" alt="The Ambitious Groomer" loading="lazy">
-        <img width="150" height="150" role="listitem" src="img/Untitled-3.1.png" alt="Snapt Pet Gear" loading="lazy">
-        <img width="150" height="150" role="listitem" src="img/Untitled-3.2.png" alt="Diamond in the Ruff" loading="lazy">
-        <img width="150" height="150" role="listitem" src="img/Untitled-3.3.png" alt="Cosmos Bathing Systems" loading="lazy">
-        <img width="150" height="150" role="listitem" src="img/Untitled-3.4.png" alt="T.E.S." loading="lazy">
-        <img width="150" height="150" role="listitem" src="img/Untitled-3.5.png" alt="Pretty Paws Academy" loading="lazy">
+        <a role="listitem" href="https://thedoggurus.com/" target="_blank" rel="noopener"><img width="400" height="400" src="img/TDG-Logo-Transparent-1-400x400-1.webp" alt="The Dog Gurus" loading="lazy"></a>
+        <a role="listitem" href="https://www.theambitiousgroomer.com/" target="_blank" rel="noopener"><img width="150" height="150" src="img/Untitled-3.png" alt="The Ambitious Groomer" loading="lazy"></a>
+        <a role="listitem" href="https://snaptgear.com/" target="_blank" rel="noopener"><img width="150" height="150" src="img/Untitled-3.1.png" alt="Snapt Pet Gear" loading="lazy"></a>
+        <a role="listitem" href="https://diamondintheruff.my.canva.site/" target="_blank" rel="noopener"><img width="150" height="150" src="img/Untitled-3.2.png" alt="Diamond in the Ruff" loading="lazy"></a>
+        <a role="listitem" href="https://www.cosmosbathingsystems.com/" target="_blank" rel="noopener"><img width="150" height="150" src="img/Untitled-3.3.png" alt="Cosmos Bathing Systems" loading="lazy"></a>
+        <a role="listitem" href="https://www.facebook.com/enrichmentstylist/" target="_blank" rel="noopener"><img width="150" height="150" src="img/Untitled-3.4.png" alt="T.E.S." loading="lazy"></a>
+        <a role="listitem" href="https://prettypawsacademy.com/" target="_blank" rel="noopener"><img width="150" height="150" src="img/Untitled-3.5.png" alt="Pretty Paws Academy" loading="lazy"></a>
       </div>
     </div>
   </section>
@@ -1201,8 +1330,9 @@
   <section class="section" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="grid">
-        <div class="span-5 stack-4">
+        <div class="span-5 stack-4 gx-faq-side">
           <h2 id="faq-h">Frequently Asked Questions (FAQs)</h2>
+          <div class="gx-faq-prog" aria-hidden="true"><span class="gx-faq-prog__n">01</span><span class="gx-faq-prog__bar"><i></i></span><span class="gx-faq-prog__of">07</span></div>
           <p><a class="btn btn--primary" href="https://petxusa.com/contact-us/">Contact Us</a></p>
           <ul class="gx-contacts">
             <li><img loading="lazy" class="ic" src="assets/icons/ui-headset.svg" alt="" width="24" height="24"><span><b>24/7 support</b>Through our virtual agent</span></li>
@@ -1646,13 +1776,72 @@
   mode();
 })();
 
-// promise: the style preview settles from a slight zoom as it comes on screen
+// who we are: the band's words rise and the photograph develops as the panel comes on screen, the commitments follow;
+// the statement lights up word by word with the scroll
 (() => {
-  const card = document.querySelector('.gx-promise-card');
-  if (!card) return;
-  if (!('IntersectionObserver' in window)) { card.classList.add('is-in'); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { card.classList.add('is-in'); io.disconnect(); } }), { threshold: 0.35 });
-  io.observe(card);
+  const band = document.querySelector('.gx-band'), row = document.querySelector('.gx-band-row');
+  if (!band) return;
+  const els = [band, row].filter(Boolean);
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('is-in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.2 });
+  els.forEach(e => io.observe(e));
+  // word-highlight: split the statement into words, light them in order as it crosses the middle of the screen
+  const para = band.querySelector('.gx-band__text p');
+  if (!para || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const words = para.textContent.trim().split(/\s+/);
+  para.setAttribute('aria-label', para.textContent.trim());
+  para.innerHTML = words.map(w => `<span class="w${/Groom-X/.test(w) ? ' is-key' : ''}" aria-hidden="true">${w}</span>`).join(' ');
+  const spans = [...para.children]; let raf = 0;
+  const paint = () => { raf = 0;
+    const r = para.getBoundingClientRect(), vh = innerHeight;
+    const t = Math.min(1, Math.max(0, (vh * .82 - r.top) / (r.height + vh * .32)));
+    const lit = t * (spans.length + 4);
+    spans.forEach((sp, i) => { const a = Math.min(1, Math.max(0, lit - i)); sp.style.setProperty(sp.classList.contains('is-key') ? '--k' : '--a', sp.classList.contains('is-key') ? a.toFixed(2) : (.38 + .62 * a).toFixed(2)); });
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+  addEventListener('resize', paint); paint();
+})();
+// FAQ: the question nearest the middle of the screen is lit, and the bar under the heading follows it
+(() => {
+  const sec = document.getElementById('faq'); if (!sec) return;
+  const items = [...sec.querySelectorAll('.faq__item')], n = sec.querySelector('.gx-faq-prog__n'), bar = sec.querySelector('.gx-faq-prog__bar i');
+  const wide = matchMedia('(min-width: 1024px)'); let raf = 0, on = -1;
+  const paint = () => { raf = 0;
+    if (!wide.matches) { sec.classList.remove('is-tracking'); return; }
+    const r = sec.getBoundingClientRect(), mid = innerHeight * .5;
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    sec.classList.add('is-tracking');
+    let best = 0, d = Infinity;
+    items.forEach((it, i) => { const b = it.getBoundingClientRect(), c = (b.top + b.bottom) / 2; if (Math.abs(c - mid) < d) { d = Math.abs(c - mid); best = i; } });
+    if (best !== on) { on = best; items.forEach((it, i) => it.classList.toggle('is-on', i === best)); n.textContent = String(best + 1).padStart(2, '0'); }
+    const first = items[0].getBoundingClientRect(), last = items.at(-1).getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (mid - (first.top + first.height / 2)) / ((last.top + last.height / 2) - (first.top + first.height / 2))));
+    bar.style.setProperty('--p', p.toFixed(3));
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+  addEventListener('resize', paint); paint();
+})();
+// books: photo chapters. Live on screens 600px or taller with motion allowed; scroll progress through the pinned
+// section wipes each chapter up over the last and lights its dot
+(() => {
+  const sec = document.getElementById('books'); if (!sec) return;
+  const pin = sec.querySelector('.bk-pin'), ch = [...sec.querySelectorAll('.bk-ch')], dots = [...sec.querySelectorAll('.bk-dots i')];
+  const ok = () => !matchMedia('(prefers-reduced-motion: reduce)').matches && innerHeight >= 600;
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  let raf = 0, on = -1;
+  const paint = () => { raf = 0;
+    const live = ok(); sec.classList.toggle('is-live', live);
+    if (!live) { ch.forEach(c => { c.style.removeProperty('--wipe'); c.style.removeProperty('--z'); c.style.visibility = ''; }); return; }
+    const r = pin.getBoundingClientRect(), span = r.height - innerHeight;
+    const p = Math.min(.9999, Math.max(0, -r.top / span)), seg = p * ch.length;
+    const ts = ch.map((c, i) => i ? ease(Math.min(1, Math.max(0, (seg - i + .5) / .5))) : 1);
+    ch.forEach((c, i) => { c.style.visibility = ts[i + 1] === 1 ? 'hidden' : '';   /* a chapter fully covered by the next is hidden, so no edge shows */
+      if (!i) return; c.style.setProperty('--wipe', (100 - ts[i] * 100).toFixed(2) + '%'); c.style.setProperty('--z', (1.08 - .08 * ts[i]).toFixed(3)); });
+    const k = Math.min(ch.length - 1, Math.floor(seg + .25));
+    if (k !== on) { on = k; dots.forEach((d, i) => d.classList.toggle('on', i === k)); }
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+  addEventListener('resize', paint); paint();
 })();
 // hero: the product frame settles flat as the page scrolls; a chosen tab wipes its screen in from its side
 (() => {
