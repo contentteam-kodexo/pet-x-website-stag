@@ -266,9 +266,11 @@
     .gx-gap__stat dd { font-size: 24px; }
     .gx-gap__stat dt { font-size: 13px; }
   }
-  /* ===== PRICING: billing toggle, odometer prices, demonstration cursor (Pet-X brand) ===== */
+  /* ===== PRICING: billing toggle, odometer prices (Pet-X brand) ===== */
   #pricing.gx-price { --p-ink: #14122e; --p-ink2: #4a4a55; --p-ink3: #7b7a88; --p-hair: rgb(35 32 74 / .09); --p-ease: cubic-bezier(.16,1,.3,1); --p-spring: cubic-bezier(.34,1.56,.64,1);
-    background: #fff; color: var(--p-ink); font-family: var(--font-text, "Poppins", system-ui, sans-serif); }
+    /* a cool Pet-X mist with two soft brand glows, so Pricing reads as its own band between the white sections around it */
+    background: radial-gradient(55% 45% at 0% 0%, rgb(30 151 183 / .12), transparent 70%), radial-gradient(50% 45% at 100% 100%, rgb(156 76 151 / .10), transparent 70%), #f0f5f8;
+    color: var(--p-ink); font-family: var(--font-text, "Poppins", system-ui, sans-serif); }
   .pg-wrap { position: relative; }
   .pg-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: var(--s-8, 48px); }
   .pg-head h2 { margin: 0; font-size: clamp(34px, 4vw, 54px); line-height: 1.05; letter-spacing: -.035em; color: var(--p-ink); }
@@ -319,14 +321,6 @@
   .pg-list li { display: flex; align-items: center; gap: 10px; }
   .pg-list svg { width: 16px; height: 16px; flex: none; fill: none; stroke: #1E97B7; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .is-featured .pg-list svg { stroke: #6fc6dc; }
-  /* demonstration cursor */
-  .pg-cursor { position: absolute; z-index: 5; left: 0; top: 0; width: 26px; height: 26px; pointer-events: none; opacity: 0;
-    transition: transform .9s var(--p-ease), opacity .3s ease; filter: drop-shadow(0 3px 6px rgb(20 18 46 / .35)); }
-  .pg-cursor svg { width: 100%; height: 100%; fill: #fff; stroke: #23204A; stroke-width: 1.4; stroke-linejoin: round; }
-  .pg-cursor::after { content: ""; position: absolute; left: 2px; top: 1px; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: rgb(30 151 183 / .35); transform: scale(0); opacity: 0; }
-  .pg-cursor.is-click::after { animation: pg-click .45s ease-out; }
-  .pg-cursor.is-click svg { transform: scale(.88); transform-origin: 20% 15%; transition: transform .12s ease; }
-  @keyframes pg-click { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
   @media (max-width: 1023px) { .pg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 639px) {
     .pg-grid { grid-template-columns: 1fr; }
@@ -334,9 +328,8 @@
     .pg-save { position: static; transform: scale(.6); }
     .gx-price.is-y .pg-save { transform: none; }
     .pg-toggle button { min-width: 104px; }
-    .pg-cursor { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { .pg-strip.is-spin, .pg-pill, .pg-card, .pg-swap, .pg-save, .pg-col { transition: none !important; } .pg-cursor { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .pg-strip.is-spin, .pg-pill, .pg-card, .pg-swap, .pg-save, .pg-col { transition: none !important; } }
   /* ===== REVIEWS: a stack of review cards that swipes forward (Pet-X brand) ===== */
   .gx-rev { --r-ease: cubic-bezier(.65,0,.35,1); color: #fff;
     background: radial-gradient(50% 50% at 50% 30%, rgb(68 71 152 / .35), transparent 70%), radial-gradient(40% 40% at 90% 100%, rgb(156 76 151 / .22), transparent 70%), #0f0d22; }
@@ -776,8 +769,6 @@
     box-shadow: 0 0 0 1px rgb(255 255 255 / .5), 0 1px 2px rgb(35 32 74 / .05), 0 40px 90px -40px rgb(48 25 56 / .55);
     transform: translateY(calc(40px * (1 - var(--t)))) rotateX(calc(26deg * (1 - var(--t)))) scale(calc(.84 + .16 * var(--t))); will-change: transform; }
   .gx-work__stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px rgb(35 32 74 / .06); }
-  .gx-mosaic.gx-work__stage { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 6px; background: transparent; box-shadow: none; aspect-ratio: 16 / 8; }
-  .gx-mosaic img { position: static; width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
 
   /* entrance (once, on load) */
   @keyframes gx-word { from { translate: 0 112%; rotate: 7deg; } }
@@ -819,9 +810,6 @@
     .gx-work__tabs.tabs { width: 100%; justify-content: flex-start; }
     .gx-work__tabs .tab { padding: 0 9px; font-size: 12.5px; }
     .gx-work__frame { padding: 4px; border-radius: 18px; }
-    .gx-mosaic.gx-work__stage { aspect-ratio: 4 / 3; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; }
-    .gx-mosaic img:nth-child(3) { grid-column: 1 / -1; }
-    .gx-mosaic img { border-radius: 10px; }
   }
   /* WHO WE ARE: photo-band. The photograph is dimmed to 38% over the Pet-X night (client's ask) so the white statement
      reads anywhere on it; it settles from a slight zoom and drifts a little with the scroll */
@@ -903,7 +891,7 @@
   @media (prefers-reduced-motion: reduce) { #faq.is-tracking .faq__item { opacity: 1; } #faq.is-tracking .faq__item > * { translate: none; } }
   /* BOOKS: photo-chapters. Live: the section is 300svh, its stage sticky under the nav, and each chapter after the first
      wipes up over the last (clip-path) while it settles from a slight zoom */
-  #books.bk { padding: 0; height: auto; }
+  #books.bk { padding: var(--gx-pt) 0 0; height: auto; }
   .bk-pin { position: relative; }
   .bk-stage { padding-block: var(--gx-pt) var(--gx-pb); }
   .bk-wrap { display: flex; flex-direction: column; gap: 32px; height: 100%; }
@@ -942,6 +930,21 @@
     #books.is-live .bk-stage { padding-block: 20px; }
     #books.is-live .bk-head p { display: none; }
   }
+  /* hero brand film: a 16:9 silent loop in the hero frame, with a small pause control (motion over 5 s needs one) */
+  .gx-film.gx-work__stage { aspect-ratio: 16 / 9; background: #f4f2ee; }
+  .gx-film__v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gx-film__btn { position: absolute; right: 14px; bottom: 14px; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 999px;
+    background: rgb(11 10 22 / .55); color: #fff; cursor: pointer; opacity: .75; transition: opacity .3s, background .3s; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2); }
+  .gx-film__btn:hover, .gx-film__btn:focus-visible { opacity: 1; background: rgb(11 10 22 / .75); }
+  .gx-film__btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .gx-film__btn svg { width: 16px; height: 16px; fill: currentColor; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .gx-film__btn .i-play { display: none; } .gx-film__btn[aria-pressed="true"] .i-pause { display: none; } .gx-film__btn[aria-pressed="true"] .i-play { display: block; }
+  @media (max-width: 639px) { .gx-film__btn { right: 10px; bottom: 10px; width: 34px; height: 34px; } }
+  .gx-film__snd { right: 62px; }
+  .gx-film__snd svg { fill: currentColor; stroke: currentColor; stroke-width: 2; }
+  .gx-film__snd .i-on { display: none; } .gx-film__snd[aria-pressed="true"] .i-off { display: none; } .gx-film__snd[aria-pressed="true"] .i-on { display: block; }
+  @media (max-width: 639px) { .gx-film__snd { right: 52px; } }
   .gx-tab-short { display: none; }
   @media (max-width: 639px) { .gx-tab-long { display: none; } .gx-tab-short { display: inline; } }
   .gx-hero + section { padding-top: calc(var(--gx-pt) + 16px); }
@@ -995,10 +998,22 @@
     <div class="gx-work">
       <div class="gx-work__scene">
         <div class="gx-work__frame">
-          <div class="gx-work__stage gx-mosaic">
-            <img src="img/poodle-groomer-900.webp" srcset="img/poodle-groomer-640.webp 640w, img/poodle-groomer-900.webp 900w" sizes="(max-width: 639px) 50vw, 340px" width="900" height="900" alt="A groomer shaping a white poodle’s coat with scissors" fetchpriority="high">
-            <img src="img/golden-groomed-1200.webp" srcset="img/golden-groomed-640.webp 640w, img/golden-groomed-1200.webp 1200w" sizes="(max-width: 639px) 50vw, 400px" width="1200" height="1204" alt="A freshly groomed golden retriever">
-            <img src="img/afghan-dryer-960.webp" srcset="img/afghan-dryer-640.webp 640w, img/afghan-dryer-960.webp 960w" sizes="(max-width: 639px) 100vw, 340px" width="960" height="640" alt="An Afghan hound sitting under a retro hair dryer">
+          <div class="gx-work__stage gx-film">
+            <!-- the Pet-X explainer (68 s, with music): the check-in problem (vague requests, the cost, misaligned expectations),
+                 then the answer (Groom-X: show it, agree on it, groom with confidence), the App and Books, the founder and team.
+                 Muted and inline so it may autoplay; paused off screen, and not started for visitors who ask for reduced motion -->
+            <video class="gx-film__v" muted loop playsinline preload="metadata" poster="video/petx-explainer-poster.jpg" width="1280" height="720"
+              aria-label="Pet-X Solutions explainer: why vague check-in requests lead to unhappy clients, and how Groom-X lets groomers and pet parents agree on the style before the groom">
+              <source src="video/petx-explainer-720.mp4" type="video/mp4">
+            </video>
+            <button class="gx-film__btn gx-film__snd" type="button" aria-label="Turn sound on" aria-pressed="false">
+              <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 4 6M21 9l-4 6" fill="none"/></svg>
+              <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg>
+            </button>
+            <button class="gx-film__btn" type="button" aria-label="Pause the explainer video" aria-pressed="false">
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+            </button>
           </div>
         </div>
       </div>
@@ -1176,7 +1191,7 @@
 
 
   <!-- PRICING: Monthly/Yearly toggle with a sliding pill; prices roll like an odometer on each switch; the billing line
-       crossfades; a demonstration cursor shows the switch until the visitor touches the section -->
+       crossfades -->
   <section class="section gx-price" id="pricing" aria-labelledby="pricing-h">
     <div class="wrap pg-wrap">
       <div class="pg-head">
@@ -1241,7 +1256,6 @@
           <ul class="pg-list"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>1200 Images/month</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>FREE Tool Maintenance Alerts (optional)</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>24/7 Support</li></ul>
         </article>
       </div>
-      <i class="pg-cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3.5 19 11l-6.2 1.6L9.6 19Z"/></svg></i>
     </div>
   </section>
 
@@ -1592,9 +1606,7 @@
 })();
 
 // pricing: the billing toggle slides its pill; every price rolls like an odometer (each digit a 0-9 strip, the last
-// digit taking one extra full turn); the billing line crossfades; a demonstration cursor clicks Annual, hovers a
-// featured plan, clicks Monthly, every 7 s while the section is on screen, and stops for good once the visitor
-// points at, clicks or tabs into the section.
+// digit taking one extra full turn); the billing line crossfades. It moves only when the visitor switches it.
 (() => {
   const sec = document.querySelector('#pricing.gx-price');
   if (!sec) return;
@@ -1641,42 +1653,6 @@
     e.preventDefault(); const p = period === 'm' ? 'y' : 'm'; set(p); btns.find(b => b.dataset.period === p).focus();
   });
   set('m', true);
-
-  // demonstration cursor
-  const cur = sec.querySelector('.pg-cursor'), wrap = sec.querySelector('.pg-wrap');
-  if (!cur || still || !matchMedia('(min-width: 640px)').matches) return;
-  let stopped = false, timers = [], loop = 0, visible = false;
-  const at = (el, fx = .5, fy = .55) => {
-    const w = wrap.getBoundingClientRect(), r = el.getBoundingClientRect();
-    cur.style.transform = `translate(${(r.left - w.left + r.width * fx).toFixed(0)}px, ${(r.top - w.top + r.height * fy).toFixed(0)}px)`;
-  };
-  const click = () => { cur.classList.remove('is-click'); void cur.offsetWidth; cur.classList.add('is-click'); };
-  const later = (ms, fn) => timers.push(setTimeout(() => { if (!stopped) fn(); }, ms));
-  const featured = cards.find(c => c.classList.contains('is-featured'));
-  const run = () => {
-    if (stopped || !visible) return;
-    const [m, y] = [btns[0], btns[1]];
-    cur.style.transition = 'none'; at(featured, .5, 1.1); void cur.offsetWidth; cur.style.transition = '';
-    later(100, () => { cur.style.opacity = 1; at(y); });
-    later(1150, () => { click(); set('y'); });
-    later(2200, () => { at(featured, .62, .42); });
-    later(2900, () => featured.classList.add('is-hover'));
-    later(4300, () => { featured.classList.remove('is-hover'); at(m); });
-    later(5300, () => { click(); set('m'); });
-    later(6200, () => { cur.style.opacity = 0; });
-  };
-  const stop = () => {
-    if (stopped) return; stopped = true; clearInterval(loop); timers.forEach(clearTimeout);
-    cur.style.opacity = 0; featured.classList.remove('is-hover');
-  };
-  ['pointerdown', 'focusin'].forEach(ev => sec.addEventListener(ev, e => { if (e.isTrusted) stop(); }));
-  sec.addEventListener('pointermove', e => { if (e.isTrusted && e.pointerType === 'mouse') stop(); });
-  new IntersectionObserver(es => es.forEach(e => {
-    visible = e.isIntersecting;
-    clearInterval(loop); timers.forEach(clearTimeout); timers = [];
-    if (visible && !stopped) { run(); loop = setInterval(run, 7000); }
-    else { cur.style.opacity = 0; featured.classList.remove('is-hover'); }
-  }), { threshold: .45 }).observe(sec.querySelector('.pg-grid'));
 })();
 
 // reviews: the front card shows its mark (stars light one by one, or the quote mark pops), then swipes off to the
@@ -1842,6 +1818,21 @@
   };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
   addEventListener('resize', paint); paint();
+})();
+// hero brand film: plays muted and looping while the hero is on screen; the button pauses or resumes it, and a
+// visitor's pause is kept; reduced motion leaves it on its poster until the visitor presses play
+(() => {
+  const v = document.querySelector('.gx-film__v'), btn = document.querySelector('.gx-film__btn:not(.gx-film__snd)'), snd = document.querySelector('.gx-film__snd');
+  if (!v || !btn) return;
+  let userPaused = matchMedia('(prefers-reduced-motion: reduce)').matches, onScreen = false;
+  const sync = () => { const paused = userPaused; btn.setAttribute('aria-pressed', String(paused)); btn.setAttribute('aria-label', paused ? 'Play the explainer video' : 'Pause the explainer video');
+    if (!paused && onScreen) { v.play().catch(() => {}); } else { v.pause(); } };
+  btn.addEventListener('click', () => { userPaused = !userPaused; sync(); });
+  // sound starts off (browsers only autoplay muted video); the visitor turns it on, which also plays the film
+  snd?.addEventListener('click', () => { v.muted = !v.muted; snd.setAttribute('aria-pressed', String(!v.muted)); snd.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
+    if (!v.muted && userPaused) { userPaused = false; sync(); } });
+  new IntersectionObserver(es => es.forEach(e => { onScreen = e.isIntersecting; sync(); }), { threshold: .2 }).observe(v);
+  sync();
 })();
 // hero: the product frame settles flat as the page scrolls; a chosen tab wipes its screen in from its side
 (() => {
