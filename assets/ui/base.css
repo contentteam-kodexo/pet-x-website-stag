@@ -62,7 +62,7 @@
   --u-spring: cubic-bezier(.22, 1, .36, 1);
 
   font-family: var(--ui-font, system-ui, -apple-system, "Segoe UI", sans-serif);
-  font-size: 13px;
+  font-size: calc(13px * var(--sc, 1));
   line-height: 20px;
   font-weight: 400;
   color: var(--u-ink);
@@ -96,8 +96,8 @@
   height: 44px; padding: 0 12px 0 16px;
   border-bottom: 1px solid var(--u-line);
 }
-.ui-title { font-size: 13px; font-weight: 500; line-height: 20px; white-space: nowrap; }
-.ui-meta { font-size: 13px; line-height: 16px; color: var(--u-muted); white-space: nowrap; }
+.ui-title { font-size: calc(13px * var(--sc, 1)); font-weight: 500; line-height: 20px; white-space: nowrap; }
+.ui-meta { font-size: calc(13px * var(--sc, 1)); line-height: 16px; color: var(--u-muted); white-space: nowrap; }
 .ui-spacer { flex: 1; }
 .ui-sep { width: 1px; height: 16px; background: var(--u-line-2); flex: none; }
 
@@ -110,7 +110,7 @@
 .ui-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none;
   height: 28px; padding: 0 10px; border-radius: max(6px, var(--u-r3));
-  font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap;
+  font-size: calc(13px * var(--sc, 1)); font-weight: 500; line-height: 1; white-space: nowrap;
   background: var(--u-ink); color: var(--u-bg);
   box-shadow: inset 0 1px 0 color-mix(in oklab, var(--u-bg) 14%, transparent), 0 1px 2px color-mix(in oklab, var(--u-sh) 60%, transparent);
   transition: transform 160ms var(--u-ease), background-color 200ms var(--u-ease), color 200ms var(--u-ease);
@@ -118,7 +118,7 @@
 .ui-btn--accent { background: var(--u-accent); color: var(--u-accent-ink); }
 .ui-btn--ghost { background: var(--u-bg); color: var(--u-ink); box-shadow: inset 0 0 0 1px var(--u-line-2), 0 1px 2px color-mix(in oklab, var(--u-sh) 30%, transparent); }
 .ui-btn--quiet { background: transparent; color: var(--u-muted); box-shadow: none; }
-.ui-btn--sm { height: 24px; padding: 0 8px; font-size: 13px; }
+.ui-btn--sm { height: 24px; padding: 0 8px; font-size: calc(13px * var(--sc, 1)); }
 .ui-btn .ui-icon { width: 14px; height: 14px; }
 .ui-btn.is-pressed { transform: scale(0.96); }
 
@@ -126,7 +126,7 @@
 .ui-chip {
   display: inline-flex; align-items: center; gap: 6px; flex: none;
   height: 22px; padding: 0 8px; border-radius: 6px;
-  font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap;
+  font-size: calc(13px * var(--sc, 1)); font-weight: 500; line-height: 1; white-space: nowrap;
   background: var(--u-fill); color: var(--u-muted); box-shadow: inset 0 0 0 1px var(--u-line);
 }
 .ui-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.55; flex: none; }
@@ -153,7 +153,7 @@
   --h: 60;
   display: grid; place-items: center; flex: none;
   width: 24px; height: 24px; border-radius: 50%;
-  font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: -0.02em;
+  font-size: calc(13px * var(--sc, 1)); font-weight: 600; line-height: 1; letter-spacing: -0.02em;
   background: color-mix(in oklab, oklch(0.74 0.08 var(--h)) 34%, var(--u-bg));
   color: color-mix(in oklab, oklch(0.5 0.09 var(--h)) 70%, var(--u-ink));
   box-shadow: inset 0 0 0 1px color-mix(in oklab, oklch(0.6 0.08 var(--h)) 22%, transparent);
@@ -163,7 +163,7 @@
 .ui-avatar[data-tone="3"] { --h: 150; }
 .ui-avatar[data-tone="4"] { --h: 220; }
 .ui-avatar[data-tone="5"] { --h: 20; }
-.ui-avatar--md { width: 32px; height: 32px; font-size: 13px; }
+.ui-avatar--md { width: 32px; height: 32px; font-size: calc(13px * var(--sc, 1)); }
 .ui-avatar--accent { background: var(--u-accent); color: var(--u-accent-ink); box-shadow: none; }
 
 /* the product's own mark (an assistant, a bot): an ink disc with a four-point spark. It is the ink,

@@ -1,3 +1,13 @@
+
+/* one scale for the whole page by screen size: type and content width grow on large monitors, shrink a little on the
+   narrowest phones; the height conditions keep pinned scenes fitting on wide but short screens (ultrawides) */
+:root { --sc: 1; }
+@media (min-width: 1600px) and (min-height: 760px) { :root { --sc: 1.06; } }
+@media (min-width: 1800px) and (min-height: 850px) { :root { --sc: 1.12; } }
+@media (min-width: 2200px) and (min-height: 1000px) { :root { --sc: 1.22; } }
+@media (min-width: 2800px) and (min-height: 1250px) { :root { --sc: 1.36; } }
+@media (min-width: 3400px) and (min-height: 1500px) { :root { --sc: 1.5; } }
+@media (min-width: 4400px) and (min-height: 1800px) { :root { --sc: 1.7; } }
 /*
   taste-skill system.css - the one system for the page. Link it first, then assets/ui/cards.css (the
   feature card, its panel and the fragment placements), then set the palette (--p-*), the fonts and
@@ -48,7 +58,7 @@
   --bar: 0px;
   /* grid: one .wrap (alias .container) for the header, every section and the footer, the same
      --gut on both sides: 1280 wide at x 80-1360 at 1440, 342 at x 24-366 at 390 */
-  --container: 1280px;
+  --container: calc(1280px * var(--sc, 1));
   --gut: 80px;
   --pad: var(--gut);
   --gutter: 24px;
@@ -114,7 +124,7 @@ html[data-radius] .panel { --p-r: var(--r-md); }
   :root { --gut: 80px; --section: 56px; --section-band: 96px; --card-gap: 24px;
           --t-lead: 20px; --t-card: 20px; --t-h3: 28px; }
   /* a place (and a local service): the 1200 column at x 120-1320 */
-  html[data-type="place"] { --gut: 120px; --container: 1200px; }
+  html[data-type="place"] { --gut: 120px; --container: calc(1200px * var(--sc, 1)); }
 }
 /* a place (VI-06, ST-96, PH-23): its own smaller type (h1 48/53 and 32/37, h2 32/40 and 24/30, titles
    and the sub-line 20 and 18), the Recipe 3 hero's gap under its photograph (40, 24 on a phone),
@@ -165,7 +175,7 @@ html[data-radius] .panel { --p-r: var(--r-md); }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 0; scroll-behavior: auto; margin: 0; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
-  font: 400 var(--t-body)/1.55 var(--font-text);
+  font: 400 calc(var(--t-body) * var(--sc, 1))/1.55 var(--font-text);
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip;
 }
 img, svg, video, canvas { display: block; max-width: 100%; }
@@ -183,16 +193,16 @@ h1, h2, h3, h4 {
      only words of 10 letters or more, 4 at least on each side, so a short English heading never breaks */
   hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4;
 }
-h1, .t-h1 { font-size: var(--t-h1); line-height: 1.04; }
-h2, .t-h2 { font-size: var(--t-h2); line-height: 1.1; }
-h3, .t-h3 { font-size: var(--t-h3); line-height: 1.2; }
-h4, .t-card { font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); line-height: 1.3; letter-spacing: -0.01em; }
+h1, .t-h1 { font-size: calc(var(--t-h1) * var(--sc, 1)); line-height: 1.04; }
+h2, .t-h2 { font-size: calc(var(--t-h2) * var(--sc, 1)); line-height: 1.1; }
+h3, .t-h3 { font-size: calc(var(--t-h3) * var(--sc, 1)); line-height: 1.2; }
+h4, .t-card { font-family: var(--font-text); font-weight: 500; font-size: calc(var(--t-card) * var(--sc, 1)); line-height: 1.3; letter-spacing: -0.01em; }
 p { text-wrap: pretty; }
-.t-lead  { font-size: var(--t-lead); line-height: 1.5; }
-.t-body  { font-size: var(--t-body); line-height: 1.55; }
-.t-small { font-size: var(--t-small); line-height: 1.5; }
-.t-label { font-size: var(--t-label); font-weight: 500; line-height: 1.4; letter-spacing: 0.01em; }
-.t-stat  { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-stat);
+.t-lead  { font-size: calc(var(--t-lead) * var(--sc, 1)); line-height: 1.5; }
+.t-body  { font-size: calc(var(--t-body) * var(--sc, 1)); line-height: 1.55; }
+.t-small { font-size: calc(var(--t-small) * var(--sc, 1)); line-height: 1.5; }
+.t-label { font-size: calc(var(--t-label) * var(--sc, 1)); font-weight: 500; line-height: 1.4; letter-spacing: 0.01em; }
+.t-stat  { font-family: var(--font-display); font-weight: var(--display-weight); font-size: calc(var(--t-stat) * var(--sc, 1));
            line-height: 1; letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
 .muted { color: var(--muted); }
 .mono  { font-family: var(--font-mono); }
@@ -307,7 +317,7 @@ main > :is(.hero, .section--hero) {
 }
 :is(.hero, .section--hero) > .wrap > .hero-strip { grid-row: 2; max-height: 96px; }
 @media (max-width: 639px) { :is(.hero, .section--hero) > .wrap > .hero-strip { display: none; } }
-.section--hero .section-head { max-width: 860px; }
+.section--hero .section-head { max-width: calc(860px * var(--sc, 1)); }
 /* the starter's own hero (hero-split): the words on span-5 top-aligned, the picture on span-6 start-7
    as tall as the hero's content box (at most 716 at 1440x900); a phone stacks words, then the picture
    in what is left */
@@ -331,12 +341,12 @@ main > :is(.hero, .section--hero) {
 }
 .hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); margin: 0; }
 .hero-facts > div { display: grid; gap: var(--s-1); align-content: start; }
-.hero-facts dt { font-size: var(--t-small); color: var(--muted); }
+.hero-facts dt { font-size: calc(var(--t-small) * var(--sc, 1)); color: var(--muted); }
 .hero-facts dd { margin: 0; font-weight: 500; }
 @media (max-width: 1023px) { .hero-facts { display: none; } }
 /* a notice line above the h1 (changed hours, a delivery cut-off): one line with a number, static,
    starting on the left line like the h1 under it */
-.hero-notice { font-size: var(--t-small); font-weight: 500; color: var(--ink); }
+.hero-notice { font-size: calc(var(--t-small) * var(--sc, 1)); font-weight: 500; color: var(--ink); }
 .hero-notice b, .hero-notice strong { font-weight: 500; color: var(--accent); }
 .hero-copy > .hero-notice + h1 { margin-top: var(--s-5); }
 
@@ -403,16 +413,16 @@ main > :is(.hero, .section--hero) {
 }
 
 /* ---------------------------------------------------------------- section heading */
-.section-head { max-width: 760px; margin-bottom: var(--head-gap); display: grid; gap: var(--s-4); }
+.section-head { max-width: calc(760px * var(--sc, 1)); margin-bottom: var(--head-gap); display: grid; gap: var(--s-4); }
 /* every heading starts on the left line (a centred head among left ones reads as a mistake): the
    old centred head is left-aligned too */
 .section-head--center { text-align: left; justify-items: start; }
 /* a head row: the h2 (and its line) left, one link or the section's button at the right line */
 .section-head--split { max-width: none; display: flex; align-items: end; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; }
-.section-head--split > div { display: grid; gap: var(--s-4); max-width: 760px; }
-.section-head p { color: var(--ink); font-size: var(--t-lead); line-height: 1.5; max-width: 60ch; }
+.section-head--split > div { display: grid; gap: var(--s-4); max-width: calc(760px * var(--sc, 1)); }
+.section-head p { color: var(--ink); font-size: calc(var(--t-lead) * var(--sc, 1)); line-height: 1.5; max-width: 60ch; }
 .section-head--row { max-width: none; display: flex; align-items: end; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; }
-.section-head--row > div { display: grid; gap: var(--s-4); max-width: 760px; }
+.section-head--row > div { display: grid; gap: var(--s-4); max-width: calc(760px * var(--sc, 1)); }
 /* the hero row (hero-product, hero-cycle): the h1 and its line left, the buttons right, across 1280 */
 .section--hero .section-head--row { max-width: none; }
 
@@ -437,7 +447,7 @@ main > :is(.hero, .section--hero) {
 /* the ground's own colour with a clear border: never grey on grey, readable on an effect too */
 .btn--secondary { background: var(--bg); color: var(--ink); border-color: var(--line-strong); }
 .btn--secondary:hover { background: color-mix(in oklab, var(--bg) 94%, var(--ink)); border-color: color-mix(in oklab, var(--ink) 35%, transparent); }
-.btn--sm { height: var(--btn-h-sm); padding: 0 var(--s-4); font-size: var(--t-small); }
+.btn--sm { height: var(--btn-h-sm); padding: 0 var(--s-4); font-size: calc(var(--t-small) * var(--sc, 1)); }
 html[data-buttons="pill"] { --r-btn: 999px; }
 html[data-buttons="block"] { --r-btn: 2px; --btn-h: 48px; }
 html:is([data-buttons="pill"], [data-buttons="tonal"]) .btn--secondary { background: color-mix(in oklab, var(--ink) 8%, var(--bg)); border-color: transparent; }
@@ -487,7 +497,7 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
 @media (hover: hover) and (pointer: fine) { .link:hover::after { transform: translateX(3px); } }
 .pill { display: inline-flex; align-items: center; gap: var(--s-2); height: 32px; padding: 0 var(--s-3);
         border-radius: 999px; border: 1px solid var(--line); background: var(--card);
-        font-size: var(--t-label); color: var(--ink); }
+        font-size: calc(var(--t-label) * var(--sc, 1)); color: var(--ink); }
 .pill .muted { color: var(--muted); }
 
 /* ---------------------------------------------------------------- card (one style) */
@@ -496,10 +506,10 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
   background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--card-pad);
 }
 /* small titles in the text face: a display face at 20px (a condensed or hairline serif) reads smaller than the body */
-.card > h3, .card > h4, .card--plan h3 { font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); line-height: 1.3; letter-spacing: -0.01em; }
+.card > h3, .card > h4, .card--plan h3 { font-family: var(--font-text); font-weight: 500; font-size: calc(var(--t-card) * var(--sc, 1)); line-height: 1.3; letter-spacing: -0.01em; }
 /* the type floor (system.md): text people read is 16px or more in ink; cards.css sets it for its
    card text, this for a plain card's lines */
-.card > p { color: var(--ink); font-size: var(--t-body); max-width: 52ch; }
+.card > p { color: var(--ink); font-size: calc(var(--t-body) * var(--sc, 1)); max-width: 52ch; }
 /* at most two boxes one inside the other (sections.md): a card whose panel holds UI drops its own
    box, so its title and lines sit on the page ground over the panel (Figma's tiles), or runs the
    panel flush to its sides and bottom (cards.css .panel--flush) */
@@ -643,7 +653,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .nav__bar { height: 100%; display: flex; align-items: center; gap: var(--s-8); }
 /* a text logo: the display face at 500, 22px (the client's SVG logo replaces it when there is one) */
 .nav__logo { display: inline-flex; align-items: center; gap: var(--s-2); font: 500 22px/1 var(--font-display); letter-spacing: -0.02em; flex: none; }
-@media (max-width: 639px) { .nav__logo { font-size: 20px; } }
+@media (max-width: 639px) { .nav__logo { font-size: calc(20px * var(--sc, 1)); } }
 .nav__logo svg, .nav__logo img { height: 24px; width: auto; }
 /* the brand's mark beside its name, in the accent (the client's logo replaces both). Dealt shapes:
    <span class="mark" data-mark="dots|arc|ring|petal|leaf|stack" aria-hidden="true"></span> */
@@ -661,12 +671,12 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
   color: var(--accent-ink); font: var(--display-weight, 400) 13px/1 var(--font-display); letter-spacing: 0; }
 .footer__mark .mark, .footer .nav__logo .mark { width: 0.8em; height: 0.8em; margin-right: 0.18em; vertical-align: -0.04em; }
 .footer__mark .mark--initial, .footer .nav__logo .mark--initial { width: 1em; height: 1em; font-size: 0.6em; }
-.nav--split .nav__logo .mark--initial { width: 26px; height: 26px; font-size: 15px; }
+.nav--split .nav__logo .mark--initial { width: 26px; height: 26px; font-size: calc(15px * var(--sc, 1)); }
 .nav__links { display: flex; align-self: stretch; gap: var(--s-1); flex: 1; min-width: 0; }
 .nav__item { display: flex; align-items: center; height: 100%; }
 .nav__link {
   position: relative; display: inline-flex; align-items: center; gap: var(--s-1); height: 36px; padding: 0 var(--s-3); border-radius: var(--r-sm);
-  font-size: 15px; font-weight: 500; color: var(--ink); white-space: nowrap; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+  font-size: calc(15px * var(--sc, 1)); font-weight: 500; color: var(--ink); white-space: nowrap; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 /* a small laptop (1024-1279): the words sit closer, so a bar of four words never wraps or reaches the logo */
 @media (min-width: 1024px) and (max-width: 1279px) {
@@ -686,7 +696,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .nav__expand { display: none; }
 .nav__actions { display: flex; align-items: center; gap: var(--s-4); flex: none; }
 /* the bar's button: the page's primary at the one button height (44, 48 with data-buttons="block"; ST-09) */
-.nav__actions .btn { height: var(--btn-h); padding-inline: var(--s-5); font-size: 15px; }
+.nav__actions .btn { height: var(--btn-h); padding-inline: var(--s-5); font-size: calc(15px * var(--sc, 1)); }
 .nav__actions > .nav__link { padding-inline: var(--s-2); }
 .nav__toggle { display: none; }
 
@@ -706,7 +716,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .menu-col { display: grid; gap: var(--s-2); align-content: start; }
 .menu-col > .t-label { color: var(--muted); margin-bottom: var(--s-2); }
 .menu-col a { display: grid; gap: var(--s-1); padding: var(--s-2) 0; font-weight: 500; }
-.menu-col a span { font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+.menu-col a span { font-weight: 400; color: var(--muted); font-size: calc(var(--t-small) * var(--sc, 1)); }
 .menu-col a:hover { color: var(--action); }
 .menu-card { display: grid; gap: var(--s-3); }
 .menu-card .panel { --ratio: 56.25%; }
@@ -723,7 +733,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
     padding: var(--s-4) var(--gut) calc(var(--btn-h) * 2 + 56px); background: var(--bg); overflow-y: auto; gap: 0;
   }
   .nav.is-open .nav__item { display: grid; grid-template-columns: 1fr auto; height: auto; border-bottom: 1px solid var(--line); }
-  .nav.is-open .nav__link { height: 56px; padding: 0; font-size: 20px; background: none; }
+  .nav.is-open .nav__link { height: 56px; padding: 0; font-size: calc(20px * var(--sc, 1)); background: none; }
   .nav.is-open .nav__link[aria-current="page"]::after { left: 0; right: auto; width: 24px; bottom: 10px; }
   .nav.is-open .nav__link::before { display: none; }
   .nav.is-open .nav__link .chev { display: none; }
@@ -746,9 +756,9 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
     display: grid; gap: var(--s-2); position: fixed; left: 0; right: 0; bottom: 0; z-index: 51;
     padding: var(--s-4) var(--gut) calc(var(--s-4) + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line);
   }
-  .nav.is-open .nav__actions .btn { width: 100%; height: 48px; font-size: var(--t-body); }
+  .nav.is-open .nav__actions .btn { width: 100%; height: 48px; font-size: calc(var(--t-body) * var(--sc, 1)); }
   /* a text action (Sign in, a phone line) under the buttons, centred at their height */
-  .nav.is-open .nav__actions .nav__link { display: inline-flex; order: 2; justify-content: center; height: var(--btn-h); font-size: var(--t-body); }
+  .nav.is-open .nav__actions .nav__link { display: inline-flex; order: 2; justify-content: center; height: var(--btn-h); font-size: calc(var(--t-body) * var(--sc, 1)); }
   body.nav-locked { overflow: hidden; }
 }
 /* a tablet and a phone (1023 and below, ST-15): the main button stays in the bar, at the right line
@@ -764,9 +774,9 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
      one line each, with no page CSS: the name steps down with the screen (18px at 390), the button is the small
      size, and the three sit 8px apart. A name of 17 characters or more is the client's to shorten to its mark. */
   .nav__bar { gap: var(--s-2); }
-  .nav__logo { font-size: clamp(16px, 4.6vw, 20px); gap: 6px; white-space: nowrap; }
+  .nav__logo { font-size: calc(clamp(16px, 4.6vw, 20px) * var(--sc, 1)); gap: 6px; white-space: nowrap; }
   .nav__logo .mark:not(.mark--initial) { width: 20px; height: 20px; }
-  .nav:not(.is-open) .nav__actions .btn { height: 44px; padding-inline: var(--s-3); font-size: var(--t-small); }
+  .nav:not(.is-open) .nav__actions .btn { height: 44px; padding-inline: var(--s-3); font-size: calc(var(--t-small) * var(--sc, 1)); }
   /* with the phone action bar the bar's button is the action's copy at the foot: the nav's goes into the sheet, so
      the first screen shows it once, the hero's (the bar waits until that has scrolled away; without script, twice
      at most, the hero's and the bar's; copy.md rule 5, action-repeat) */
@@ -794,7 +804,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
               bar); the panel under it stays on the page ground */
 @media (min-width: 1024px) {
   .nav--split .nav__bar, .nav--centre .nav__bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
-  .nav--split .nav__logo { grid-column: 2; grid-row: 1; font-size: 26px; }
+  .nav--split .nav__logo { grid-column: 2; grid-row: 1; font-size: calc(26px * var(--sc, 1)); }
   .nav--split .nav__links { grid-column: 1; grid-row: 1; }
   /* the first word starts on the left line (its box, its letters and its underline) */
   .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link { padding-left: 0; }
@@ -828,7 +838,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cmask id='m'%3E%3Crect width='20' height='20' fill='white'/%3E%3Cpath d='M6 10.2l2.6 2.6L14 7.4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Ccircle cx='10' cy='10' r='10' mask='url(%23m)'/%3E%3C/svg%3E") center / 20px no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cmask id='m'%3E%3Crect width='20' height='20' fill='white'/%3E%3Cpath d='M6 10.2l2.6 2.6L14 7.4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Ccircle cx='10' cy='10' r='10' mask='url(%23m)'/%3E%3C/svg%3E") center / 20px no-repeat;
 }
-.quote blockquote { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h3);
+.quote blockquote { font-family: var(--font-display); font-weight: var(--display-weight); font-size: calc(var(--t-h3) * var(--sc, 1));
                     line-height: 1.3; letter-spacing: var(--display-tracking); text-wrap: pretty; }
 /* cards.css styles .quote as quote text; who said it stays in the text face */
 .quote figcaption, .quote .person { font: 400 var(--t-small)/1.45 var(--font-text); letter-spacing: 0; color: var(--ink); }
@@ -841,8 +851,8 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--s-5) var(--gutter); margin: 0; }
 .stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--s-2); }
 .stats dd { margin: 0; }
-.stats .t-stat { font-size: clamp(26px, 1vw + 22px, 36px); }
-@media (max-width: 639px) { .stats .t-stat { font-size: 26px; } }
+.stats .t-stat { font-size: calc(clamp(26px, 1vw + 22px, 36px) * var(--sc, 1)); }
+@media (max-width: 639px) { .stats .t-stat { font-size: calc(26px * var(--sc, 1)); } }
 .step-num { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 999px;
             border: 1px solid var(--line-strong); font: 500 var(--t-small)/1 var(--font-text); font-variant-numeric: tabular-nums; }
 
@@ -850,7 +860,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .tabs { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .tab {
   height: var(--btn-h-sm); padding: 0 var(--s-4); border-radius: var(--r-btn); border: 1px solid var(--line);
-  background: transparent; color: var(--muted); font-size: var(--t-small); font-weight: 500; cursor: pointer;
+  background: transparent; color: var(--muted); font-size: calc(var(--t-small) * var(--sc, 1)); font-weight: 500; cursor: pointer;
   transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .tab:hover { color: var(--ink); border-color: var(--line-strong); }
@@ -860,7 +870,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 
 /* ---------------------------------------------------------------- pricing */
 .price { display: flex; align-items: baseline; gap: var(--s-2); }
-.price .t-stat { font-size: var(--t-stat); }
+.price .t-stat { font-size: calc(var(--t-stat) * var(--sc, 1)); }
 .card--plan { gap: var(--s-4); }
 .card--plan .btn { width: 100%; }
 .card--plan .checks { margin-top: var(--s-2); }
@@ -885,11 +895,11 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .footer { padding-block: var(--section) var(--s-6); border-top: 1px solid var(--line); }   /* an older footer after the last section; footer.closing (below) replaces it */
 .footer .grid { row-gap: var(--s-7); }
 .footer :is(h3, h4):not(.closing__cta *) { font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; color: var(--muted); margin-bottom: var(--s-4); }
-.footer ul { display: grid; gap: var(--s-3); font-size: var(--t-small); }
+.footer ul { display: grid; gap: var(--s-3); font-size: calc(var(--t-small) * var(--sc, 1)); }
 .footer ul a:hover { color: var(--action); }
 .footer__legal { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-6); justify-content: space-between;
                  margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line);
-                 font-size: var(--t-label); color: var(--muted); }
+                 font-size: calc(var(--t-label) * var(--sc, 1)); color: var(--muted); }
 .socials { display: flex; gap: var(--s-2); }
 .socials a { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); }
 .socials a:hover { border-color: var(--line-strong); }
@@ -977,14 +987,14 @@ html[data-tone="dark"] .footer--dark {
 @media (max-width: 1023px) { .visit--cols .visit__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 639px) {
   .visit__cols, .visit--cols .visit__cols { grid-template-columns: minmax(0, 1fr); }
-  .visit__address { font-size: 18px; line-height: 28px; }
+  .visit__address { font-size: calc(18px * var(--sc, 1)); line-height: 28px; }
   .visit__rows > li { align-items: flex-start; flex-direction: column; justify-content: center; gap: 0; padding-block: var(--s-2); }
   .visit__rows > li > :last-child { text-align: left; }
 }
 /* photo credits: one short line that opens the full list (copy.md), at the end of the legal row:
    <details class="credits"><summary>Photographs via Unsplash and Wikimedia Commons</summary>
    <p>one line a photograph, as photos.mjs credits prints them</p></details> */
-.credits { flex-basis: 100%; font-size: var(--t-label); color: var(--muted); }
+.credits { flex-basis: 100%; font-size: calc(var(--t-label) * var(--sc, 1)); color: var(--muted); }
 .credits > summary { display: inline; cursor: pointer; list-style: none; }
 .credits > summary::-webkit-details-marker { display: none; }
 .credits > summary::after { content: "Credits"; margin-left: var(--s-2); color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
@@ -1020,7 +1030,7 @@ footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
                white-space: nowrap; overflow: clip; color: var(--ink); }
 .closing__links { display: grid; gap: var(--s-7); }
 .closing__links > .footer__legal { margin-top: 0; }
-.closing__links .footer__lede { font-size: var(--t-lead); max-width: 30ch; }
+.closing__links .footer__lede { font-size: calc(var(--t-lead) * var(--sc, 1)); max-width: 30ch; }
 /* a phone: a close with a photograph takes a screen of its own (the photograph fills what the words
    leave) and the links the next; a close in type stays one screen with its links */
 @media (max-width: 639px) {
@@ -1034,7 +1044,7 @@ footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
   .closing__links > .grid { row-gap: var(--s-5); }
   .closing__links .footer__col { grid-column: auto / span 6; }
   .closing__cta > .close__media { min-height: 140px; }
-  .close__word { font-size: clamp(56px, 19vw, 96px); }
+  .close__word { font-size: calc(clamp(56px, 19vw, 96px) * var(--sc, 1)); }
 }
 /* a phone: every link and control outside a line of running text is a 44px target (the bar's name, the
    footer's links, its legal row and credits line, a text link, the pill, a small button, the socials);
@@ -1059,7 +1069,7 @@ footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
 /* the primary button at its one large size, once a page: 640px wide and centred; .btn--wide runs it
    across the container (Figma's close), on a software page only (system.md) */
 .btn--xl { width: min(100%, 640px); height: clamp(64px, 1.4vw + 48px, 72px); font: var(--display-weight) clamp(20px, 0.6vw + 16px, 26px)/1 var(--font-display); letter-spacing: var(--display-tracking); }
-.btn--xl.btn--wide { width: 100%; height: clamp(64px, 3vw + 40px, 88px); font-size: clamp(22px, 0.95vw + 18px, 32px); justify-content: space-between; padding-inline: var(--s-7); }
+.btn--xl.btn--wide { width: 100%; height: clamp(64px, 3vw + 40px, 88px); font-size: calc(clamp(22px, 0.95vw + 18px, 32px) * var(--sc, 1)); justify-content: space-between; padding-inline: var(--s-7); }
 html[data-buttons] .btn--xl::after { width: 0.6em; height: 0.6em; }
 /* on a phone it is the page's own button at full width, one step taller, so the pair stays one look */
 @media (max-width: 639px) { .btn--xl, .btn--xl.btn--wide { width: 100%; height: 48px; font: 500 18px/1 var(--font-text); letter-spacing: 0; } }
@@ -1083,7 +1093,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 .photo-band > picture > img { width: 100%; height: 100%; object-fit: cover; }
 .photo-band__text { position: relative; display: grid; gap: var(--s-4); justify-items: start; color: var(--ink); }
 .photo-band__text > :is(h1, h2, p) { max-width: 18ch; }
-.photo-band__text > p { max-width: 44ch; font-size: var(--t-lead); }
+.photo-band__text > p { max-width: 44ch; font-size: calc(var(--t-lead) * var(--sc, 1)); }
 /* from 640: a solid box in the section's colours, 32px in from the photograph's lower-left corner;
    on a full-bleed band it starts on the page's left line */
 @media (min-width: 640px) {
@@ -1149,7 +1159,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 .tile__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); }
 .tile__head > :is(h3, h4) { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; }
 .tile__price { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tile__facts { color: var(--muted); font-size: var(--t-small); margin-top: calc(-1 * var(--s-3)); }
+.tile__facts { color: var(--muted); font-size: calc(var(--t-small) * var(--sc, 1)); margin-top: calc(-1 * var(--s-3)); }
 .tile > p { color: var(--ink); max-width: 52ch; }
 /* an object render or a drawing in a tile (line-up): on the lit ground, the object filling the tile */
 .tile__media:has(> [data-print], > .drawing) { display: grid; place-items: center; background: var(--ground-bg); }
@@ -1192,7 +1202,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 .drawing__dim { position: absolute; transform: translate(-50%, -50%); padding: 2px var(--s-2); border-radius: 999px;
   background: var(--bg); color: var(--ink); font: 500 var(--t-label)/1.3 var(--font-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 639px) {
-  .drawing__dim { font-size: var(--t-label); padding: 1px 6px; }
+  .drawing__dim { font-size: calc(var(--t-label) * var(--sc, 1)); padding: 1px 6px; }
   /* room for a figure at the drawing's edge, which keeps its 13px while the drawing shrinks */
   .frame > .drawing:not(.drawing--crop) { width: min(84%, calc(var(--ratio, 50%) * var(--ar, 1.5) * 0.8)); }
   /* a whole drawing (wider than tall) in a phone frame: the frame shortens to it, so a desk or a bike is
@@ -1237,7 +1247,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 /* forms (booking-form): fields on the system's control height, one radius, labels above */
 .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
 .form > :is(.field--full, .btn-row, p) { grid-column: 1 / -1; }
-.field { display: grid; gap: var(--s-2); font-size: var(--t-small); font-weight: 500; }
+.field { display: grid; gap: var(--s-2); font-size: calc(var(--t-small) * var(--sc, 1)); font-weight: 500; }
 .field :is(input, select, textarea) {
   width: 100%; height: var(--btn-h); padding: 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-sm);
   background: var(--bg); color: var(--ink); font: 400 var(--t-body)/1.4 var(--font-text);
@@ -1251,9 +1261,9 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 .field__error { font: 500 var(--t-small)/1.4 var(--font-text); color: var(--error); }
 .field__error[hidden] { display: none; }
 .field__error::before { content: "!"; display: inline-grid; place-items: center; width: 16px; height: 16px; margin-right: var(--s-2);
-  border-radius: 50%; background: var(--error); color: var(--bg); font-size: 12px; line-height: 1; vertical-align: -2px; }
+  border-radius: 50%; background: var(--error); color: var(--bg); font-size: calc(12px * var(--sc, 1)); line-height: 1; vertical-align: -2px; }
 /* the status line under the button (role="status"): sending, sent or not sent, in words */
-.form__status { grid-column: 1 / -1; min-height: 1.5em; font-size: var(--t-small); color: var(--ink); }
+.form__status { grid-column: 1 / -1; min-height: 1.5em; font-size: calc(var(--t-small) * var(--sc, 1)); color: var(--ink); }
 .form__status:empty { min-height: 0; }
 
 /* sections part by a change of ground or by space only: no rule between them (.section--rule is plain) */
