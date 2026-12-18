@@ -374,6 +374,37 @@
 .js .gxh .hx-h1 .hx-c{opacity:0;filter:blur(14px);transform:scale(1.25);transition:opacity .9s cubic-bezier(.16,1,.3,1),filter .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(80ms + var(--i) * 22ms)}
 .js .gxh .hx-ready .hx-h1 .hx-c{opacity:1;filter:none;transform:none}
 @media (prefers-reduced-motion:reduce){.js .gxh .hx-h1 .hx-c{opacity:1;filter:none;transform:none;transition:none}}
+
+/* CHECK-IN (section 2): guided steps beside the real Groom-X screens */
+.gxc{--c-ink:#0b0a10;--c-ink2:#4a4858;--c-mut:#77748a;--c-line:#e6e4ec;--c-soft:#f5f4f8;--c-teal:#1e97b7;--c-ease:cubic-bezier(.16,1,.3,1);background:#fff;color:var(--c-ink);font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:clamp(72px,9vw,128px) 0}
+.gxc *{box-sizing:border-box}
+.gxc .cx-wrap{width:min(100% - 2*clamp(20px,4vw,48px),1200px);margin-inline:auto}
+.gxc .cx-head{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.gxc h2{margin:0;font-size:clamp(32px,4.2vw,54px);font-weight:600;line-height:1.05;letter-spacing:-.04em;max-width:14ch;color:var(--c-ink)}
+.gxc .cx-nw{white-space:nowrap}
+.gxc .cx-lead{margin:0;font-size:17px;line-height:1.6;color:var(--c-ink2);max-width:46ch}
+.gxc .cx-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,72px);align-items:center}
+.gxc .cx-steps{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.gxc .cx-step{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:20px 22px 26px;border-radius:14px;position:relative;transition:background .4s}
+.gxc .cx-step:focus-visible{outline:2px solid var(--c-teal);outline-offset:2px}
+.gxc .cx-num{font-size:13px;font-weight:600;color:var(--c-teal);font-variant-numeric:tabular-nums}
+.gxc .cx-t{display:block;margin:4px 0 0;font-size:19px;font-weight:600;letter-spacing:-.02em;color:var(--c-mut);transition:color .3s}
+.gxc .cx-d{display:block;margin:0;font-size:15px;line-height:1.6;color:var(--c-ink2);max-height:0;overflow:hidden;opacity:0;transition:max-height .6s var(--c-ease),opacity .4s,margin .4s}
+.gxc .cx-step[aria-selected="true"]{background:var(--c-soft)}
+.gxc .cx-step[aria-selected="true"] .cx-t{color:var(--c-ink)}
+.gxc .cx-step[aria-selected="true"] .cx-d{max-height:140px;opacity:1;margin-top:6px}
+.gxc .cx-bar{position:absolute;left:22px;right:22px;bottom:12px;height:2px;background:var(--c-line);border-radius:2px;overflow:hidden;opacity:0}
+.gxc .cx-step[aria-selected="true"] .cx-bar{opacity:1}
+.gxc .cx-bar i{display:block;height:100%;background:var(--c-ink);transform-origin:0 50%;transform:scaleX(0)}
+.gxc .cx-stage{position:relative;aspect-ratio:1/1;background:var(--c-soft);border-radius:20px;overflow:hidden}
+.gxc .cx-shot{position:absolute;left:50%;top:50%;height:86%;width:auto;margin:0;background:#fff;border:1px solid var(--c-line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgb(20 18 40/.05),0 24px 48px -28px rgb(20 18 40/.28);opacity:0;transform:translate(-50%,calc(-50% + 24px)) scale(.97);transition:opacity .6s,transform .9s var(--c-ease)}
+.gxc .cx-shot img{display:block;height:100%;width:auto}
+.gxc .cx-shot.cx-wide{height:auto;width:88%}
+.gxc .cx-shot.cx-wide img{width:100%;height:auto}
+.gxc .cx-shot.is-on{opacity:1;transform:translate(-50%,-50%)}
+.no-js .gxc .cx-shot:first-of-type{opacity:1}
+@media (max-width:860px){.gxc .cx-head,.gxc .cx-grid{grid-template-columns:1fr}.gxc .cx-stage{aspect-ratio:4/4.4}}
+@media (prefers-reduced-motion:reduce){.gxc .cx-shot,.gxc .cx-d,.gxc .cx-step{transition:none}}
 </style>
 </head>
 <body>
@@ -484,83 +515,51 @@
 </dialog>
   </div>
 
-  <!-- APP-FRAME: the check-in list beside the open pet's profile and style preview -->
-  <section class="section" id="checkin" aria-labelledby="checkin-h">
-    <div class="wrap">
-      <div class="grid">
-        <h2 class="span-5" id="checkin-h">Every check-in with its style preview</h2>
-        <p class="span-6 start-7 t-lead">Pick the pet from today's list and write your instructions. Groom-X reads the breed and the coat and draws the finished look, ready to send to the owner. <a class="link" href="#expectations">See how owners approve</a></p>
+  <!-- CHECK-IN: three guided steps beside the real Groom-X screens (Add Session, Session Notes, Image Generation) -->
+  <section class="gxc" id="checkin" aria-labelledby="checkin-h">
+    <div class="cx-wrap">
+      <div class="cx-head">
+        <h2 id="checkin-h">Every <span class="cx-nw">check-in</span> with its style preview</h2>
+        <p class="cx-lead">Start the session, choose the style and show the owner the finished look before you pick up the clippers.</p>
       </div>
-      <div class="ui app fill" role="img" aria-label="The Groom-X check-in list beside Bella's profile: a Standard Poodle with her grooming instructions and the style preview of a continental clip" data-ui-pause-host>
-        <div class="app__pane app__pane--list">
-          <div class="ui ui-panel ui-win" data-ui="window" data-open="Waiting" data-work="Previewing" data-done="Approved">
-            <div class="ui-win__bar">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb"><img class="ui-brand" src="../img/gx/groomx-icon-128.png" alt="" width="16" height="16" loading="lazy">Check-ins <i>/</i> <b>Today</b></span>
-              <span class="ui-spacer"></span>
-              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
-            </div>
-            <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Today<em>11</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>Clients</span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Sessions</span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Tools</span>
-                <span class="ui-win__label">Views</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Mobile van</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Cats</span>
-              </nav>
-              <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>Pet</span><span>Request</span><span>Status</span><span>Time</span></div>
-                <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar"><img src="../img/gx/gx-shih-tzu-160.webp" alt="" width="160" height="160" loading="lazy"></span><span class="ui-win__who">Milo</span><span class="ui-win__sub">Shih Tzu · teddy bear face</span><span class="ui-win__st is-done" data-st>Approved</span><span class="ui-win__age">9:05</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar"><img src="../img/gx/gx-cavalier-160.webp" alt="" width="160" height="160" loading="lazy"></span><span class="ui-win__who">Luna</span><span class="ui-win__sub">Cavalier · same as last visit</span><span class="ui-win__st is-done" data-st>Approved</span><span class="ui-win__age">9:20</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar"><img src="../img/gx/gx-poodle-clip-160.webp" alt="" width="160" height="160" loading="lazy"></span><span class="ui-win__who">Bella</span><span class="ui-win__sub">Standard Poodle · continental clip</span><span class="ui-win__st is-you" data-st>Preview sent</span><span class="ui-win__age">9:40</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar"><img src="../img/gx/gx-doodle-160.webp" alt="" width="160" height="160" loading="lazy"></span><span class="ui-win__who">Daisy</span><span class="ui-win__sub">Doodle · one inch all over</span><span class="ui-win__st" data-st>Waiting</span><span class="ui-win__age">10:10</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar"><img src="../img/gx/gx-airedale-160.webp" alt="" width="160" height="160" loading="lazy"></span><span class="ui-win__who">Rocky</span><span class="ui-win__sub">Airedale · hand strip, tidy beard</span><span class="ui-win__st" data-st>Waiting</span><span class="ui-win__age">10:30</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar"><img src="../img/gx/gx-cavalier-160.webp" alt="" width="160" height="160" loading="lazy"></span><span class="ui-win__who">Rosie</span><span class="ui-win__sub">Cavalier · ears long, feet tidy</span><span class="ui-win__st" data-st>Waiting</span><span class="ui-win__age">11:00</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar"><img src="../img/gx/gx-shih-tzu-160.webp" alt="" width="160" height="160" loading="lazy"></span><span class="ui-win__who">Teddy</span><span class="ui-win__sub">Shih Tzu · puppy cut</span><span class="ui-win__st" data-st>Waiting</span><span class="ui-win__age">11:30</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar"><img src="../img/gx/gx-doodle-160.webp" alt="" width="160" height="160" loading="lazy"></span><span class="ui-win__who">Coco</span><span class="ui-win__sub">Doodle · same as last visit</span><span class="ui-win__st" data-st>Waiting</span><span class="ui-win__age">12:15</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar"><img src="../img/gx/gx-airedale-160.webp" alt="" width="160" height="160" loading="lazy"></span><span class="ui-win__who">Duke</span><span class="ui-win__sub">Airedale · short summer trim</span><span class="ui-win__st" data-st>Waiting</span><span class="ui-win__age">13:00</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar"><img src="../img/gx/gx-poodle-clip-160.webp" alt="" width="160" height="160" loading="lazy"></span><span class="ui-win__who">Pearl</span><span class="ui-win__sub">Toy Poodle · lamb clip</span><span class="ui-win__st" data-st>Waiting</span><span class="ui-win__age">13:45</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
+      <div class="cx-grid">
+        <div class="cx-steps" role="tablist" aria-label="Check-in steps">
+          <button class="cx-step" role="tab" id="cx-tab-0" aria-selected="true"><span class="cx-num">01</span><span class="cx-t">Start the session</span><span class="cx-d">Choose the client, the pet, the groomer and the service. The check-in time fills in by itself.</span><span class="cx-bar" aria-hidden="true"><i></i></span></button>
+          <button class="cx-step" role="tab" id="cx-tab-1" aria-selected="false" tabindex="-1"><span class="cx-num">02</span><span class="cx-t">Choose the style</span><span class="cx-d">Pick a saved style such as a lion cut, or write your own instructions. Add the tools and any notes.</span><span class="cx-bar" aria-hidden="true"><i></i></span></button>
+          <button class="cx-step" role="tab" id="cx-tab-2" aria-selected="false" tabindex="-1"><span class="cx-num">03</span><span class="cx-t">Show the owner the finished look</span><span class="cx-d">Groom-X draws the pet in that style. Send it by email or text, or change the instructions and draw it again.</span><span class="cx-bar" aria-hidden="true"><i></i></span></button>
         </div>
-        <div class="app__pane app__pane--open">
-          <div class="ui ui-panel gx-pet">
-            <div class="gx-pet__head">
-              <span class="gx-pet__av"><img src="../img/gx/gx-poodle-clip-160.webp" alt="" width="160" height="160" loading="lazy"></span>
-              <span><span class="gx-pet__name">Bella</span><span class="gx-pet__sub">Standard Poodle · 4 years · curly, dense coat</span></span>
-              <span class="ui-chip">Preview sent 9:41</span>
-            </div>
-            <div class="gx-pet__body">
-              <div class="gx-pet__shot"><img src="../img/gx/gx-poodle-style-640.webp" alt="" width="640" height="640" loading="lazy"><span class="gx-pet__tag">Style preview</span></div>
-              <div>
-                <p class="gx-pet__lbl">Grooming instructions</p>
-                <p class="gx-pet__note">Continental clip: round pompoms on the legs and tail, full topknot, ears left long.</p>
-                <dl class="gx-pet__facts">
-                  <div><dt>Breed</dt><dd>Standard Poodle</dd></div>
-                  <div><dt>Coat type</dt><dd>Curly, dense</dd></div>
-                  <div><dt>Skin and coat check</dt><dd>No mats, no redness</dd></div>
-                  <div><dt>Last visit</dt><dd>6 weeks ago</dd></div>
-                </dl>
-                <div class="gx-pet__acts"><span class="ui-btn ui-btn--sm ui-btn--primary">Send to the owner</span><span class="ui-btn ui-btn--sm">Duplicate last session</span></div>
-              </div>
-            </div>
-            <div class="gx-pet__hist">
-              <p class="gx-pet__lbl">Past sessions</p>
-              <ul>
-                <li><b>Continental clip</b><span>12 Oct · approved by email</span></li>
-                <li><b>Puppy clip, short face</b><span>31 Aug · approved at the desk</span></li>
-                <li><b>Bath and tidy</b><span>19 Jul · no preview</span></li>
-              </ul>
-            </div>
-          </div>
+        <div class="cx-stage">
+          <figure class="cx-shot is-on" role="tabpanel" id="cx-pan-0" aria-labelledby="cx-tab-0"><img src="../img/gx/gx-scr-add-session.webp" alt="Groom-X Add Session screen with the client, pet, groomer, grooming service and check-in time" width="900" height="1226" decoding="async"></figure>
+          <figure class="cx-shot" role="tabpanel" id="cx-pan-1" aria-labelledby="cx-tab-1" inert><img src="../img/gx/gx-scr-session-notes.webp" alt="Groom-X Session Notes screen with saved styles, the tools and additional notes" width="900" height="1314" decoding="async"></figure>
+          <figure class="cx-shot cx-wide" role="tabpanel" id="cx-pan-2" aria-labelledby="cx-tab-2" inert><img src="../img/gx/gx-scr-style-preview.webp" alt="Groom-X image generation screen with the style preview of a Pomeranian beside the grooming instructions" width="1200" height="1015" decoding="async"></figure>
         </div>
       </div>
     </div>
+    <script>
+    (() => {
+      const root = document.getElementById('checkin'), tabs = [...root.querySelectorAll('.cx-step')], pans = [...root.querySelectorAll('.cx-shot')];
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let k = 0, bar, auto = !still;
+      const go = (n, focus) => {
+        k = n;
+        tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === n); t.tabIndex = i === n ? 0 : -1; });
+        pans.forEach((p, i) => { p.classList.toggle('is-on', i === n); p.inert = i !== n; });
+        if (focus) tabs[n].focus();
+        if (bar) bar.cancel();
+        if (!auto) return;
+        bar = tabs[n].querySelector('.cx-bar i').animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 4500, easing: 'linear', fill: 'forwards' });
+        bar.onfinish = () => go((k + 1) % tabs.length);
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => go(i));
+        t.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); auto = false; go((k + d + tabs.length) % tabs.length, true); } });
+      });
+      root.addEventListener('mouseenter', () => bar && bar.pause());
+      root.addEventListener('mouseleave', () => bar && bar.play());
+      const io = new IntersectionObserver(es => es.forEach(e => { if (!bar && e.isIntersecting) go(0); else if (bar) e.isIntersecting ? bar.play() : bar.pause(); }), { threshold: .35 });
+      io.observe(root);
+    })();
+    </script>
   </section>
 
   <!-- FEATURES 2x2 (two screens as two groups): the four features of the live page, each with its own fragment
