@@ -134,6 +134,241 @@
   #plans .rows > li:first-child { padding-top: 0; }
   #devices .dg { width: 100%; height: 100%; }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style id="gxh-css">
+.gxh{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--on);-webkit-font-smoothing:antialiased;line-height:1.6}
+.gxh h1,.gxh p,.gxh ul,.gxh li{font-family:inherit;text-transform:none}
+.gxh .hx-btn{font-family:inherit;text-transform:none;letter-spacing:normal;min-height:0;border:0}
+.gxh .hx-btn::before{content:none}
+.gxh{
+  --bg:#06050b;--bg-2:#0d0b17;--line:rgb(255 255 255/.08);--line-2:rgb(255 255 255/.14);
+  --on:#f5f4fa;--on-2:#a9a6bd;--on-3:#7d7a93;
+  --ink:#0f0e1a;--ink-2:#4a4860;--ink-3:#77758c;--ui-line:#ecebf1;--ui-soft:#f7f6fa;
+  --indigo:#444798;--magenta:#9c4c97;--teal:#1e97b7;
+  --grad:linear-gradient(90deg,#444798,#9c4c97);
+  --gt:linear-gradient(92deg,#9a9ef5 0%,#d986d2 50%,#62c9e4 100%);
+  --wrap:1200px;--gut:clamp(20px,4vw,48px);--ease:cubic-bezier(.16,1,.3,1);
+}
+.gxh *, .gxh,.gxh *::before,.gxh *::after{box-sizing:border-box}
+.gxh{margin:0;font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--on);-webkit-font-smoothing:antialiased;line-height:1.6}
+.gxh img,.gxh video,.gxh svg{display:block;max-width:100%}
+.gxh h1,.gxh p{margin:0}
+.gxh a{color:inherit;text-decoration:none}
+.gxh button{font:inherit}
+.gxh .hx-wrap{width:min(100% - 2*var(--gut),var(--wrap));margin-inline:auto}
+.gxh .hx-nw{white-space:nowrap}
+.gxh :focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:8px}
+.gxh .nav{position:sticky;top:0;z-index:40;background:rgb(6 5 11/.6);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid transparent;transition:border-color .3s,background-color .3s}
+.gxh .nav.stuck{border-bottom-color:var(--line);background:rgb(6 5 11/.82)}
+.gxh .nav__in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px}
+.gxh .nav__logo img{height:30px;width:auto}
+.gxh .nav__links{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgb(255 255 255/.03);box-shadow:inset 0 0 0 1px var(--line)}
+.gxh .nav__links a{padding:7px 15px;border-radius:999px;font-size:14px;font-weight:500;color:var(--on-2);transition:color .2s,background-color .2s}
+.gxh .nav__links a:hover{color:#fff}
+.gxh .nav__links a[aria-current]{color:#fff;background:rgb(255 255 255/.08)}
+.gxh .nav__end{display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.gxh .nav__login{padding:8px 14px;font-size:14px;font-weight:500;color:var(--on-2);transition:color .2s}
+.gxh .nav__login:hover{color:#fff}
+.gxh .nav__menu{display:none;width:42px;height:42px;border:0;border-radius:12px;background:rgb(255 255 255/.06);color:#fff;place-items:center;cursor:pointer}
+.gxh .hx-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;border:0;font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background-color .3s}
+.gxh .hx-btn:active{transform:scale(.97)}
+.gxh .hx-btn--p{color:#fff;background:var(--grad);box-shadow:inset 0 1px 0 rgb(255 255 255/.18)}
+.gxh .hx-btn--p:hover{filter:brightness(1.08)}
+.gxh .hx-btn--p svg{width:14px;height:14px;transition:transform .3s var(--ease)}
+.gxh .hx-btn--p:hover svg{transform:translateX(3px)}
+.gxh .hx-btn--g{color:var(--on);background:transparent;box-shadow:inset 0 0 0 1px var(--line-2)}
+.gxh .hx-btn--g:hover{background:rgb(255 255 255/.09)}
+.gxh .hx-btn--g .hx-pl{display:grid;place-items:center;width:26px;height:26px;margin-left:-10px;border-radius:50%;background:#fff;color:var(--ink)}
+.gxh .hx-btn--g .hx-pl svg{width:10px;height:10px;margin-left:2px}
+.gxh .btn--sm{height:38px;padding:0 16px;font-size:13.5px}
+.gxh .hx-hero{position:relative;overflow:hidden;isolation:isolate;padding-top:clamp(40px,6vw,84px)}
+.gxh .hx-copy{display:grid;justify-items:center;text-align:center;gap:22px}
+.gxh .hx-badge{position:relative;display:inline-flex;align-items:center;gap:10px;padding:5px 6px 5px 5px;border-radius:999px;font-size:13.5px;color:var(--on-2);background:transparent;box-shadow:inset 0 0 0 1px var(--line-2);transition:background-color .2s}
+.gxh .hx-badge:hover{background:rgb(255 255 255/.07)}
+.gxh .hx-badge__new{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;color:var(--ink);background:#fff}
+.gxh .hx-badge__go{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgb(255 255 255/.08)}
+.gxh .hx-badge__go svg{width:11px;height:11px}
+.gxh .hx-badge b{color:var(--on);font-weight:500}
+.gxh h1{font-size:clamp(40px,6.2vw,80px);font-weight:600;line-height:1.02;letter-spacing:-.045em;max-width:15ch;text-wrap:balance;color:#fff}
+.gxh h1 .hx-gt{color:#8f8ca6}
+.gxh .hx-lead{text-wrap:pretty;max-width:56ch;font-size:clamp(16px,1.35vw,19px);color:var(--on-2)}
+.gxh .hx-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:4px}
+.gxh .hx-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:2px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--on-3)}
+.gxh .hx-trust li{display:inline-flex;align-items:center;gap:7px}
+.gxh .hx-trust svg{width:15px;height:15px;color:var(--on-2)}
+.gxh .hx-stage{position:relative;margin-top:clamp(44px,5vw,72px);perspective:1800px}
+.gxh .hx-guides{position:absolute;inset:0;pointer-events:none;z-index:0}
+.gxh .hx-guides::before,.gxh .hx-guides::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.gxh .hx-guides::before{left:max(var(--gut),calc(50% - var(--wrap)/2))}
+.gxh .hx-guides::after{right:max(var(--gut),calc(50% - var(--wrap)/2))}
+.gxh .hx-hr{position:relative;height:1px;background:var(--line);margin-top:clamp(36px,4.5vw,56px)}
+.gxh .hx-hr i{position:absolute;top:-6px;width:13px;height:13px}
+.gxh .hx-hr i::before,.gxh .hx-hr i::after{content:"";position:absolute;background:var(--on-3)}
+.gxh .hx-hr i::before{left:6px;top:0;width:1px;height:13px}
+.gxh .hx-hr i::after{top:6px;left:0;height:1px;width:13px}
+.gxh .hx-hr i:first-child{left:calc(max(var(--gut),calc(50% - var(--wrap)/2)) - 6px)}
+.gxh .hx-hr i:last-child{right:calc(max(var(--gut),calc(50% - var(--wrap)/2)) - 6px)}
+.gxh .hx-who4{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13.5px;color:var(--on-3)}
+.gxh .hx-stack{display:flex}
+.gxh .hx-stack img{width:30px;height:30px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--bg)}
+.gxh .hx-stack img+img{margin-left:-9px}
+.gxh .hx-panel--film{padding:clamp(16px,2.6vw,36px)}
+.gxh .hx-screen{position:relative;overflow:hidden;border-radius:16px;background:#09080f;aspect-ratio:16/9;box-shadow:0 0 0 1px rgb(255 255 255/.16),0 30px 60px -30px rgb(0 0 0/.8)}
+.gxh .hx-screen video{display:block;width:100%;height:100%;object-fit:cover}
+.gxh .hx-vctl{position:absolute;right:16px;bottom:22px;display:flex;gap:8px}
+.gxh .hx-vctl button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:rgb(9 8 15/.78);color:#fff;cursor:pointer;box-shadow:inset 0 0 0 1px rgb(255 255 255/.2);transition:background-color .2s}
+.gxh .hx-vctl button:hover{background:rgb(9 8 15/.95)}
+.gxh .hx-vctl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gxh .hx-vctl .hx-i-on,.gxh .hx-vctl .hx-i-play{display:none}
+.gxh .hx-vctl [aria-pressed="true"] .hx-i-off,.gxh .hx-vctl [aria-pressed="true"] .hx-i-pause{display:none}
+.gxh .hx-vctl [aria-pressed="true"] .hx-i-on,.gxh .hx-vctl [aria-pressed="true"] .hx-i-play{display:block}
+.gxh .hx-vctl .hx-i-play{fill:currentColor;stroke:none;margin-left:2px}
+.gxh .hx-vprog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgb(255 255 255/.12)}
+.gxh .hx-vprog i{display:block;height:100%;width:0;background:#5cc9e6}
+.gxh .hx-panel{position:relative;overflow:hidden;border-radius:28px;padding:clamp(28px,4vw,56px) clamp(20px,4.5vw,64px) 0;background:linear-gradient(135deg,#2d2b6e 0%,#3d2f72 45%,#5e2f62 100%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.1)}
+.gxh .hx-panel::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(135deg,rgb(255 255 255/.05) 0 1px,transparent 1px 14px);-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.gxh .hx-panel .glass{border-radius:18px 18px 0 0;padding:8px 8px 0;background:rgb(255 255 255/.14);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2)}
+.gxh .hx-panel .app{border-radius:12px 12px 0 0}
+.gxh .phone{position:absolute;right:-56px;bottom:-36px;z-index:5;width:clamp(180px,17vw,228px);padding:8px;border-radius:36px;background:#0c0b14;box-shadow:inset 0 0 0 1px rgb(255 255 255/.14),0 30px 50px -20px rgb(0 0 0/.85)}
+.gxh .phone__s{position:relative;overflow:hidden;border-radius:29px;background:#fff;color:var(--ink);padding:34px 12px 14px}
+.gxh .phone__s::before{content:"";position:absolute;left:50%;top:9px;width:64px;height:18px;translate:-50% 0;border-radius:12px;background:#0c0b14}
+.gxh .mail__f{font-size:10px;color:var(--ink-3)}
+.gxh .mail__f b{display:block;font-size:12.5px;color:var(--ink)}
+.gxh .mail img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;margin:8px 0}
+.gxh .mail__q{font-size:11.5px;font-weight:600;margin-bottom:6px}
+.gxh .yn{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.gxh .yn span{display:grid;place-items:center;height:30px;border-radius:999px;font-size:11px;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--ui-line)}
+.gxh .yn .y{color:#fff;background:var(--grad);box-shadow:none;transition:transform .3s var(--ease)}
+.gxh .yn .y.tap{transform:scale(.92)}
+.gxh .hx-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gxh .hx-facts div{padding:28px clamp(16px,2.4vw,32px);border-left:1px solid var(--line);font-size:13.5px;color:var(--on-3)}
+.gxh .hx-facts div:first-child{border-left:0}
+.gxh .hx-facts b{display:block;font-size:clamp(22px,2.2vw,30px);font-weight:600;letter-spacing:-.03em;color:#fff;line-height:1.2;margin-bottom:2px}
+.gxh .hx-facts-sec{position:relative;padding:clamp(64px,7vw,96px) 0 clamp(64px,8vw,112px)}
+.gxh .hx-tilt{position:relative;transform-origin:50% 0;transform:rotateX(var(--rx,10deg)) scale(var(--sc,.96));transition:transform .1s linear;will-change:transform}
+.gxh .glass{position:relative;padding:8px;border-radius:22px;background:#1c1a2b;box-shadow:inset 0 0 0 1px rgb(255 255 255/.1),0 30px 60px -30px rgb(0 0 0/.9)}
+.gxh .app{position:relative;overflow:hidden;border-radius:16px;background:#fff;color:var(--ink);display:grid;grid-template-columns:200px minmax(0,1fr);height:clamp(400px,40vw,520px);font-size:13px}
+.gxh .fade{position:absolute;left:-10%;right:-10%;bottom:-2px;height:30%;background:linear-gradient(transparent,#15122c 90%);pointer-events:none;z-index:3}
+.gxh .sb{display:flex;flex-direction:column;gap:2px;padding:16px 12px;background:#fbfafd;border-right:1px solid var(--ui-line)}
+.gxh .sb__brand{display:flex;align-items:center;gap:9px;padding:2px 8px 16px;font-weight:600;font-size:14.5px}
+.gxh .sb__brand img{width:26px;height:26px}
+.gxh .sb__k{padding:12px 10px 6px;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a3a1b4}
+.gxh .sb a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;font-weight:500;color:var(--ink-3)}
+.gxh .sb a svg{width:16px;height:16px;flex:none}
+.gxh .sb a.on{color:var(--ink);background:#fff;box-shadow:0 0 0 1px var(--ui-line),0 2px 6px -2px rgb(20 18 40/.12)}
+.gxh .sb a.on svg{color:var(--magenta)}
+.gxh .sb a em{margin-left:auto;font-style:normal;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:#f2e6f1;color:#87397f}
+.gxh .sb__foot{margin-top:auto;display:flex;align-items:center;gap:9px;padding:10px 8px 0;border-top:1px solid var(--ui-line)}
+.gxh .sb__foot img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.gxh .sb__foot b{display:block;font-size:12.5px;line-height:1.2}
+.gxh .sb__foot small{font-size:11px;color:var(--ink-3)}
+.gxh .mn{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0}
+.gxh .tb{display:flex;align-items:center;gap:12px;height:54px;padding:0 18px;border-bottom:1px solid var(--ui-line)}
+.gxh .tb__crumb{font-weight:600;font-size:14px}
+.gxh .tb__crumb span{color:var(--ink-3);font-weight:400}
+.gxh .tb__search{margin-left:auto;display:flex;align-items:center;gap:8px;width:240px;height:34px;padding:0 12px;border-radius:10px;background:var(--ui-soft);box-shadow:inset 0 0 0 1px var(--ui-line);color:#9a98ac;font-size:12.5px}
+.gxh .tb__search svg{width:14px;height:14px}
+.gxh .tb__search kbd{margin-left:auto;font:500 11px Poppins;padding:1px 6px;border-radius:5px;background:#fff;box-shadow:0 0 0 1px var(--ui-line)}
+.gxh .ui-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:9px;font-size:12.5px;font-weight:500;color:#fff;background:var(--grad);white-space:nowrap}
+.gxh .ui-btn--l{color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--ui-line)}
+.gxh .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:0}
+.gxh .list{padding:14px 12px;border-right:1px solid var(--ui-line);overflow:hidden}
+.gxh .list__h{display:flex;align-items:center;justify-content:space-between;padding:0 6px 10px}
+.gxh .list__h b{font-size:13.5px}
+.gxh .list__h small{color:var(--ink-3);font-size:11.5px}
+.gxh .seg{display:flex;gap:2px;padding:3px;border-radius:9px;background:var(--ui-soft);font-size:11.5px;font-weight:500;color:var(--ink-3)}
+.gxh .seg span{padding:3px 9px;border-radius:7px}
+.gxh .seg span.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(20 18 40/.12)}
+.gxh .it{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:11px;padding:9px 8px;border-radius:11px}
+.gxh .it+.it{margin-top:2px}
+.gxh .it.sel{background:#faf5fa;box-shadow:inset 0 0 0 1.5px rgb(156 76 151/.32)}
+.gxh .av{width:36px;height:36px;border-radius:10px;overflow:hidden;flex:none}
+.gxh .av img{width:100%;height:100%;object-fit:cover}
+.gxh .it b{display:block;font-size:13px;line-height:1.25}
+.gxh .it span{font-size:11.5px;color:var(--ink-3)}
+.gxh .chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:999px;background:#f1f0f5;color:var(--ink-3);white-space:nowrap}
+.gxh .chip i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.gxh .chip--ok{background:#e3f5ec;color:#17784c}
+.gxh .chip--pv{background:#f4e8f3;color:#87397f}
+.gxh .chip--gen{background:#e9eafa;color:#3f43a0}
+.gxh .dt{padding:16px 18px;min-width:0;overflow:hidden}
+.gxh .dt__h{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.gxh .dt__h .av{width:40px;height:40px}
+.gxh .dt__h b{display:block;font-size:14.5px;line-height:1.2}
+.gxh .dt__h span{font-size:11.5px;color:var(--ink-3)}
+.gxh .dt__h .chip{margin-left:auto}
+.gxh .pv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gxh .ph{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#f1f0f5}
+.gxh .ph img{width:100%;height:100%;object-fit:cover}
+.gxh .ph .tg{position:absolute;left:8px;top:8px;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:600;background:rgb(255 255 255/.92)}
+.gxh .ph--after .tg{color:#fff;background:var(--grad)}
+.gxh .ph--after img{transition:filter .6s,opacity .6s}
+.gxh .gen .ph--after img{filter:blur(14px) saturate(.6);opacity:.6}
+.gxh .shim{position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgb(255 255 255/.6) 50%,transparent 70%);background-size:250% 100%;animation:gxh-sh 1.3s linear infinite;opacity:0;transition:opacity .3s}
+.gxh .gen .shim{opacity:1}
+@keyframes gxh-sh{from{background-position:120% 0}to{background-position:-30% 0}}
+.gxh .bar{position:absolute;left:10px;right:10px;bottom:10px;height:5px;border-radius:99px;background:rgb(255 255 255/.7);overflow:hidden;opacity:0;transition:opacity .3s}
+.gxh .bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px}
+.gxh .gen .bar{opacity:1}
+.gxh .gen .bar i{animation:gxh-fill 1.8s var(--ease) forwards}
+@keyframes gxh-fill{to{width:100%}}
+.gxh .ins{margin-top:12px;padding:10px 12px;border-radius:11px;background:var(--ui-soft);box-shadow:inset 0 0 0 1px var(--ui-line);font-size:12px;color:var(--ink-2)}
+.gxh .ins small{display:block;font-size:10.5px;font-weight:600;color:#a3a1b4;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.gxh .acts{display:flex;gap:8px;margin-top:12px}
+.gxh .sendbtn{transition:opacity .3s}
+.gxh .gen .sendbtn{opacity:.45}
+.gxh .fl{position:absolute;z-index:4;display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgb(13 12 24/.08),0 16px 32px -16px rgb(0 0 0/.6);font-size:12.5px;opacity:0;transform:translateY(12px) scale(.98);transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.gxh .fl.in{opacity:1;transform:none}
+.gxh .fl b{display:block;font-size:13.5px;font-weight:500;line-height:1.3}
+.gxh .fl small{color:var(--ink-3);font-size:11.5px}
+.gxh .fl__ic{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;flex:none}
+.gxh .fl__ic svg{width:18px;height:18px}
+.gxh .fl--ok{left:-28px;top:46%}
+.gxh .fl--ok .fl__ic{background:#e3f5ec;color:#17784c}
+.gxh .fl--tool{right:6%;top:-30px}
+.gxh .fl--tool .fl__ic{background:#fbe9ef;color:#b0365f}
+.gxh .fl--ok .live{display:none}
+@keyframes gxh-br{70%{box-shadow:0 0 0 8px rgb(63 209 142/0)}100%{box-shadow:0 0 0 0 rgb(63 209 142/0)}}
+.gxh dialog{padding:0;border:0;background:transparent;max-width:min(1100px,92vw);width:100%}
+.gxh dialog::backdrop{background:rgb(4 3 9/.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gxh dialog video{width:100%;border-radius:18px;box-shadow:0 0 0 1px var(--line-2)}
+.gxh .hx-x{position:absolute;right:-6px;top:-52px;width:42px;height:42px;border-radius:50%;border:0;background:rgb(255 255 255/.1);color:#fff;display:grid;place-items:center;cursor:pointer}
+.js .gxh [data-in]{opacity:0;transform:translateY(12px);transition:opacity .9s var(--ease),transform 1s var(--ease),filter .9s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
+.js .gxh .hx-ready [data-in]{opacity:1;transform:none;filter:none}
+@media (min-width:900px) and (max-height:720px){.gxh .hx-hero{padding-top:30px}
+.gxh .hx-copy{gap:16px}
+.gxh h1{font-size:clamp(38px,4.6vw,58px);max-width:20ch}
+.gxh .hx-stage{margin-top:40px}}
+@media (max-width:1100px){.gxh .fl--ok{left:-10px}
+.gxh .phone{right:8px}}
+@media (max-width:900px){.gxh .nav__links,.gxh .nav__login{display:none}
+.gxh .nav__in{grid-template-columns:1fr auto}
+.gxh .nav__menu{display:grid}
+.gxh .app{grid-template-columns:1fr}
+.gxh .sb{display:none}
+.gxh .fl{display:none}
+.gxh .hx-facts{grid-template-columns:1fr 1fr}
+.gxh .hx-facts div:nth-child(3){border-left:0}
+.gxh .hx-facts div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:640px){.gxh .body{grid-template-columns:1fr}
+.gxh .list{display:none}
+.gxh .tb__search{display:none}
+.gxh .hx-xs{display:none}
+.gxh .app{height:auto}
+.gxh .hx-ctas .hx-btn{flex:1 1 100%}
+.gxh .hx-tilt{--rx:0deg!important;--sc:1!important}
+.gxh .nav__end .hx-btn{display:none}
+.gxh .phone{display:none}
+.gxh .hx-who4{flex-direction:column;gap:8px}}
+@media (prefers-reduced-motion:reduce){.gxh *, .gxh{animation:none!important;transition:none!important}
+.gxh .hx-tilt{transform:none}
+.js .gxh [data-in]{opacity:1;transform:none;filter:none}
+.gxh .fl{opacity:1;transform:none}}
+/* the site header floats over the page: leave room for it above the badge */
+.gxh .hx-hero{padding-top:calc(76px + clamp(28px,4vw,64px))}
+@media (min-width:900px) and (max-height:720px){.gxh .hx-hero{padding-top:96px}}
+</style>
 </head>
 <body>
 <!-- type: software (check-in assistant app for pet groomers; site-kind software)
@@ -189,26 +424,59 @@
 </header>
 
 <main id="top">
-  <!-- HERO (film): the Groom-X product tour (57 s: title slide, every app screen, animated logo) in the cinema frame, its poster a frame of the tour; the play disc
-       plays it in the frame with controls and sound (layout.js, data-film) -->
-  <section class="hero hero--film" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text hero__in">
-      <div class="hero__media hero__fill">
-        <img src="../video/groomx-tour-poster-1280.jpg" srcset="../video/groomx-tour-poster-800.jpg 800w, ../video/groomx-tour-poster-1280.jpg 1280w, ../video/groomx-tour-poster-1920.jpg 1920w" sizes="(max-width: 639px) 1290px, 1280px" alt="The Groom-X app: the Dashboard with the month's grooms, first-time customers and total customers" width="1920" height="1080" style="--ly-pos: 70% 40%; --ly-pos-phone: 72% 40%" fetchpriority="high">
-        <div class="hero__over">
-          <div>
-            <h1 id="hero-h">Check-in assistant for pet groomers</h1>
-            <p class="hero__lead">Groom-X turns your grooming instructions into an image of the finished pet, so the owner approves the style before you start. Every plan is free for 30 days.</p>
-            <div class="btn-row"><a class="btn btn--primary" href="https://app.groomx.net/auth/signup">Start a free trial<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#plans">See the plans</a></div>
-          </div>
-          <button class="ly-play" type="button" data-film="../video/groomx-tour-1080.mp4" aria-label="Watch the Groom-X product tour, 57 seconds">
-            <span class="ly-play__disc"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.6v12.8c0 .8.9 1.3 1.6.9l10.3-6.4c.6-.4.6-1.3 0-1.7L6.1 1.7c-.7-.4-1.6.1-1.6.9Z" fill="currentColor"/></svg></span>
-            <span class="ly-play__label">Watch the product tour<small>The complete app, 0:57</small></span>
-          </button>
+  <!-- HERO: dark, centred headline over the Groom-X product tour (57 s, every app screen) in a brand panel that tilts
+       flat as it scrolls up; plays muted while on screen, with sound, pause and a full-screen "Watch with sound" -->
+  <div class="gxh">
+<section class="hx-hero" id="hero" aria-labelledby="h1">
+  <div class="hx-guides" aria-hidden="true"></div>
+  
+
+  <div class="hx-wrap hx-copy">
+    <a class="hx-badge" href="#features" data-in><span class="hx-badge__new">New</span><span><b>Duplicate grooming sessions</b><span class="hx-xs"> for your regulars</span></span><span class="hx-badge__go"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h7M6.5 3 9.5 6l-3 3"/></svg></span></a>
+    <h1 id="h1" data-in style="--d:1">The first <span class="hx-nw">check-in</span> assistant for <span class="hx-gt">pet grooming</span></h1>
+    <p class="hx-lead" data-in style="--d:2">Groom-X turns your grooming instructions into an accurate image of the finished pet, so owners approve the style before the groom begins.</p>
+    <div class="hx-ctas" data-in style="--d:3">
+      <a class="hx-btn hx-btn--p" href="https://app.groomx.net/auth/signup">Start your free trial<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
+      <button class="hx-btn hx-btn--g" type="button" id="watch"><span class="hx-pl"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 1v8l7-4z"/></svg></span>Watch with sound <span style="color:var(--on-3);font-size:13px">0:57</span></button>
+    </div>
+    <ul class="hx-trust" data-in style="--d:4">
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>30-day free trial</li>
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Four devices on every plan</li>
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Works with your booking software</li>
+    </ul>
+    <p class="hx-who4" data-in style="--d:5"><span class="hx-stack"><img src="../img/gx/gx-shih-tzu-160.webp" alt=""><img src="../img/gx/gx-cavalier-160.webp" alt=""><img src="../img/gx/gx-poodle-clip-160.webp" alt=""><img src="../img/gx/gx-doodle-160.webp" alt=""><img src="../img/gx/gx-airedale-160.webp" alt=""></span>Built for independent groomers, salons and grooming chains</p>
+  </div>
+  <div class="hx-hr" aria-hidden="true"><i></i><i></i></div>
+
+  <div class="hx-wrap hx-stage" data-in style="--d:4">
+    <div class="hx-tilt" id="tilt">
+     <div class="hx-panel hx-panel--film">
+      <div class="hx-screen">
+        <video id="hv" muted loop playsinline preload="metadata" poster="../video/groomx-tour-poster-1280.jpg" aria-label="Groom-X product tour, the complete app: sign-up, dashboard, clients and pets, adding a session in two steps, the style image and its approval, starting sessions, post-session notes, equipment alerts, staff and the subscription plan">
+          <source src="../video/groomx-tour-1080.mp4" type="video/mp4" media="(min-width: 1000px)">
+          <source src="../video/groomx-tour-720.mp4" type="video/mp4">
+        </video>
+        <div class="hx-vctl">
+          <button type="button" id="hsnd" aria-pressed="false" aria-label="Turn sound on"><svg class="hx-i-off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 4 6M21 9l-4 6"/></svg><svg class="hx-i-on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+          <button type="button" id="hpause" aria-pressed="false" aria-label="Pause the film"><svg class="hx-i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><svg class="hx-i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></button>
         </div>
+        <div class="hx-vprog" aria-hidden="true"><i id="hbar"></i></div>
       </div>
-    </div></div>
-  </section>
+     </div>
+    </div>
+  </div>
+  <div class="hx-facts-sec"><div class="hx-wrap hx-facts">
+    <div><b>30 days</b>Free trial on every plan</div>
+    <div><b>4 devices</b>Phone, tablet, laptop and desktop</div>
+    <div><b>6 plans</b>From $39.99 a month</div>
+    <div><b>24/7</b>Support through our virtual agent</div>
+  </div></div>
+</section>
+<dialog id="film" aria-label="Groom-X product film">
+  <button class="hx-x" type="button" id="close" aria-label="Close the film"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+  <video id="vid" src="../video/groomx-tour-720.mp4" poster="../video/groomx-tour-poster-1280.jpg" controls playsinline preload="none"></video>
+</dialog>
+  </div>
 
   <!-- APP-FRAME: the check-in list beside the open pet's profile and style preview -->
   <section class="section" id="checkin" aria-labelledby="checkin-h">
@@ -548,5 +816,45 @@
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
 <script type="module" src="../assets/diagrams/mount.js"></script>
+<script>
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.getElementById('hero');
+  requestAnimationFrame(() => hero.classList.add('hx-ready'));
+
+
+  // tilt flattens as the product comes up the screen
+  const tilt = document.getElementById('tilt');
+  if (!still) {
+    let raf = 0;
+    const upd = () => { raf = 0;
+      const r = tilt.getBoundingClientRect(), vh = innerHeight;
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.9)));
+      tilt.style.setProperty('--rx', (10 * (1 - p)).toFixed(2) + 'deg');
+      tilt.style.setProperty('--sc', (0.96 + 0.04 * p).toFixed(3));
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    addEventListener('resize', upd); upd();
+  }
+
+
+  // hero film: plays muted while on screen; pause, sound and progress
+  const hv = document.getElementById('hv'), hp = document.getElementById('hpause'), hs = document.getElementById('hsnd'), hb = document.getElementById('hbar');
+  let userPaused = still, onScreen = false;
+  const sync = () => { hp.setAttribute('aria-pressed', String(userPaused)); hp.setAttribute('aria-label', userPaused ? 'Play the film' : 'Pause the film'); (!userPaused && onScreen) ? hv.play().catch(() => {}) : hv.pause(); };
+  hp.addEventListener('click', () => { userPaused = !userPaused; sync(); });
+  hs.addEventListener('click', () => { hv.muted = !hv.muted; hs.setAttribute('aria-pressed', String(!hv.muted)); hs.setAttribute('aria-label', hv.muted ? 'Turn sound on' : 'Turn sound off'); if (!hv.muted) { userPaused = false; sync(); } });
+  hv.addEventListener('timeupdate', () => { hb.style.width = (hv.currentTime / (hv.duration || 57) * 100) + '%'; });
+  new IntersectionObserver(es => es.forEach(e => { onScreen = e.isIntersecting; sync(); }), { threshold: .3 }).observe(hv);
+
+  // film
+  const dlg = document.getElementById('film'), vid = document.getElementById('vid');
+  document.getElementById('watch').addEventListener('click', () => { hv.pause(); dlg.showModal(); vid.currentTime = 0; vid.play().catch(() => {}); });
+  const close = () => { vid.pause(); dlg.close(); };
+  document.getElementById('close').addEventListener('click', close);
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+  dlg.addEventListener('close', () => vid.pause());
+})();
+</script>
 </body>
 </html>
