@@ -406,6 +406,34 @@
 .no-js .gxc .cx-shot:first-of-type{opacity:1}
 @media (max-width:860px){.gxc .cx-head,.gxc .cx-grid{grid-template-columns:1fr}.gxc .cx-stage{height:clamp(380px,110vw,460px)}}
 @media (prefers-reduced-motion:reduce){.gxc .cx-shot,.gxc .cx-d,.gxc .cx-step{transition:none}}
+
+/* FEATURES (section 3): monday.com-style pill tabs and one big real screen on a brand-colour panel */
+.gxf{--f-navy:#0f0d24;--f-ease:cubic-bezier(.16,1,.3,1);background:var(--f-navy);color:#fff;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative;z-index:0;isolation:isolate;overflow:hidden;contain:paint}
+#features.gxf{min-height:0;height:auto;padding-block:clamp(48px,5.5vw,80px);margin-block:0}
+.gxf *{box-sizing:border-box}
+.gxf .fx-wrap{width:min(100% - 2*clamp(20px,4vw,48px),1200px);margin-inline:auto}
+.gxf .fx-hd{text-align:center;display:grid;justify-items:center;gap:12px;margin-bottom:28px}
+.gxf h2{margin:0;font-size:clamp(30px,3.6vw,46px);font-weight:600;line-height:1.08;letter-spacing:-.04em;max-width:none;color:#fff}
+.gxf .fx-nw{white-space:nowrap}
+.gxf .fx-sub{margin:0;color:#a9a6c4;font-size:16px;line-height:1.6}
+.gxf .fx-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:24px}
+.gxf .fx-tab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;border:1px solid rgb(255 255 255/.14);font-size:14px;font-weight:500;color:#d4d2e6;transition:background .3s,border-color .3s,color .3s}
+.gxf .fx-tab:hover{border-color:rgb(255 255 255/.3)}
+.gxf .fx-tab:focus-visible{outline:2px solid #5cc0dc;outline-offset:3px}
+.gxf .fx-tab i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--c);flex:none}
+.gxf .fx-tab svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gxf .fx-tab[aria-selected="true"]{background:#fff;color:#0f0d24;border-color:#fff}
+.gxf .fx-stage{position:relative;border-radius:22px;padding:clamp(24px,4vw,48px) clamp(20px,4vw,48px) 0;background:var(--c,#17809c);transition:background .6s;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,3vw,40px);align-items:end}
+.gxf .fx-txt{align-self:center;padding-bottom:clamp(24px,4vw,48px)}
+.gxf .fx-t{display:block;margin:0 0 10px;font-size:clamp(20px,2vw,24px);font-weight:600;letter-spacing:-.02em;line-height:1.3;color:#fff}
+.gxf .fx-d{margin:0;font-size:16px;line-height:1.6;color:rgb(255 255 255/.9);max-width:40ch}
+.gxf .fx-scr{position:relative;height:clamp(260px,28vw,360px)}
+.gxf .fx-shot{position:absolute;left:0;right:0;bottom:0;margin:0;max-height:100%;background:#fff;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 30px 60px -20px rgb(0 0 0/.45);opacity:0;transform:translateY(30px);transition:opacity .5s,transform .8s var(--f-ease)}
+.gxf .fx-shot img{display:block;width:100%;height:auto}
+.gxf .fx-shot.is-on{opacity:1;transform:none}
+@media (max-width:860px){.gxf .fx-stage{grid-template-columns:1fr}.gxf .fx-txt{padding-bottom:0}.gxf .fx-scr{height:min(62vw,300px)}}
+@media (max-width:560px){.gxf .fx-tab{font-size:13px;padding-right:12px}}
+@media (prefers-reduced-motion:reduce){.gxf .fx-shot,.gxf .fx-stage,.gxf .fx-tab{transition:none}}
 </style>
 </head>
 <body>
@@ -563,92 +591,40 @@
     </script>
   </section>
 
-  <!-- FEATURES 2x2 (two screens as two groups): the four features of the live page, each with its own fragment
-       or the style preview on the card ground -->
-  <section class="section g2" id="features" style="--h: 2" aria-labelledby="features-h">
-    <div class="wrap">
-      <div>
-        <div class="section-head">
-          <h2 id="features-h">Four jobs Groom-X does at the desk. <span class="muted">From the first visit to the year's figures.</span></h2>
-        </div>
-        <div class="grid">
-          <article class="card card--row card--open span-6 m-nolift">
-            <h3>Shows the pet's finished style first</h3>
-            <p>Groom-X reads the breed, the coat type and your instructions, and draws how the pet will look when you finish.</p>
-            <div class="panel"><img class="frame__img" src="../img/gx/gx-feat-style-800.webp" srcset="../img/gx/gx-feat-style-480.webp 480w, ../img/gx/gx-feat-style-800.webp 800w" sizes="(max-width: 639px) 342px, 628px" alt="A Groom-X style image of a long-coated Golden Retriever" width="800" height="800" loading="lazy"></div>
-          </article>
-          <article class="card card--row card--open span-6 m-nolift">
-            <h3>Repeats a pet's last session</h3>
-            <p>When a regular asks for the same look, duplicate the last session after the skin and coat check.</p>
-            <div class="panel" data-fx="grain-gradient" data-fx-seed="12" data-fx-params='{"speed":0,"grainMotion":0,"calm":0.25,"calmX":0.5,"calmY":0.8,"tint":0.6,"contrast":0.5}' style="--calm-k:0%">
-              <div class="stage stage--fade-b">
-                <div class="ui ui-notify at-rise fit" data-ui="notify" style="--fit-max: 400px; --ax: max(24px, 50% - 200px); --ay: calc(100% - 180px); --ay-sm: calc(100% - 180px)">
-                  <ul class="ui-notify__list" data-notify-list>
-                    <li class="ui-note"><span class="ui-avatar ui-note__av"><img src="../img/gx/gx-cavalier-160.webp" alt="" width="160" height="160" loading="lazy"></span><span class="ui-note__text"><span class="ui-note__title">Luna checked in<time>now</time></span><span class="ui-note__body">Same as the 3 Nov session</span></span></li>
-                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Skin and coat check done<time>1m</time></span><span class="ui-note__body">No mats, coat in good condition</span></span></li>
-                    <li class="ui-note"><span class="ui-avatar ui-note__av"><img src="../img/gx/gx-shih-tzu-160.webp" alt="" width="160" height="160" loading="lazy"></span><span class="ui-note__text"><span class="ui-note__title">Milo's session copied<time>8m</time></span><span class="ui-note__body">Teddy bear face, owner approved</span></span></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-      <div class="grid">
-        <article class="card card--row card--open span-6 m-nolift">
-          <h3>Tracks wear on each groomer's tools</h3>
-          <p>Groom-X logs the tools used in each session and says when they need sharpening, a service or replacing.</p>
-          <div class="panel" data-fx="grain-gradient" data-fx-seed="27" data-fx-params='{"speed":0,"grainMotion":0,"calm":0.25,"calmX":0.5,"calmY":0.8,"tint":0.6,"contrast":0.5}' style="--calm-k:0%">
-            <div class="stage stage--fade-b">
-              <div class="ui ui-panel ui-checks at-rise fit" data-ui="checklist" data-ui-loop style="--fit-max: 400px; --ax: max(24px, 50% - 200px); --ay: 56px; --ay-sm: 32px">
-                <div class="ui-checks__head">
-                  <div class="ui-title">Tool care this week</div>
-                  <span class="ui-spacer"></span>
-                  <div class="ui-meta" data-checks-count>2 of 5</div>
-                </div>
-                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
-                <ul class="ui-checks__list">
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Replace the dryer filter</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Oil clipper blade #4F</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Sharpen blade #10, 38 sessions</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Service the curved shears</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Check the table motor</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </article>
-        <article class="card card--row card--open span-6 m-nolift">
-          <h3>Shows your pet salon at a glance</h3>
-          <p>One dashboard shows your trends, with insights and a comparison with the same month last year.</p>
-          <div class="panel" data-fx="grain-gradient" data-fx-seed="41" data-fx-params='{"speed":0,"grainMotion":0,"calm":0.25,"calmX":0.5,"calmY":0.8,"tint":0.6,"contrast":0.5}' style="--calm-k:0%">
-            <div class="stage stage--fade-b">
-              <div class="ui ui-panel ui-stat at-rise fit to-edge" data-ui="stat" data-ui-opts='{"fill":true}' data-from="368" data-to="412" data-suffix="" style="--fit-max: 420px; --ax: max(24px, 50% - 210px); --ay: 56px; --ay-sm: 32px">
-                <div class="ui-stat__head">
-                  <div class="ui-stat__top">
-                    <span class="ui-stat__label">Grooms in November</span>
-                    <span class="ui-stat__range">This year<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span>
-                  </div>
-                  <div class="ui-stat__line">
-                    <span class="ui-stat__num" data-stat-num>412</span>
-                    <span class="ui-chip ui-chip--plain ui-stat__delta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 9.5v-7M3 5.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>44</span>
-                    <span class="ui-stat__sub">vs. November last year</span>
-                  </div>
-                </div>
-                <div class="ui-stat__chart">
-                  <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
-                    <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
-                    <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
-                    <g class="ui-stat__bars"><rect rx="3" x="0.00" y="52" width="21.14" height="68"/><rect rx="3" x="29.14" y="58" width="21.14" height="62"/><rect rx="3" x="58.29" y="47" width="21.14" height="73"/><rect rx="3" x="87.43" y="44" width="21.14" height="76"/><rect rx="3" x="116.57" y="40" width="21.14" height="80"/><rect rx="3" x="145.71" y="35" width="21.14" height="85"/><rect rx="3" x="174.86" y="38" width="21.14" height="82"/><rect rx="3" x="204.00" y="41" width="21.14" height="79"/><rect rx="3" x="233.14" y="36" width="21.14" height="84"/><rect rx="3" x="262.29" y="32" width="21.14" height="88"/><rect rx="3" x="291.43" y="29" width="21.14" height="91"/><rect rx="3" x="320.57" y="26" width="21.14" height="94"/><rect rx="3" x="349.71" y="23" width="21.14" height="97"/><rect rx="3" x="378.86" y="18" width="21.14" height="102"/></g>
-                  </svg>
-                  <div class="ui-stat__axis" aria-hidden="true"><span>Nov 1</span><span>Nov 15</span><span>Nov 30</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
+  <!-- FEATURES: pill tabs (monday.com style) and one big real Groom-X screen on a brand-colour panel that follows the tab -->
+  <section class="gxf" id="features" aria-labelledby="features-h">
+    <div class="fx-wrap">
+      <div class="fx-hd"><h2 id="features-h">Four jobs <span class="fx-nw">Groom-X</span> does at the desk</h2><p class="fx-sub">From the first visit to the year's figures.</p></div>
+      <div class="fx-tabs" role="tablist" aria-label="Groom-X features"><button class="fx-tab" role="tab" id="fx-tab-0" aria-selected="true" style="--c:#1e97b7" data-c="#17809c" data-t="Shows the pet's finished style first" data-d="Groom-X reads the breed, the coat type and your instructions, and draws how the pet will look when you finish."><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></i>Style preview</button><button class="fx-tab" role="tab" id="fx-tab-1" aria-selected="false" tabindex="-1" style="--c:#5b5fc7" data-c="#444798" data-t="Repeats a pet's last session" data-d="Open the pet's past sessions and duplicate the last one when a regular wants the same look."><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></i>Repeat sessions</button><button class="fx-tab" role="tab" id="fx-tab-2" aria-selected="false" tabindex="-1" style="--c:#b05aab" data-c="#8e4589" data-t="Tracks wear on each groomer's tools" data-d="Each tool has a remaining use limit, and Groom-X marks the ones that need attention."><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg></i>Tool wear</button><button class="fx-tab" role="tab" id="fx-tab-3" aria-selected="false" tabindex="-1" style="--c:#2a9f8f" data-c="#1f6f8a" data-t="Shows your pet salon at a glance" data-d="One dashboard shows completed grooms, first-time and total customers, and repeat against first-time customers by month or year."><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 6-6"/></svg></i>Salon dashboard</button></div>
+      <div class="fx-stage" role="tabpanel" aria-labelledby="fx-tab-0" style="--c:#17809c">
+        <div class="fx-txt" aria-live="polite"><h3 class="fx-t">Shows the pet's finished style first</h3><p class="fx-d">Groom-X reads the breed, the coat type and your instructions, and draws how the pet will look when you finish.</p></div>
+        <div class="fx-scr"><figure class="fx-shot is-on"><img src="../img/gx/gx-scr-style-preview-wide.webp" alt="Groom-X image generation screen with the style preview of a Pomeranian" width="1200" height="660" loading="lazy" decoding="async"></figure><figure class="fx-shot" inert><img src="../img/gx/gx-scr-past-sessions.webp" alt="Groom-X past session history with a Duplicate button on each session" width="1200" height="580" loading="lazy" decoding="async"></figure><figure class="fx-shot" inert><img src="../img/gx/gx-scr-tools.webp" alt="Groom-X tools management table with each tool's remaining use limit and status" width="1200" height="967" loading="lazy" decoding="async"></figure><figure class="fx-shot" inert><img src="../img/gx/gx-scr-dashboard-chart.webp" alt="Groom-X dashboard chart comparing repeat and first-time customers by month" width="1200" height="603" loading="lazy" decoding="async"></figure></div>
       </div>
     </div>
+    <script>
+    (() => {
+      const root = document.getElementById('features'), tabs = [...root.querySelectorAll('.fx-tab')], shots = [...root.querySelectorAll('.fx-shot')];
+      const stage = root.querySelector('.fx-stage'), title = root.querySelector('.fx-t'), desc = root.querySelector('.fx-d');
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let k = 0, t = null, auto = !still, seen = false, hover = false;
+      const go = (n, focus) => {
+        k = n;
+        tabs.forEach((x, i) => { x.setAttribute('aria-selected', i === n); x.tabIndex = i === n ? 0 : -1; });
+        shots.forEach((x, i) => { x.classList.toggle('is-on', i === n); x.inert = i !== n; });
+        stage.style.setProperty('--c', tabs[n].dataset.c); stage.setAttribute('aria-labelledby', tabs[n].id);
+        title.textContent = tabs[n].dataset.t; desc.textContent = tabs[n].dataset.d;
+        if (focus) tabs[n].focus();
+      };
+      const tick = () => { clearInterval(t); t = null; if (auto && seen && !hover) t = setInterval(() => go((k + 1) % tabs.length), 4500); };
+      tabs.forEach((x, i) => {
+        x.addEventListener('click', () => { go(i); tick(); });
+        x.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); auto = false; go((k + d + tabs.length) % tabs.length, true); tick(); } });
+      });
+      root.addEventListener('mouseenter', () => { hover = true; tick(); });
+      root.addEventListener('mouseleave', () => { hover = false; tick(); });
+      new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; tick(); }), { threshold: .3 }).observe(root);
+    })();
+    </script>
   </section>
 
   <!-- RETENTION (surface band, 1 of 2; moment: counter-rolls on the two figures from the live page) -->
