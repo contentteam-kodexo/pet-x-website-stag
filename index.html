@@ -1073,20 +1073,20 @@
       <div class="gx-work__scene">
         <div class="gx-work__frame">
           <div class="gx-work__stage gx-film">
-            <!-- the Pet-X explainer (68 s, with music): the check-in problem (vague requests, the cost, misaligned expectations),
-                 then the answer (Groom-X: show it, agree on it, groom with confidence), the App and Books, the founder and team.
-                 Muted and inline so it may autoplay; paused off screen, and not started for visitors who ask for reduced motion -->
-            <video class="gx-film__v" muted loop playsinline preload="metadata" poster="video/petx-explainer-poster.jpg" width="1280" height="720"
-              aria-label="Pet-X Solutions explainer: why vague check-in requests lead to unhappy clients, and how Groom-X lets groomers and pet parents agree on the style before the groom">
+            <!-- the Groom-X film (30 s, with music): grooming instructions become a style image the owner approves, with
+                 dashboard totals, tool alerts and the real app. Muted and inline so it may autoplay; paused off screen,
+                 and not started for visitors who ask for reduced motion -->
+            <video class="gx-film__v" muted loop playsinline preload="metadata" poster="video/groomx-film-poster.jpg" width="1280" height="720"
+              aria-label="Groom-X film: a groomer writes the grooming instructions, Groom-X creates the style image, and the owner approves it before the groom">
               <!-- large and high-resolution screens get the 1080p file; phones keep the lighter 720p one -->
-              <source src="video/petx-explainer-1080.mp4" type="video/mp4" media="(min-width: 1100px), (min-width: 700px) and (min-resolution: 1.5dppx)">
-              <source src="video/petx-explainer-720.mp4" type="video/mp4">
+              <source src="video/groomx-film-1080.mp4" type="video/mp4" media="(min-width: 1100px), (min-width: 700px) and (min-resolution: 1.5dppx)">
+              <source src="video/groomx-film-720.mp4" type="video/mp4">
             </video>
             <button class="gx-film__btn gx-film__snd" type="button" aria-label="Turn sound on" aria-pressed="false">
               <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 4 6M21 9l-4 6" fill="none"/></svg>
               <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg>
             </button>
-            <button class="gx-film__btn" type="button" aria-label="Pause the explainer video" aria-pressed="false">
+            <button class="gx-film__btn" type="button" aria-label="Pause the Groom-X film" aria-pressed="false">
               <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
               <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
             </button>
@@ -1931,7 +1931,7 @@
   const v = document.querySelector('.gx-film__v'), btn = document.querySelector('.gx-film__btn:not(.gx-film__snd)'), snd = document.querySelector('.gx-film__snd');
   if (!v || !btn) return;
   let userPaused = matchMedia('(prefers-reduced-motion: reduce)').matches, onScreen = false;
-  const sync = () => { const paused = userPaused; btn.setAttribute('aria-pressed', String(paused)); btn.setAttribute('aria-label', paused ? 'Play the explainer video' : 'Pause the explainer video');
+  const sync = () => { const paused = userPaused; btn.setAttribute('aria-pressed', String(paused)); btn.setAttribute('aria-label', paused ? 'Play the Groom-X film' : 'Pause the Groom-X film');
     if (!paused && onScreen) { v.play().catch(() => {}); } else { v.pause(); } };
   btn.addEventListener('click', () => { userPaused = !userPaused; sync(); });
   // sound starts off (browsers only autoplay muted video); the visitor turns it on, which also plays the film
