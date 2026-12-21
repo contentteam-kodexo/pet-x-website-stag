@@ -689,6 +689,58 @@
   }
   @media (prefers-reduced-motion: reduce) { .pg-strip.is-spin, .pg-pill, .pg-card, .pg-swap, .pg-save, .pg-col { transition: none !important; } }
 #pricing.gx-price{min-height:0;height:auto;padding-block:clamp(48px,5.5vw,80px);margin-block:0}
+
+/* DEVICES (section 7): animated hub, Groom-X logo at the centre, data moving to the devices, from booking software and to the owner */
+.gxd{--d-navy:#0f0d24;--d-card:#17152e;--d-line:rgb(255 255 255/.1);--d-mut:#a9a6c4;--d-ease:cubic-bezier(.16,1,.3,1);background:var(--d-navy);color:#fff;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative;z-index:0;isolation:isolate;overflow:hidden;contain:paint}
+#devices.gxd{min-height:0;height:auto;padding-block:clamp(48px,5.5vw,80px);margin-block:0}
+.gxd *{box-sizing:border-box}
+.gxd .dx-wrap{width:min(100% - 2*clamp(20px,4vw,48px),1200px);margin-inline:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(24px,4vw,64px);align-items:center}
+.gxd h2{margin:0;font-size:clamp(30px,3.6vw,46px);font-weight:600;line-height:1.08;letter-spacing:-.04em;color:#fff}
+.gxd .dx-lead{margin:14px 0 0;font-size:16.5px;line-height:1.6;color:var(--d-mut);max-width:46ch}
+.gxd .dx-checks{list-style:none;display:grid;gap:12px;margin:24px 0 0;padding:0}
+.gxd .dx-checks li{display:flex;gap:12px;align-items:center;font-size:15px;color:#e4e2f0}
+.gxd .dx-checks li::before{content:"";width:22px;height:22px;border-radius:50%;flex:none;background:rgb(92 192 220/.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8.5 2.6 2.6L12 5.5' fill='none' stroke='%235cc0dc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.gxd .dx-hub{position:relative;width:100%;max-width:620px;margin-left:auto;aspect-ratio:1/1}
+.gxd .dx-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gxd .dx-grid{stroke:rgb(255 255 255/.045);stroke-width:1}
+.gxd .dx-base{fill:none;stroke:rgb(255 255 255/.12);stroke-width:1.4}
+.gxd .dx-flow{fill:none;stroke:url(#dx-g);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1}
+.gxd .dx-orbit{fill:none;stroke:rgb(255 255 255/.09);stroke-width:1}
+.gxd .dx-orbit2{fill:none;stroke:rgb(156 76 151/.35);stroke-width:1.2;stroke-dasharray:2 10;transform-origin:300px 300px;animation:dx-spin 40s linear infinite}
+.gxd .dx-orbit3{fill:none;stroke:rgb(30 151 183/.4);stroke-width:1.2;stroke-dasharray:60 300;stroke-linecap:round;transform-origin:300px 300px;animation:dx-spin 14s linear infinite reverse}
+.gxd .dx-pk{fill:#fff}
+.gxd .dx-pk-h{opacity:.55}
+@keyframes dx-spin{to{transform:rotate(360deg)}}
+.gxd .dx-core{position:absolute;left:50%;top:50%;width:25%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#24214a,#141228 70%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.1),0 30px 60px -20px rgb(0 0 0/.7)}
+.gxd .dx-core::before{content:"";position:absolute;inset:-5px;border-radius:50%;padding:1.5px;background:conic-gradient(from var(--dx-a,0deg),#1e97b7,#444798,#9c4c97,#1e97b7);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:dx-ring 6s linear infinite}
+@property --dx-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes dx-ring{to{--dx-a:360deg}}
+.gxd .dx-core{align-content:center;gap:6px}
+.gxd .dx-core img{display:block;width:40%;height:auto;margin:0 auto}
+.gxd .dx-core span{display:block;font-size:clamp(11px,1vw,13px);font-weight:600;letter-spacing:-.01em;white-space:nowrap;color:#fff;text-align:center}
+.gxd .dx-node{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:16px;background:var(--d-card);box-shadow:inset 0 0 0 1px var(--d-line);white-space:nowrap}
+.gxd .dx-ic{position:relative;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(150deg,rgb(30 151 183/.28),rgb(156 76 151/.22));flex:none}
+.gxd .dx-ic svg{width:20px;height:20px;fill:none;stroke:#e4f4f9;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gxd .dx-ic::after{content:"";position:absolute;inset:-4px;border-radius:14px;box-shadow:0 0 0 1.5px #5cc0dc;opacity:0}
+.gxd .dx-node b{display:block;font-size:13.5px;font-weight:600;line-height:1.2}
+.gxd .dx-node small{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--d-mut);margin-top:2px}
+.gxd .dx-node small i{width:6px;height:6px;border-radius:50%;background:#33c48a}
+.gxd .dx-ext .dx-ic{background:rgb(255 255 255/.06);box-shadow:inset 0 0 0 1px rgb(255 255 255/.14)}
+.gxd .dx-ext small i{background:#b05aab}
+.gxd .is-live .dx-ic::after{animation:dx-hit 3.2s var(--d-ease) infinite;animation-delay:var(--hit,0s)}
+@keyframes dx-hit{0%,72%{opacity:0;transform:scale(.9)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.15)}}
+/* entry */
+.js .gxd .dx-node,.js .gxd .dx-core{opacity:0}
+.gxd .is-in .dx-core{animation:dx-pop .9s var(--d-ease) both}
+.gxd .is-in .dx-node{animation:dx-node .8s var(--d-ease) both;animation-delay:var(--in,.4s)}
+.gxd .is-in .dx-flow{transition:stroke-dashoffset 1.2s cubic-bezier(.65,0,.35,1);transition-delay:var(--in,.4s);stroke-dashoffset:0}
+.gxd .dx-pks{opacity:0;transition:opacity .6s}
+.gxd .is-live .dx-pks{opacity:1}
+@keyframes dx-pop{from{opacity:0;transform:translate(-50%,-50%) scale(.8)}to{opacity:1;transform:translate(-50%,-50%)}}
+@keyframes dx-node{from{opacity:0;transform:translate(-50%,-50%) translateY(12px) scale(.96)}to{opacity:1;transform:translate(-50%,-50%)}}
+@media (max-width:900px){.gxd .dx-wrap{grid-template-columns:1fr}.gxd .dx-hub{margin:8px auto 0}}
+@media (max-width:560px){.gxd .dx-node{padding:6px 8px 6px 6px;gap:7px;border-radius:12px}.gxd .dx-ic{width:28px;height:28px;border-radius:8px}.gxd .dx-ic svg{width:15px;height:15px}.gxd .dx-node b{font-size:11.5px}.gxd .dx-node small{display:none}}
+@media (prefers-reduced-motion:reduce){.js .gxd .dx-node,.js .gxd .dx-core{opacity:1}.gxd .dx-flow{stroke-dashoffset:0}.gxd .dx-orbit2,.gxd .dx-orbit3,.gxd .dx-core::before{animation:none}.gxd .dx-pks{display:none}.gxd .is-in .dx-core,.gxd .is-in .dx-node{animation:none}}
 </style>
 </head>
 <body>
@@ -1106,25 +1158,39 @@
   </script>
   </section>
 
-  <!-- DEVICES (split-text-left with a diagram card: Groom-X and where it runs) -->
-  <section class="section" id="devices" aria-labelledby="devices-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-5">
-          <h2 id="devices-h">Groom-X on the devices at your desk</h2>
-          <p class="t-lead" style="margin-top: var(--s-5)">Use Groom-X on four devices at once at no extra cost: a phone, a tablet, a laptop or a desktop. It links with your booking software, or works on its own.</p>
-          <ul class="checks" style="margin-top: var(--s-6)">
-            <li>Four devices on every plan</li>
-            <li>Links with scheduling software</li>
-            <li>Every update included, no extra fee</li>
-          </ul>
-          <p style="margin-top: var(--s-6)"><a class="link" href="#faq">Read the questions</a></p>
-        </div>
-        <div class="frame frame--split span-6 start-7" data-visual>
-          <div class="dg" data-diagram><script type="application/json">{"layout":"hub","alt":"Groom-X runs on a phone, a tablet, a laptop and a desktop, links with booking software and emails the owner.","center":{"label":"Groom-X","icon":"ui:scissors"},"spokes":[{"label":"Phone","icon":"ui:smartphone"},{"label":"Tablet","icon":"ui:tablet"},{"label":"Laptop","icon":"ui:laptop"},{"label":"Desktop","icon":"ui:monitor"},{"label":"Booking software","icon":"ui:calendar"},{"label":"Owner's email","icon":"ui:mail"}]}</script></div>
-        </div>
+  <!-- DEVICES: animated hub. The Groom-X logo sits at the centre in a turning brand ring; curved lines draw out to the four
+       devices, in from booking software and out to the owner's email, and light moves along them; each node rings as
+       the light reaches it. Nothing moves for reduced motion. -->
+  <section class="gxd" id="devices" aria-labelledby="devices-h">
+    <div class="dx-wrap">
+      <div>
+        <h2 id="devices-h">Groom-X on the devices at your desk</h2>
+        <p class="dx-lead">Use Groom-X on four devices at once at no extra cost: a phone, a tablet, a laptop or a desktop. It links with your booking software, or works on its own.</p>
+        <ul class="dx-checks"><li>Four devices on every plan</li><li>Links with scheduling software</li><li>Every update included, no extra fee</li></ul>
+      </div>
+      <div class="dx-hub" role="img" aria-label="Groom-X in the centre, connected to a phone, a tablet, a laptop and a desktop, taking bookings in from booking software and sending approved images to the owner's email">
+          <svg class="dx-svg" viewBox="0 0 600 600" aria-hidden="true">
+            <defs><linearGradient id="dx-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="600"><stop offset="0" stop-color="#5cc0dc"/><stop offset=".55" stop-color="#7a7fe0"/><stop offset="1" stop-color="#c47ac0"/></linearGradient>
+            <radialGradient id="dx-r"><stop offset="0" stop-color="#9fe1f2" stop-opacity=".9"/><stop offset="1" stop-color="#5cc0dc" stop-opacity="0"/></radialGradient>
+            <radialGradient id="dx-fade" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            <mask id="dx-m"><rect width="600" height="600" fill="url(#dx-fade)"/></mask></defs>
+            <g mask="url(#dx-m)"><line class="dx-grid" x1="60" y1="0" x2="60" y2="600"/><line class="dx-grid" x1="0" y1="60" x2="600" y2="60"/><line class="dx-grid" x1="120" y1="0" x2="120" y2="600"/><line class="dx-grid" x1="0" y1="120" x2="600" y2="120"/><line class="dx-grid" x1="180" y1="0" x2="180" y2="600"/><line class="dx-grid" x1="0" y1="180" x2="600" y2="180"/><line class="dx-grid" x1="240" y1="0" x2="240" y2="600"/><line class="dx-grid" x1="0" y1="240" x2="600" y2="240"/><line class="dx-grid" x1="300" y1="0" x2="300" y2="600"/><line class="dx-grid" x1="0" y1="300" x2="600" y2="300"/><line class="dx-grid" x1="360" y1="0" x2="360" y2="600"/><line class="dx-grid" x1="0" y1="360" x2="600" y2="360"/><line class="dx-grid" x1="420" y1="0" x2="420" y2="600"/><line class="dx-grid" x1="0" y1="420" x2="600" y2="420"/><line class="dx-grid" x1="480" y1="0" x2="480" y2="600"/><line class="dx-grid" x1="0" y1="480" x2="600" y2="480"/><line class="dx-grid" x1="540" y1="0" x2="540" y2="600"/><line class="dx-grid" x1="0" y1="540" x2="600" y2="540"/></g>
+            <circle class="dx-orbit" cx="300" cy="300" r="118"/><circle class="dx-orbit2" cx="300" cy="300" r="150"/><circle class="dx-orbit3" cx="300" cy="300" r="186"/><circle class="dx-orbit" cx="300" cy="300" r="186"/>
+            <path class="dx-base" d="M246 268 C180 236, 190 170, 150 170"/><path class="dx-flow" id="dx-p-phone" d="M246 268 C180 236, 190 170, 150 170" pathLength="1" style="--in:0.50s"/><path class="dx-base" d="M354 268 C420 236, 410 170, 450 170"/><path class="dx-flow" id="dx-p-tablet" d="M354 268 C420 236, 410 170, 450 170" pathLength="1" style="--in:0.62s"/><path class="dx-base" d="M246 332 C180 364, 190 430, 150 430"/><path class="dx-flow" id="dx-p-laptop" d="M246 332 C180 364, 190 430, 150 430" pathLength="1" style="--in:0.74s"/><path class="dx-base" d="M354 332 C420 364, 410 430, 450 430"/><path class="dx-flow" id="dx-p-desktop" d="M354 332 C420 364, 410 430, 450 430" pathLength="1" style="--in:0.86s"/><path class="dx-base" d="M300 92 L300 222"/><path class="dx-flow" id="dx-p-booking" d="M300 92 L300 222" pathLength="1" style="--in:0.98s"/><path class="dx-base" d="M300 378 L300 512"/><path class="dx-flow" id="dx-p-email" d="M300 378 L300 512" pathLength="1" style="--in:1.10s"/>
+            <g class="dx-pks"><g><circle class="dx-pk-h" r="6" fill="url(#dx-r)"/><circle class="dx-pk" r="2.6"/><animateMotion dur="3.2s" begin="0.00s" repeatCount="indefinite" ><mpath href="#dx-p-phone"/></animateMotion></g><g><circle class="dx-pk-h" r="6" fill="url(#dx-r)"/><circle class="dx-pk" r="2.6"/><animateMotion dur="3.2s" begin="1.60s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#dx-p-phone"/></animateMotion></g><g><circle class="dx-pk-h" r="6" fill="url(#dx-r)"/><circle class="dx-pk" r="2.6"/><animateMotion dur="3.2s" begin="0.53s" repeatCount="indefinite" ><mpath href="#dx-p-tablet"/></animateMotion></g><g><circle class="dx-pk-h" r="6" fill="url(#dx-r)"/><circle class="dx-pk" r="2.6"/><animateMotion dur="3.2s" begin="2.13s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#dx-p-tablet"/></animateMotion></g><g><circle class="dx-pk-h" r="6" fill="url(#dx-r)"/><circle class="dx-pk" r="2.6"/><animateMotion dur="3.2s" begin="1.06s" repeatCount="indefinite" ><mpath href="#dx-p-laptop"/></animateMotion></g><g><circle class="dx-pk-h" r="6" fill="url(#dx-r)"/><circle class="dx-pk" r="2.6"/><animateMotion dur="3.2s" begin="2.66s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#dx-p-laptop"/></animateMotion></g><g><circle class="dx-pk-h" r="6" fill="url(#dx-r)"/><circle class="dx-pk" r="2.6"/><animateMotion dur="3.2s" begin="1.59s" repeatCount="indefinite" ><mpath href="#dx-p-desktop"/></animateMotion></g><g><circle class="dx-pk-h" r="6" fill="url(#dx-r)"/><circle class="dx-pk" r="2.6"/><animateMotion dur="3.2s" begin="3.19s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#dx-p-desktop"/></animateMotion></g><g><circle class="dx-pk-h" r="6" fill="url(#dx-r)"/><circle class="dx-pk" r="2.6"/><animateMotion dur="3.2s" begin="2.12s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#dx-p-booking"/></animateMotion></g><g><circle class="dx-pk-h" r="6" fill="url(#dx-r)"/><circle class="dx-pk" r="2.6"/><animateMotion dur="3.2s" begin="2.65s" repeatCount="indefinite" ><mpath href="#dx-p-email"/></animateMotion></g></g>
+          </svg>
+          <div class="dx-core"><img src="../img/gx/groomx-logo-mark.png" width="210" height="230" alt=""><span>Groom-X</span></div>
+          <div class="dx-node" style="left:17.50%;top:28.33%;--in:0.80s;--hit:0s" data-hit="0.00"><span class="dx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><span><b>Phone</b><small><i></i>Signed in</small></span></div><div class="dx-node" style="left:82.50%;top:28.33%;--in:0.92s;--hit:0s" data-hit="0.53"><span class="dx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><span><b>Tablet</b><small><i></i>Signed in</small></span></div><div class="dx-node" style="left:17.50%;top:71.67%;--in:1.04s;--hit:0s" data-hit="1.06"><span class="dx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/></svg></span><span><b>Laptop</b><small><i></i>Signed in</small></span></div><div class="dx-node" style="left:82.50%;top:71.67%;--in:1.16s;--hit:0s" data-hit="1.59"><span class="dx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg></span><span><b>Desktop</b><small><i></i>Signed in</small></span></div><div class="dx-node dx-ext" style="left:50.00%;top:9.67%;--in:1.28s;--hit:0s" data-hit="2.12"><span class="dx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span><b>Booking software</b><small><i></i>Links in, optional</small></span></div><div class="dx-node dx-ext" style="left:50.00%;top:91.33%;--in:1.40s;--hit:0s" data-hit="2.65"><span class="dx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span><b>Owner's email</b><small><i></i>Approved images out</small></span></div>
       </div>
     </div>
+    <script>
+    (() => {
+      const hub = document.querySelector('#devices .dx-hub');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { hub.classList.add('is-in'); return; }
+      const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.disconnect(); hub.classList.add('is-in'); setTimeout(() => { const t = hub.querySelector('svg').getCurrentTime(); hub.querySelectorAll('.dx-node').forEach(n => n.style.setProperty('--hit', ((((+n.dataset.hit - 2.5 - t) % 3.2) + 3.2) % 3.2).toFixed(2) + 's')); hub.classList.add('is-live'); }, 1900); }), { threshold: .35 });
+      io.observe(hub);
+    })();
+    </script>
   </section>
 
   <!-- FAQ: every answer open, from the live page -->
