@@ -620,6 +620,75 @@
 @media (max-width:960px){.gxe .ex-art{padding:48px 28px}.gxe .ex-copy,.gxe .ex-flip .ex-copy{padding:36px 32px}}
 @media (max-width:480px){.gxe .s2-btn{font-size:11px}.gxe .ex-foot>:last-child{display:none}}
 @media (max-width:767px){.gxe .ex-card,.gxe .ex-card.ex-flip{grid-template-columns:1fr;min-height:0}.gxe .ex-card.ex-flip .ex-art{order:0}.gxe .ex-art{--x:16px;--y:16px;padding:44px 22px 52px;border-radius:22px}.gxe .ex-copy,.gxe .ex-flip .ex-copy{padding:28px 24px 30px}}
+
+/* PRICING (section 6): the home page pricing, copied as is (toggle, odometer prices, cards) */
+/* ===== PRICING: billing toggle, odometer prices (Pet-X brand) ===== */
+  #pricing.gx-price { --p-ink: #14122e; --p-ink2: #4a4a55; --p-ink3: #7b7a88; --p-hair: rgb(35 32 74 / .09); --p-ease: cubic-bezier(.16,1,.3,1); --p-spring: cubic-bezier(.34,1.56,.64,1);
+    /* a cool Pet-X mist with two soft brand glows, so Pricing reads as its own band between the white sections around it */
+    background: radial-gradient(55% 45% at 0% 0%, rgb(30 151 183 / .12), transparent 70%), radial-gradient(50% 45% at 100% 100%, rgb(156 76 151 / .10), transparent 70%), #f0f5f8;
+    color: var(--p-ink); font-family: var(--font-text, "Poppins", system-ui, sans-serif); }
+  .pg-wrap { position: relative; }
+  .pg-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: var(--s-8, 48px); }
+  .pg-head h2 { margin: 0; font-size: calc(clamp(34px, 4vw, 54px) * var(--sc, 1)); line-height: 1.05; letter-spacing: -.035em; color: var(--p-ink); }
+  .pg-sub { margin: 10px 0 28px; font-size: calc(17px * var(--sc, 1)); color: var(--p-ink2); }
+  .pg-toggle-row { position: relative; display: flex; align-items: center; justify-content: center; }
+  .pg-toggle { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: #f2eff5; box-shadow: inset 0 0 0 1px var(--p-hair); }
+  .pg-toggle button { position: relative; z-index: 1; min-width: 116px; height: 42px; padding: 0 20px; border: 0; border-radius: 999px; background: none; font: 500 15px/1 inherit; font-family: inherit; color: var(--p-ink2); cursor: pointer; transition: color .35s var(--p-ease); }
+  .pg-toggle button[aria-checked="true"] { color: #fff; }
+  .pg-toggle button:focus-visible { outline: 2px solid #1E97B7; outline-offset: 2px; }
+  .pg-pill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: #23204A; box-shadow: 0 6px 16px -6px rgb(35 32 74 / .55); transition: transform .5s var(--p-ease); }
+  .gx-price.is-y .pg-pill { transform: translateX(100%); }
+  .pg-save { position: absolute; left: calc(50% + 128px); top: 50%; padding: 6px 12px; border-radius: 999px; background: rgb(21 139 81 / .12); color: #158B51; font-size: calc(13px * var(--sc, 1)); font-weight: 600; white-space: nowrap;
+    box-shadow: inset 0 0 0 1px rgb(21 139 81 / .25); opacity: 0; transform: translate(-6px, -50%) scale(.6); transform-origin: 0 50%; transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
+  .gx-price.is-y .pg-save { opacity: 1; transform: translate(0, -50%) scale(1); transition: opacity .3s ease, transform .55s var(--p-spring); }
+  .pg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .pg-card { position: relative; display: flex; flex-direction: column; padding: 28px; border-radius: 24px; background: #fff;
+    box-shadow: 0 0 0 1px var(--p-hair), 0 1px 2px rgb(35 32 74 / .04), 0 20px 40px -32px rgb(35 32 74 / .3); transition: transform .45s var(--p-ease), box-shadow .45s var(--p-ease); }
+  .pg-card:hover, .pg-card.is-hover { transform: translateY(-6px); box-shadow: 0 0 0 1px var(--p-hair), 0 30px 60px -30px rgb(68 71 152 / .45); }
+  .pg-card.is-featured { color: #fff; background: radial-gradient(80% 60% at 100% 0%, rgb(156 76 151 / .45), transparent 70%), linear-gradient(160deg, #23204A, #301938);
+    box-shadow: 0 30px 60px -30px rgb(48 25 56 / .7); }
+  .pg-card.is-featured:hover, .pg-card.is-featured.is-hover { box-shadow: 0 40px 70px -30px rgb(48 25 56 / .85); }
+  .pg-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 28px; }
+  .pg-top h3 { margin: 0; font-size: calc(20px * var(--sc, 1)); font-weight: 600; letter-spacing: -.02em; }
+  .pg-chip { padding: 5px 10px; border-radius: 999px; font-size: calc(12px * var(--sc, 1)); font-weight: 600; white-space: nowrap; color: #fff; background: linear-gradient(90deg, #444798, #9C4C97); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2); }
+  .pg-for { margin: 8px 0 20px; font-size: calc(14px * var(--sc, 1)); line-height: 1.5; color: var(--p-ink2); }
+  .is-featured .pg-for, .is-featured .pg-billed, .is-featured .pg-list { color: rgb(236 226 240 / .8); }
+  .pg-price { position: relative; display: flex; align-items: baseline; gap: 8px; margin: 0; }
+  .pg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pg-odo { display: inline-flex; align-items: baseline; font-size: calc(clamp(36px, 3.4vw, 46px) * var(--sc, 1)); font-weight: 600; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .pg-col { display: inline-block; width: .62em; height: 1em; overflow: hidden; transition: width .45s var(--p-ease), opacity .3s ease; }
+  .pg-col.is-off { width: 0; opacity: 0; }
+  .pg-strip { display: flex; flex-direction: column; transform: translateY(calc(var(--pos, 10) * -1em)); }
+  .pg-strip.is-spin { transition: transform var(--dur, .9s) var(--p-ease); }
+  .pg-strip > span { display: block; height: 1em; text-align: center; }
+  .pg-per { position: relative; display: inline-grid; font-size: calc(15px * var(--sc, 1)); color: var(--p-ink3); }
+  .is-featured .pg-per { color: rgb(236 226 240 / .7); }
+  .pg-billed { position: relative; display: grid; margin: 8px 0 22px; min-height: 1.5em; font-size: calc(13.5px * var(--sc, 1)); color: var(--p-ink3); }
+  .pg-billed s { margin-right: 4px; opacity: .8; }
+  .pg-swap { grid-area: 1 / 1; opacity: 0; transform: translateY(4px); transition: opacity .18s ease, transform .18s ease; white-space: nowrap; }
+  .pg-swap.is-on { opacity: 1; transform: none; transition: opacity .22s ease .08s, transform .22s ease .08s; }
+  .pg-btn { display: inline-flex; align-items: center; justify-content: center; height: 46px; border-radius: 999px; font-size: calc(15px * var(--sc, 1)); font-weight: 600; text-decoration: none;
+    color: #23204A; box-shadow: inset 0 0 0 1.5px rgb(35 32 74 / .2); transition: background-color .25s ease, box-shadow .25s ease; }
+  .pg-btn:hover { background: #f4f1f6; box-shadow: inset 0 0 0 1.5px rgb(35 32 74 / .35); }
+  .pg-btn--primary { color: #fff; background: var(--gradient-button, linear-gradient(90deg, #444798, #9C4C97)); box-shadow: 0 10px 24px -10px rgb(156 76 151 / .7); }
+  .pg-btn--primary:hover { background: var(--gradient-button, linear-gradient(90deg, #444798, #9C4C97)); filter: brightness(1.08); box-shadow: 0 10px 24px -10px rgb(156 76 151 / .8); }
+  .pg-list { display: grid; gap: 10px; margin: 22px 0 0; padding: 22px 0 0; list-style: none; border-top: 1px solid var(--p-hair); font-size: calc(14px * var(--sc, 1)); color: var(--p-ink2); }
+  .is-featured .pg-list { border-top-color: rgb(255 255 255 / .14); }
+  .pg-list li { display: flex; align-items: center; gap: 10px; }
+  .pg-list svg { width: 16px; height: 16px; flex: none; fill: none; stroke: #1E97B7; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .is-featured .pg-list svg { stroke: #6fc6dc; }
+  @media (max-width: 1023px) { .pg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px) {
+    .pg-grid { grid-template-columns: minmax(0, 1fr); }
+    .pg-swap { white-space: normal; }
+    .pg-top { flex-wrap: wrap; gap: 6px 10px; }
+    .pg-toggle-row { flex-direction: column; gap: 12px; }
+    .pg-save { position: static; transform: scale(.6); }
+    .gx-price.is-y .pg-save { transform: none; }
+    .pg-toggle button { min-width: 104px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pg-strip.is-spin, .pg-pill, .pg-card, .pg-swap, .pg-save, .pg-col { transition: none !important; } }
+#pricing.gx-price{min-height:0;height:auto;padding-block:clamp(48px,5.5vw,80px);margin-block:0}
 </style>
 </head>
 <body>
@@ -657,7 +726,7 @@
               <span class="t-card">Owner approval</span>
               <span class="t-small muted">Owners approve the style before the groom</span>
             </a>
-            <a class="menu-card span-4" href="#plans">
+            <a class="menu-card span-4" href="#pricing">
               <div class="panel"><img class="frame__img" src="../img/gx/gx-poodle-style-640.webp" alt="A Groom-X style preview of a Standard Poodle in a continental clip" width="640" height="640" loading="lazy"></div>
               <span class="t-card">Plans and prices</span>
               <span class="t-small muted">Six plans, each free for 30 days</span>
@@ -917,36 +986,124 @@
     </script>
   </section>
 
-  <!-- PLANS (pricing as a price list): the six plans of the live page as rows, monthly or annual, beside what every
-       plan includes -->
-  <section class="section" id="plans" style="--hm: 2" aria-labelledby="plans-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-5">
-          <h2 id="plans-h">Plans and prices. <span class="muted">Every plan is free for 30 days.</span></h2>
-          <div class="tabs" role="tablist" aria-label="Billing" style="margin-top: var(--s-6)">
-            <button class="tab" role="tab" type="button" aria-selected="true" aria-controls="m1 m2 m3 m4 m5 m6">Monthly</button>
-            <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="y1 y2 y3 y4 y5 y6">Annual</button>
+  <!-- PRICING: Monthly/Yearly toggle with a sliding pill; prices roll like an odometer on each switch; the billing line
+       crossfades -->
+  <section class="section gx-price" id="pricing" aria-labelledby="pricing-h">
+    <div class="wrap pg-wrap">
+      <div class="pg-head">
+        <h2 id="pricing-h">Available Plans</h2>
+        <p class="pg-sub">30-Days Free Trials</p>
+        <div class="pg-toggle-row">
+          <div class="pg-toggle" role="radiogroup" aria-label="Billing period">
+            <i class="pg-pill" aria-hidden="true"></i>
+            <button type="button" role="radio" aria-checked="true" data-period="m">Monthly</button>
+            <button type="button" role="radio" aria-checked="false" data-period="y">Annual</button>
           </div>
-          <p style="margin-top: var(--s-6)">Every plan includes:</p>
-          <ul class="checks" style="margin-top: var(--s-3)">
-            <li>Style previews from your instructions</li>
-            <li>Tool maintenance alerts, optional</li>
-            <li>Four devices at once</li>
-            <li>Support around the clock</li>
-          </ul>
-          <p style="margin-top: var(--s-6)"><a class="link" href="#faq">Read how billing works</a></p>
+          <span class="pg-save" aria-hidden="true">Save over 11%</span>
         </div>
-        <ul class="rows span-6 start-7">
-          <li><span class="rows__name">Basic</span><span class="rows__value"><span id="m1">$39.99 a month</span><span id="y1" hidden>$425.99 a year</span></span><p>One groomer, about 5 grooms a day · 80 images a month</p></li>
-          <li><span class="rows__name">Silver <span class="badge">Best value</span></span><span class="rows__value"><span id="m2">$45.99 a month</span><span id="y2" hidden>$485.99 a year</span></span><p>Small salons, about 15 a day · 300 images a month</p></li>
-          <li><span class="rows__name">Gold</span><span class="rows__value"><span id="m3">$49.99 a month</span><span id="y3" hidden>$529.99 a year</span></span><p>Small and medium salons, about 25 a day · 500 images a month</p></li>
-          <li><span class="rows__name">Platinum</span><span class="rows__value"><span id="m4">$59.99 a month</span><span id="y4" hidden>$635.99 a year</span></span><p>Medium and large salons, about 35 a day · 700 images a month</p></li>
-          <li><span class="rows__name">Diamond</span><span class="rows__value"><span id="m5">$65.99 a month</span><span id="y5" hidden>$698.99 a year</span></span><p>Large salons, about 50 a day · 1,000 images a month</p></li>
-          <li><span class="rows__name">Star Plus</span><span class="rows__value"><span id="m6">$69.99 a month</span><span id="y6" hidden>$740.99 a year</span></span><p>Open 7 days, about 50 a day · 1,200 images a month</p></li>
-        </ul>
+      </div>
+      <div class="pg-grid">
+        <article class="pg-card" data-m="39.99" data-y="425.99">
+          <div class="pg-top"><h3>Basic</h3></div>
+          <p class="pg-for">Independent 1 Groomer operations<br>Approx. 5 grooms/day</p>
+          <p class="pg-price"><span class="pg-sr" data-sr></span><span class="pg-odo" aria-hidden="true"><span class="pg-cur">$</span><span class="pg-col" data-c="i0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i2"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-dot">.</span><span class="pg-col" data-c="c0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="c1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span><span class="pg-per"><span class="pg-swap is-on" data-mode="m">/month</span><span class="pg-swap" data-mode="y">/year</span></span></p>
+          <p class="pg-billed"><span class="pg-swap is-on" data-mode="m"><s>$45.99</s> +taxes, billed monthly</span><span class="pg-swap" data-mode="y"><s>$530.99</s> +taxes, billed yearly</span></p>
+          <a class="pg-btn" href="https://app.groomx.net/auth/signup">Get Started</a>
+          <ul class="pg-list"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>80 Images/month</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>FREE Tool Maintenance Alerts (optional)</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>24/7 Support</li></ul>
+        </article>
+        <article class="pg-card is-featured" data-m="45.99" data-y="485.99">
+          <div class="pg-top"><h3>Silver</h3><span class="pg-chip">Best Value</span></div>
+          <p class="pg-for">Small Salons<br>Approx. 15 grooms/day</p>
+          <p class="pg-price"><span class="pg-sr" data-sr></span><span class="pg-odo" aria-hidden="true"><span class="pg-cur">$</span><span class="pg-col" data-c="i0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i2"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-dot">.</span><span class="pg-col" data-c="c0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="c1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span><span class="pg-per"><span class="pg-swap is-on" data-mode="m">/month</span><span class="pg-swap" data-mode="y">/year</span></span></p>
+          <p class="pg-billed"><span class="pg-swap is-on" data-mode="m"><s>$53.99</s> +taxes, billed monthly</span><span class="pg-swap" data-mode="y"><s>$573.99</s> +taxes, billed yearly</span></p>
+          <a class="pg-btn pg-btn--primary" href="https://app.groomx.net/auth/signup">Get Started</a>
+          <ul class="pg-list"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>300 Images/month</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>FREE Tool Maintenance Alerts (optional)</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>24/7 Support</li></ul>
+        </article>
+        <article class="pg-card" data-m="49.99" data-y="529.99">
+          <div class="pg-top"><h3>Gold</h3></div>
+          <p class="pg-for">Small/Medium Salons<br>Approx. 25 grooms/day</p>
+          <p class="pg-price"><span class="pg-sr" data-sr></span><span class="pg-odo" aria-hidden="true"><span class="pg-cur">$</span><span class="pg-col" data-c="i0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i2"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-dot">.</span><span class="pg-col" data-c="c0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="c1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span><span class="pg-per"><span class="pg-swap is-on" data-mode="m">/month</span><span class="pg-swap" data-mode="y">/year</span></span></p>
+          <p class="pg-billed"><span class="pg-swap is-on" data-mode="m"><s>$59.99</s> +taxes, billed monthly</span><span class="pg-swap" data-mode="y"><s>$633.99</s> +taxes, billed yearly</span></p>
+          <a class="pg-btn" href="https://app.groomx.net/auth/signup">Get Started</a>
+          <ul class="pg-list"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>500 Images/month</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>FREE Tool Maintenance Alerts (optional)</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>24/7 Support</li></ul>
+        </article>
+        <article class="pg-card" data-m="59.99" data-y="635.99">
+          <div class="pg-top"><h3>Platinum</h3></div>
+          <p class="pg-for">Medium/Large Salons<br>Approx. 35 grooms/day</p>
+          <p class="pg-price"><span class="pg-sr" data-sr></span><span class="pg-odo" aria-hidden="true"><span class="pg-cur">$</span><span class="pg-col" data-c="i0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i2"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-dot">.</span><span class="pg-col" data-c="c0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="c1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span><span class="pg-per"><span class="pg-swap is-on" data-mode="m">/month</span><span class="pg-swap" data-mode="y">/year</span></span></p>
+          <p class="pg-billed"><span class="pg-swap is-on" data-mode="m"><s>$63.99</s> +taxes, billed monthly</span><span class="pg-swap" data-mode="y"><s>$675.99</s> +taxes, billed yearly</span></p>
+          <a class="pg-btn" href="https://app.groomx.net/auth/signup">Get Started</a>
+          <ul class="pg-list"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>700 AI-images/month</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>FREE Tool Maintenance Alerts (optional)</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>24/7 Support</li></ul>
+        </article>
+        <article class="pg-card is-featured" data-m="65.99" data-y="698.99">
+          <div class="pg-top"><h3>Diamond</h3><span class="pg-chip">High Volume Best Value!</span></div>
+          <p class="pg-for">Large Salons<br>Approx. 50 grooms/day</p>
+          <p class="pg-price"><span class="pg-sr" data-sr></span><span class="pg-odo" aria-hidden="true"><span class="pg-cur">$</span><span class="pg-col" data-c="i0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i2"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-dot">.</span><span class="pg-col" data-c="c0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="c1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span><span class="pg-per"><span class="pg-swap is-on" data-mode="m">/month</span><span class="pg-swap" data-mode="y">/year</span></span></p>
+          <p class="pg-billed"><span class="pg-swap is-on" data-mode="m"><s>$69.99</s> +taxes, billed monthly</span><span class="pg-swap" data-mode="y"><s>$740.99</s> +taxes, billed yearly</span></p>
+          <a class="pg-btn pg-btn--primary" href="https://app.groomx.net/auth/signup">Get Started</a>
+          <ul class="pg-list"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>1000 Images/month</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>FREE Tool Maintenance Alerts (optional)</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>24/7 Support</li></ul>
+        </article>
+        <article class="pg-card" data-m="69.99" data-y="740.99">
+          <div class="pg-top"><h3>Star Plus</h3></div>
+          <p class="pg-for">High Volume Salons opened 7 days<br>Approx. 50 grooms/day x7 days</p>
+          <p class="pg-price"><span class="pg-sr" data-sr></span><span class="pg-odo" aria-hidden="true"><span class="pg-cur">$</span><span class="pg-col" data-c="i0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="i2"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-dot">.</span><span class="pg-col" data-c="c0"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="pg-col" data-c="c1"><span class="pg-strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span><span class="pg-per"><span class="pg-swap is-on" data-mode="m">/month</span><span class="pg-swap" data-mode="y">/year</span></span></p>
+          <p class="pg-billed"><span class="pg-swap is-on" data-mode="m"><s>$75.99</s> +taxes, billed monthly</span><span class="pg-swap" data-mode="y"><s>$803.99</s> +taxes, billed yearly</span></p>
+          <a class="pg-btn" href="https://app.groomx.net/auth/signup">Get Started</a>
+          <ul class="pg-list"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>1200 Images/month</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>FREE Tool Maintenance Alerts (optional)</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>24/7 Support</li></ul>
+        </article>
       </div>
     </div>
+    <script>
+// pricing: the billing toggle slides its pill; every price rolls like an odometer (each digit a 0-9 strip, the last
+// digit taking one extra full turn); the billing line crossfades. It moves only when the visitor switches it.
+(() => {
+  const sec = document.querySelector('#pricing.gx-price');
+  if (!sec) return;
+  const btns = [...sec.querySelectorAll('.pg-toggle button')];
+  const cards = [...sec.querySelectorAll('.pg-card')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = v => { const [i, c] = v.split('.'); return { i: i.padStart(3, ' '), c }; };
+  const setPrice = (card, v, first) => {
+    const { i, c } = fmt(v);
+    const digits = { i0: i[0], i1: i[1], i2: i[2], c0: c[0], c1: c[1] };
+    card.querySelectorAll('.pg-col').forEach(col => {
+      const key = col.dataset.c, d = digits[key], strip = col.firstElementChild;
+      if (d === ' ') { col.classList.add('is-off'); return; }
+      col.classList.remove('is-off');
+      const n = +d;
+      if (first || still) { strip.classList.remove('is-spin'); strip.style.setProperty('--pos', n + 10); return; }
+      strip.classList.add('is-spin');
+      const extra = key === 'c1';
+      strip.style.setProperty('--dur', extra ? '1.25s' : `${.75 + Object.keys(digits).indexOf(key) * .06}s`);
+      // every column turns forward to its new digit; the last digit adds one full extra turn
+      const cd = (parseFloat(strip.style.getPropertyValue('--pos')) || 10) - 10;
+      if (n === cd && !extra) return;
+      let target = n > cd ? n + 10 : n + 20;
+      if (extra) target += 10;
+      strip.style.setProperty('--pos', target);
+      clearTimeout(strip._t);
+      strip._t = setTimeout(() => { strip.classList.remove('is-spin'); strip.style.setProperty('--pos', n + 10); }, extra ? 1300 : 1000);
+    });
+    card.querySelector('[data-sr]').textContent = `$${v}`;
+  };
+  let period = 'm';
+  const set = (p, first) => {
+    period = p;
+    sec.classList.toggle('is-y', p === 'y');
+    btns.forEach(b => b.setAttribute('aria-checked', String(b.dataset.period === p)));
+    cards.forEach(card => {
+      setPrice(card, card.dataset[p], first);
+      card.querySelectorAll('.pg-swap').forEach(s => s.classList.toggle('is-on', s.dataset.mode === p));
+    });
+  };
+  btns.forEach(b => b.addEventListener('click', () => { if (b.dataset.period !== period) set(b.dataset.period); }));
+  sec.querySelector('.pg-toggle').addEventListener('keydown', e => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    e.preventDefault(); const p = period === 'm' ? 'y' : 'm'; set(p); btns.find(b => b.dataset.period === p).focus();
+  });
+  set('m', true);
+})();
+  </script>
   </section>
 
   <!-- DEVICES (split-text-left with a diagram card: Groom-X and where it runs) -->
@@ -1026,7 +1183,7 @@
           <a class="nav__logo" href="../" aria-label="Pet-X Solutions home"><img src="../img/logo-petx-ink-162.webp" alt="Pet-X Solutions" width="81" height="36" loading="lazy"></a>
           <p class="footer__lede">Software for pet grooming businesses</p>
         </div>
-        <div class="span-2 footer__col"><h3>Groom-X</h3><ul><li><a href="#checkin">Check-in</a></li><li><a href="#features">Features</a></li><li><a href="#plans">Plans</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Groom-X</h3><ul><li><a href="#checkin">Check-in</a></li><li><a href="#features">Features</a></li><li><a href="#pricing">Plans</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Pet owners</h3><ul><li><a href="#expectations">Approval</a></li><li><a href="#devices">Devices</a></li><li><a href="#faq">Questions</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Pet-X</h3><ul><li><a href="../">Home</a></li><li><a href="../#books">Books</a></li><li><a href="https://petxusa.com/about-us/">About Us</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:support@petxusa.com">Email support</a></li><li><a href="https://petxusa.com/contact-us/">Contact Us</a></li></ul></div>
