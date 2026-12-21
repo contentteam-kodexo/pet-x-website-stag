@@ -434,6 +434,57 @@
 @media (max-width:860px){.gxf .fx-stage{grid-template-columns:1fr}.gxf .fx-txt{padding-bottom:0}.gxf .fx-scr{height:min(62vw,300px)}}
 @media (max-width:560px){.gxf .fx-tab{font-size:13px;padding-right:12px}}
 @media (prefers-reduced-motion:reduce){.gxf .fx-shot,.gxf .fx-stage,.gxf .fx-tab{transition:none}}
+
+/* RETENTION (section 4): photo stage with a white figure card and a product note */
+.gxr{--r-ink:#0b0a10;--r-ink2:#4a4858;--r-mut:#77748a;--r-line:#e6e4ec;--r-teal:#1e97b7;--r-ind:#444798;--r-mag:#9c4c97;--r-ease:cubic-bezier(.16,1,.3,1);background:#fff;color:var(--r-ink);font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative;z-index:0;isolation:isolate;overflow:hidden;contain:paint}
+#retention.gxr{min-height:0;height:auto;padding-block:clamp(48px,5.5vw,80px);margin-block:0}
+.gxr *{box-sizing:border-box}
+.gxr .rx-wrap{width:min(100% - 2*clamp(20px,4vw,48px),1200px);margin-inline:auto}
+.gxr .rx-stage{position:relative;border-radius:28px;overflow:hidden;min-height:clamp(500px,44vw,600px);display:flex;align-items:center;background:linear-gradient(120deg,#eef7fa 0%,#f3f1f8 55%,#f6eef5 100%)}
+.gxr .rx-photo{position:absolute;top:0;bottom:0;right:0;width:62%;margin:0}
+.gxr .rx-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.gxr .rx-photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#f1f3f8 0%,rgb(241 243 248/.6) 14%,rgb(241 243 248/0) 34%)}
+.gxr .rx-card{position:relative;z-index:2;margin-left:clamp(20px,4vw,56px);width:min(540px,calc(100% - 40px));background:#fff;border-radius:22px;padding:clamp(28px,3.4vw,44px);box-shadow:0 1px 2px rgb(20 18 40/.05),0 40px 80px -36px rgb(20 18 40/.4);overflow:hidden}
+.gxr .rx-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--r-teal),var(--r-ind),var(--r-mag))}
+.gxr h2{margin:0;font-size:clamp(30px,3.4vw,44px);font-weight:600;line-height:1.08;letter-spacing:-.04em;color:var(--r-ink)}
+.gxr .rx-lead{margin:14px 0 0;font-size:16px;line-height:1.6;color:var(--r-ink2)}
+.gxr .rx-figs{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;border-top:1px solid var(--r-line)}
+.gxr .rx-fig{padding-top:22px}
+.gxr .rx-fig+.rx-fig{padding-left:24px;border-left:1px solid var(--r-line)}
+.gxr .rx-fig:first-child{padding-right:24px}
+.gxr .rx-v{margin:0;font-size:clamp(32px,3.2vw,42px);font-weight:600;letter-spacing:-.045em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gxr .rx-fig:first-child .rx-v{color:#147a96}
+.gxr .rx-fig+.rx-fig .rx-v{color:#8a3f86}
+.gxr .rx-c{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--r-ink2)}
+.gxr .rx-bar{position:relative;height:8px;border-radius:8px;background:#eceaf2;margin-top:14px}
+.gxr .rx-bar i{position:absolute;top:0;bottom:0;left:60%;width:20%;border-radius:8px;background:linear-gradient(90deg,var(--r-teal),var(--r-ind));transform-origin:0 50%}
+.gxr .rx-ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--r-mut);margin-top:6px;font-variant-numeric:tabular-nums}
+.gxr .rx-dots{display:flex;gap:6px;margin-top:14px}
+.gxr .rx-dots span{width:20px;height:20px;border-radius:50%;background:var(--r-mag)}
+.gxr .rx-dots span:last-child{background:transparent;border:1.5px dashed var(--r-mag)}
+.gxr .rx-note{position:absolute;z-index:2;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 16px 12px 12px;box-shadow:0 20px 40px -20px rgb(20 18 40/.45)}
+.gxr .rx-note i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#e6f6ee;flex:none}
+.gxr .rx-note svg{width:18px;height:18px;fill:none;stroke:#15905a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gxr .rx-note b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.gxr .rx-note span{display:block;font-size:12px;color:var(--r-mut)}
+.js .gxr .rx-card,.js .gxr .rx-note{opacity:0}
+.js .gxr .rx-bar i{transform:scaleX(0)}
+.gxr.is-in .rx-photo img{animation:rx-zoom 1.6s var(--r-ease) both}
+.gxr.is-in .rx-card{animation:rx-in .9s var(--r-ease) .15s both}
+.gxr.is-in .rx-note{animation:rx-up .8s var(--r-ease) .9s both}
+.gxr.is-in .rx-bar i{transition:transform 1s var(--r-ease) .7s;transform:none}
+@keyframes rx-zoom{from{transform:scale(1.06)}to{transform:none}}
+@keyframes rx-in{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes rx-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (max-width:860px){
+  .gxr .rx-stage{display:block;min-height:0;padding-bottom:20px}
+  .gxr .rx-photo{position:relative;width:100%;height:320px}
+  .gxr .rx-photo::before{background:linear-gradient(0deg,#f1f3f8 0%,rgb(241 243 248/0) 40%)}
+  .gxr .rx-card{margin:-60px auto 0;width:calc(100% - 32px)}
+  .gxr .rx-note{top:16px;bottom:auto;right:16px}
+}
+@media (max-width:480px){.gxr .rx-figs{grid-template-columns:1fr}.gxr .rx-fig+.rx-fig{padding-left:0;border-left:0;border-top:1px solid var(--r-line);margin-top:20px}}
+@media (prefers-reduced-motion:reduce){.js .gxr .rx-card,.js .gxr .rx-note{opacity:1}.js .gxr .rx-bar i{transform:none}.gxr.is-in .rx-photo img,.gxr.is-in .rx-card,.gxr.is-in .rx-note{animation:none}}
 </style>
 </head>
 <body>
@@ -627,21 +678,34 @@
     </script>
   </section>
 
-  <!-- RETENTION (surface band, 1 of 2; moment: counter-rolls on the two figures from the live page) -->
-  <section class="section ground-surface" id="retention" aria-labelledby="retention-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-5">
+  <!-- RETENTION: photo stage with a white figure card (range bar, one in three) and a note from the product -->
+  <section class="gxr" id="retention" aria-labelledby="retention-h">
+    <div class="rx-wrap">
+      <div class="rx-stage">
+        <figure class="rx-photo"><img src="../img/poodle-groomer-900.webp" srcset="../img/poodle-groomer-640.webp 640w, ../img/poodle-groomer-900.webp 900w" sizes="(max-width: 860px) 92vw, 744px" width="900" height="900" alt="A groomer standing beside a dark Standard Poodle on the grooming table" loading="lazy" decoding="async"></figure>
+        <div class="rx-card">
           <h2 id="retention-h">Fewer pet owners lost to a surprise style</h2>
-          <p class="t-lead" style="margin-top: var(--s-5)">Customer retention in pet grooming runs between 60% and 80%. Miscommunication at check-in is often a main reason a client does not book again.</p>
-          <div class="gx-ret__figs" data-moment="counter-rolls">
-            <div><p class="t-stat">60%–80%</p><p class="t-small muted">Customer retention in pet grooming</p></div>
-            <div><p class="t-stat">1 in 3</p><p class="t-small muted">Customers who don't come back for a second visit</p></div>
+          <p class="rx-lead">Customer retention in pet grooming runs between 60% and 80%. Miscommunication at check-in is often a main reason a client does not book again.</p>
+          <div class="rx-figs">
+            <div class="rx-fig"><p class="rx-v"><span data-to="60">60</span>%–<span data-to="80">80</span>%</p><p class="rx-c">Customer retention in pet grooming</p><div class="rx-bar" aria-hidden="true"><i></i></div><div class="rx-ticks" aria-hidden="true"><span>0%</span><span>100%</span></div></div>
+            <div class="rx-fig"><p class="rx-v"><span data-to="1">1</span> in <span data-to="3">3</span></p><p class="rx-c">Customers who don't come back for a second visit</p><div class="rx-dots" aria-hidden="true"><span></span><span></span><span></span></div></div>
           </div>
         </div>
-        <figure class="gx-ret__photo span-6 start-7"><img src="../img/poodle-groomer-900.webp" srcset="../img/poodle-groomer-640.webp 640w, ../img/poodle-groomer-900.webp 900w" sizes="(max-width: 1023px) 92vw, 628px" width="900" height="900" alt="A groomer standing beside a dark Standard Poodle on the grooming table" loading="lazy"></figure>
+        <div class="rx-note"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Agreed image sent to the owner</b><span>By email or text, before the groom</span></div></div>
       </div>
     </div>
+    <script>
+    (() => {
+      const root = document.getElementById('retention'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return; io.disconnect(); root.classList.add('is-in');
+        if (still) return;
+        root.querySelectorAll('[data-to]').forEach(n => { const to = +n.dataset.to, d = to > 9 ? 1300 : 800, t0 = performance.now() + 250; n.textContent = 0;
+          const f = t => { const p = Math.max(0, Math.min(1, (t - t0) / d)); n.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+      }), { threshold: .35 });
+      io.observe(root);
+    })();
+    </script>
   </section>
 
   <!-- EXPECTATIONS (surface band, 2 of 2; moment: pinned-chapters): the owner's approval in three steps, each
