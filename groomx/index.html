@@ -741,6 +741,28 @@
 @media (max-width:900px){.gxd .dx-wrap{grid-template-columns:1fr}.gxd .dx-hub{margin:8px auto 0}}
 @media (max-width:560px){.gxd .dx-node{padding:6px 8px 6px 6px;gap:7px;border-radius:12px}.gxd .dx-ic{width:28px;height:28px;border-radius:8px}.gxd .dx-ic svg{width:15px;height:15px}.gxd .dx-node b{font-size:11.5px}.gxd .dx-node small{display:none}}
 @media (prefers-reduced-motion:reduce){.js .gxd .dx-node,.js .gxd .dx-core{opacity:1}.gxd .dx-flow{stroke-dashoffset:0}.gxd .dx-orbit2,.gxd .dx-orbit3,.gxd .dx-core::before{animation:none}.gxd .dx-pks{display:none}.gxd .is-in .dx-core,.gxd .is-in .dx-node{animation:none}}
+
+/* FAQ (section 8): the home page FAQ layout. The left column stays in place while the questions scroll past; the question
+   at the middle of the screen is in full ink and the others rest lighter; a bar under the heading counts through them */
+#faq{min-height:0;padding-block:clamp(48px,5.5vw,80px)}
+.gx-contacts{list-style:none;margin:var(--s-5) 0 0;padding:0;display:grid;gap:var(--s-4)}
+.gx-contacts li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:var(--s-3);align-items:center}
+.gx-contacts .ic{width:48px;height:48px;padding:12px;border-radius:12px;background:var(--surface)}
+.gx-contacts b{display:block;font-weight:600}
+.gx-faq-prog{display:none;align-items:center;gap:12px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted)}
+.gx-faq-prog__n{color:#9C4C97;min-width:2ch}
+.gx-faq-prog__bar{position:relative;flex:0 1 220px;height:3px;border-radius:3px;background:rgb(35 32 74/.1);overflow:hidden}
+.gx-faq-prog__bar i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#444798,#9C4C97);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+@media (min-width:1024px){
+  #faq .gx-faq-side{position:sticky;top:calc(var(--nav,72px) + 40px);align-self:start}
+  .gx-faq-prog{display:flex}
+  #faq .faq__item{transition:opacity .45s ease}
+  #faq .faq__item>*{transition:translate .6s cubic-bezier(.16,1,.3,1)}
+  #faq.is-tracking .faq__item{opacity:.42}
+  #faq.is-tracking .faq__item.is-on{opacity:1}
+  #faq.is-tracking .faq__item.is-on>*{translate:8px 0}
+}
+@media (prefers-reduced-motion:reduce){#faq.is-tracking .faq__item{opacity:1}#faq.is-tracking .faq__item>*{translate:none}}
 </style>
 </head>
 <body>
@@ -1193,33 +1215,19 @@
     </script>
   </section>
 
-  <!-- FAQ: every answer open, from the live page -->
-  <section class="section" id="faq" style="--hm: 2" aria-labelledby="faq-h">
+  <!-- FAQ: the home page FAQ layout (sticky side with a progress bar, Contact Us and the support contacts; the question at
+       the middle of the screen is lit). Questions from the live Groom-X page. -->
+  <section class="section" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="grid">
-        <div class="span-5">
+        <div class="span-5 stack-4 gx-faq-side">
           <h2 id="faq-h">Questions about Groom-X</h2>
-          <p class="t-lead" style="margin-top: var(--s-5)">Clients get support around the clock from the virtual agent. Emails are answered during office hours, Eastern Time.</p>
-          <p style="margin-top: var(--s-6)"><a class="link" href="mailto:support@petxusa.com">Email support</a></p>
-          <div class="panel" data-fx="grain-gradient" data-fx-seed="53" data-fx-params='{"speed":0,"grainMotion":0,"calm":0.25,"calmX":0.5,"calmY":0.8,"tint":0.6,"contrast":0.5}' style="--calm-k:0%">
-            <div class="stage stage--fade-b">
-              <div class="ui ui-panel ui-chat at-rise fit" data-ui="chat" style="--fit-max: 400px; --ax: max(24px, 50% - 200px); --ay: 40px; --ay-sm: 24px">
-                <div class="ui-head">
-                  <span class="ui-agent" aria-hidden="true"></span>
-                  <div class="ui-title">Groom-X support</div>
-                  <span class="ui-chat__online">Online</span>
-                </div>
-                <div class="ui-chat__body">
-                  <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">How do I add a second groomer's tablet?</span></div>
-                  <div class="ui-msg ui-msg--bot" data-chat-a>
-                    <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
-                    <span class="ui-msg__col"><span class="ui-chat__answer">Sign in on the tablet with your salon account. Every plan runs on <b>four devices</b> at once.</span></span>
-                  </div>
-                </div>
-                <div class="ui-chat__input"><span class="ui-chat__ph">Write a message</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-              </div>
-            </div>
-          </div>
+          <div class="gx-faq-prog" aria-hidden="true"><span class="gx-faq-prog__n">01</span><span class="gx-faq-prog__bar"><i></i></span><span class="gx-faq-prog__of">06</span></div>
+          <p><a class="btn btn--primary" href="https://petxusa.com/contact-us/">Contact Us</a></p>
+          <ul class="gx-contacts">
+            <li><img loading="lazy" class="ic" src="../assets/icons/ui-headset.svg" alt="" width="24" height="24"><span><b>24/7 support</b>Through our virtual agent</span></li>
+            <li><img loading="lazy" class="ic" src="../assets/icons/ui-mail.svg" alt="" width="24" height="24"><span><b>support@petxusa.com</b>Emails will be answered during office hours EST Time</span></li>
+          </ul>
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>Can I use Groom-X on a phone or tablet?</h3><p>Yes. It works on any phone or tablet, just as on a computer.</p></div>
@@ -1231,6 +1239,28 @@
         </div>
       </div>
     </div>
+    <script>
+    // FAQ: the question nearest the middle of the screen is lit, and the bar under the heading follows it
+    (() => {
+      const sec = document.getElementById('faq'); if (!sec) return;
+      const items = [...sec.querySelectorAll('.faq__item')], n = sec.querySelector('.gx-faq-prog__n'), bar = sec.querySelector('.gx-faq-prog__bar i');
+      const wide = matchMedia('(min-width: 1024px)'); let raf = 0, on = -1;
+      const paint = () => { raf = 0;
+        if (!wide.matches) { sec.classList.remove('is-tracking'); return; }
+        const r = sec.getBoundingClientRect(), mid = innerHeight * .5;
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        sec.classList.add('is-tracking');
+        let best = 0, d = Infinity;
+        items.forEach((it, i) => { const b = it.getBoundingClientRect(), c = (b.top + b.bottom) / 2; if (Math.abs(c - mid) < d) { d = Math.abs(c - mid); best = i; } });
+        if (best !== on) { on = best; items.forEach((it, i) => it.classList.toggle('is-on', i === best)); n.textContent = String(best + 1).padStart(2, '0'); }
+        const first = items[0].getBoundingClientRect(), last = items.at(-1).getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (mid - (first.top + first.height / 2)) / ((last.top + last.height / 2) - (first.top + first.height / 2))));
+        bar.style.setProperty('--p', p.toFixed(3));
+      };
+      addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+      addEventListener('resize', paint); paint();
+    })();
+    </script>
   </section>
 </main>
 
