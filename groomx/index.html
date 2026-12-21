@@ -485,6 +485,141 @@
 }
 @media (max-width:480px){.gxr .rx-figs{grid-template-columns:1fr}.gxr .rx-fig+.rx-fig{padding-left:0;border-left:0;border-top:1px solid var(--r-line);margin-top:20px}}
 @media (prefers-reduced-motion:reduce){.js .gxr .rx-card,.js .gxr .rx-note{opacity:1}.js .gxr .rx-bar i{transform:none}.gxr.is-in .rx-photo img,.gxr.is-in .rx-card,.gxr.is-in .rx-note{animation:none}}
+
+/* EXPECTATIONS (section 5): the home page's "Why Groom-X?" layout (lit art frame with a small card that plays its story,
+   copy beside it, cards alternating sides), scoped here as .gxe with ex- classes */
+.gxe{--e-ink:#14122e;--e-ink2:#4a4a55;--e-ink3:#7b7a88;--e-hair:rgb(35 32 74/.08);--e-sunk:#f4f1f6;--e-label:#9C4C97;--e-ease:cubic-bezier(.16,1,.3,1);background:#f7f4f8;color:var(--e-ink);font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative;z-index:0;isolation:isolate;overflow:hidden;contain:paint}
+#expectations.gxe{min-height:0;height:auto;padding-block:clamp(48px,5.5vw,80px);margin-block:0}
+.gxe *{box-sizing:border-box}
+.gxe .ex-wrap{width:min(100% - 2*clamp(20px,4vw,48px),1200px);margin-inline:auto}
+.gxe .ex-head{text-align:center;margin-bottom:clamp(28px,3.5vw,44px)}
+.gxe .ex-head h2{margin:0 auto;max-width:20ch;font-size:clamp(30px,3.6vw,46px);font-weight:600;line-height:1.08;letter-spacing:-.04em;color:var(--e-ink)}
+.gxe .ex-list{display:grid;gap:24px;margin:0;padding:0;list-style:none}
+.gxe .ex-card{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);min-height:420px;padding:6px;border-radius:28px;background:#fff;box-shadow:0 0 0 1px rgb(35 32 74/.06),0 1px 2px rgb(35 32 74/.04),0 24px 48px -36px rgb(35 32 74/.3);transition:transform .32s var(--e-ease),box-shadow .32s var(--e-ease)}
+.gxe .ex-card.ex-flip{grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}
+.gxe .ex-card.ex-flip .ex-art{order:2}
+@media (hover:hover) and (pointer:fine){.gxe .ex-card:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgb(35 32 74/.07),0 2px 4px rgb(35 32 74/.05),0 40px 70px -40px rgb(68 71 152/.45)}}
+.gxe .ex-art{--x:30px;--y:26px;--ln:rgb(255 255 255/.55);--mk:rgb(255 255 255/.95);position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;padding:56px 44px;border-radius:22px}
+.gxe .ex-copy{display:flex;flex-direction:column;justify-content:center;padding:44px 52px 44px 48px}
+.gxe .ex-flip .ex-copy{padding:44px 48px 44px 52px}
+.gxe .ex-label{display:block;margin-bottom:12px;font-size:14.5px;font-weight:600;letter-spacing:-.01em;color:var(--e-label)}
+.gxe .ex-copy h3{margin:0;max-width:17ch;font-size:clamp(24px,2.5vw,31px);line-height:1.14;letter-spacing:-.03em;font-weight:600;color:var(--e-ink);text-wrap:balance}
+.gxe .ex-copy p{margin:14px 0 0;max-width:40ch;font-size:16.5px;line-height:1.55;letter-spacing:-.01em;color:var(--e-ink2)}
+/* lit art ground */
+.gxe .ex-fx{position:absolute;inset:0;z-index:-1}
+.gxe .ex-fx>*,.gxe .ex-rings>*{display:block;position:absolute}
+.gxe .ex-bg{inset:0}
+.gxe .ex-teal .ex-bg{background:linear-gradient(#8fd3e6 0%,#c3e8f2 55%,#ecf8fb 100%)}
+.gxe .ex-dawn .ex-bg{background:linear-gradient(#fbeef9 0%,#ecc6e7 52%,#d39ccc 100%)}
+.gxe .ex-dark .ex-art{--ln:rgb(214 170 230/.18);--mk:rgb(201 143 195/.8)}
+.gxe .ex-dark .ex-bg{background:radial-gradient(95% 70% at 50% 112%,rgb(156 76 151/.92),rgb(156 76 151/0) 72%),radial-gradient(60% 45% at 88% -6%,rgb(30 151 183/.25),transparent 70%),linear-gradient(180deg,#2a2456 0%,#1a1734 70%)}
+.gxe .ex-glow{top:50%;left:50%;width:600px;height:600px;margin:-300px 0 0 -300px;border-radius:50%;background:radial-gradient(closest-side,rgb(255 255 255/.78),rgb(255 255 255/.28) 55%,transparent)}
+.gxe .ex-dark .ex-glow{background:radial-gradient(closest-side,rgb(201 120 195/.42),rgb(156 76 151/.14) 55%,transparent)}
+.gxe .ex-rings{inset:0}
+.gxe .ex-ring{top:50%;left:50%;width:210px;height:210px;margin:-105px 0 0 -105px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--ln)}
+.gxe .ex-ring2{width:372px;height:372px;margin:-186px 0 0 -186px}
+.gxe .ex-line{background:var(--ln)}
+.gxe .ex-t{top:var(--y);left:0;right:0;height:1px;transform-origin:0 50%}
+.gxe .ex-b{bottom:var(--y);left:0;right:0;height:1px;transform-origin:100% 50%}
+.gxe .ex-l{left:var(--x);top:0;bottom:0;width:1px;transform-origin:50% 0}
+.gxe .ex-r{right:var(--x);top:0;bottom:0;width:1px;transform-origin:50% 100%}
+.gxe .ex-mark{width:13px;height:13px;margin:-6px 0 0 -6px}
+.gxe .ex-mark::before,.gxe .ex-mark::after{content:"";position:absolute;background:var(--mk)}
+.gxe .ex-mark::before{left:6px;top:0;width:1px;height:13px}
+.gxe .ex-mark::after{left:0;top:6px;width:13px;height:1px}
+.gxe .ex-m1{left:var(--x);top:var(--y)}.gxe .ex-m2{left:calc(100% - var(--x) - 1px);top:var(--y)}.gxe .ex-m3{left:var(--x);top:calc(100% - var(--y) - 1px)}.gxe .ex-m4{left:calc(100% - var(--x) - 1px);top:calc(100% - var(--y) - 1px)}
+.gxe .ex-float{position:relative;z-index:1;width:100%;max-width:400px}
+/* the small card */
+.gxe .ex-frag{position:relative;overflow:hidden;border-radius:16px;background:#fff;color:var(--e-ink);font-size:13.5px;box-shadow:0 0 0 1px rgb(20 10 40/.06),0 2px 4px rgb(35 32 74/.06),0 34px 60px -26px rgb(68 71 152/.5)}
+.gxe .ex-dark .ex-frag{box-shadow:0 0 0 1px rgb(255 255 255/.08),0 2px 6px rgb(0 0 0/.2),0 40px 70px -28px rgb(0 0 0/.7)}
+.gxe .ex-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;height:38px;padding:0 14px;border-bottom:1px solid var(--e-hair);font-size:12px;color:var(--e-ink3)}
+.gxe .ex-bar>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.gxe .ex-bar code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--e-ink2)}
+.gxe .ex-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;height:40px;padding:0 14px;border-top:1px solid var(--e-hair);background:#fbf9fc;font-size:12px;color:var(--e-ink2);white-space:nowrap}
+.gxe .ex-ok{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#158B51}
+.gxe .ex-frag svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gxe .ex-ok svg{width:13px;height:13px;flex:none}
+/* story 1: the preview draws */
+.gxe .s1-body{padding:12px}
+.gxe .s1-ins{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;background:var(--e-sunk);font-size:12.5px;color:var(--e-ink2)}
+.gxe .s1-ins b{font-weight:600;color:var(--e-ink)}
+.gxe .s1-pic{position:relative;margin-top:10px;border-radius:12px;overflow:hidden;aspect-ratio:660/450;background:#eef2f6}
+.gxe .s1-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.gxe .s1-scan{position:absolute;left:0;right:0;top:0;height:40%;background:linear-gradient(180deg,transparent,rgb(30 151 183/.18) 80%,rgb(30 151 183/.6) 99%,transparent);transform:translateY(-100%);pointer-events:none}
+/* story 2: the owner decides */
+.gxe .s2-body{padding:14px}
+.gxe .s2-q{font-size:13px;color:var(--e-ink2);line-height:1.5}
+.gxe .s2-q b{display:block;color:var(--e-ink);font-size:14px;margin-bottom:2px}
+.gxe .s2-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.gxe .s2-btn{position:relative;display:grid;place-items:center;height:40px;white-space:nowrap;border-radius:10px;font-size:12.5px;font-weight:500;color:#fff;overflow:hidden}
+.gxe .s2-new{background:linear-gradient(90deg,#3ba3c1,#8cc3d4)}
+.gxe .s2-ok{background:linear-gradient(90deg,#1a8aa8,#0c4a5c)}
+.gxe .s2-tap{position:absolute;width:26px;height:26px;border-radius:50%;background:rgb(255 255 255/.45);left:50%;top:50%;margin:-13px 0 0 -13px;transform:scale(0);opacity:0}
+.gxe .s2-sent{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:10px;background:#eef8f2;color:#14653f;font-size:12.5px}
+.gxe .s2-sent i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#fff;flex:none}
+.gxe .s2-sent svg{width:14px;height:14px}
+/* story 3: saved on the profile */
+.gxe .s3-body{padding:8px 12px 10px}
+.gxe .s3-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--e-hair);font-size:12.5px;color:var(--e-ink2)}
+.gxe .s3-row:last-child{border-bottom:0}
+.gxe .s3-row b{font-weight:600;color:var(--e-ink)}
+.gxe .s3-chip{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:#e3f5ea;color:#1f8a4f}
+.gxe .s3-dup{font-size:11px;font-weight:500;padding:3px 8px;border-radius:6px;background:#1e97b7;color:#fff}
+.gxe .s3-new{background:linear-gradient(90deg,rgb(30 151 183/.08),transparent);border-radius:8px;padding-inline:8px}
+.gxe .s3-new .s3-chip{background:#efe3f5;color:#8a3f86}
+/* motion: once in view the frame draws, then the card's story plays; a mouse entering a finished card replays it */
+@media (prefers-reduced-motion:no-preference){
+  .js .gxe .ex-card:not(.is-on) .ex-glow{opacity:0;transform:scale(.55)}
+  .js .gxe .ex-card:not(.is-on) :is(.ex-t,.ex-b){transform:scaleX(0)}
+  .js .gxe .ex-card:not(.is-on) :is(.ex-l,.ex-r){transform:scaleY(0)}
+  .js .gxe .ex-card:not(.is-on) .ex-ring{opacity:0;transform:scale(.7)}
+  .js .gxe .ex-card:not(.is-on) .ex-mark{opacity:0;transform:scale(.2)}
+  .js .gxe .ex-card:not(.is-on) .ex-frag{opacity:0;transform:translateY(56px)}
+  .js .gxe .ex-card:not(.is-on) .ex-copy>*{opacity:0;transform:translateY(14px)}
+  .gxe .ex-copy>*{transition:opacity .9s var(--e-ease),transform .9s var(--e-ease)}
+  .gxe .ex-copy>:nth-child(2){transition-delay:.09s}.gxe .ex-copy>:nth-child(3){transition-delay:.18s}
+  .gxe .ex-glow{transition:opacity 1.8s var(--e-ease),transform 1.8s var(--e-ease)}
+  .gxe :is(.ex-t,.ex-b,.ex-l,.ex-r){transition:transform 1.3s var(--e-ease)}
+  .gxe .ex-b,.gxe .ex-l{transition-delay:.1s}.gxe .ex-r{transition-delay:.2s}
+  .gxe .ex-ring{transition:opacity 1.5s var(--e-ease) .06s,transform 1.5s var(--e-ease) .06s}.gxe .ex-ring2{transition-delay:.2s}
+  .gxe .ex-mark{transition:opacity .6s var(--e-ease),transform .6s var(--e-ease)}
+  .gxe .ex-m1{transition-delay:.6s}.gxe .ex-m2{transition-delay:.66s}.gxe .ex-m3{transition-delay:.72s}.gxe .ex-m4{transition-delay:.78s}
+  .gxe .ex-frag{transition:opacity 1.2s var(--e-ease) .08s,transform 1.2s var(--e-ease) .08s}
+  .gxe .is-fading [data-replay]{opacity:0;transition:opacity .2s}
+  /* story 1 */
+  .js .gxe .ex-card:not(.is-play) .s1-ins b{clip-path:inset(0 100% 0 0)}
+  .js .gxe .ex-card:not(.is-play) .s1-pic img{opacity:0;transform:scale(1.12);filter:blur(10px)}
+  .js .gxe .ex-card:not(.is-play) .s1-foot>*{opacity:0}
+  .gxe .is-play .s1-ins b{animation:ex-type .8s steps(28) both}
+  .gxe .is-play .s1-scan{animation:ex-scan 1.3s cubic-bezier(.65,0,.35,1) .8s both}
+  .gxe .is-play .s1-pic img{animation:ex-draw 1.4s var(--e-ease) 1s both}
+  .gxe .is-play .s1-foot>*{animation:ex-up .6s var(--e-ease) 2.1s both}
+  /* story 2 */
+  .js .gxe .ex-card:not(.is-play) :is(.s2-q,.s2-btn,.s2-sent){opacity:0}
+  .gxe .is-play .s2-q{animation:ex-up .6s var(--e-ease) .1s both}
+  .gxe .is-play .s2-btn{animation:ex-up .6s var(--e-ease) both}
+  .gxe .is-play .s2-new{animation-delay:.35s}.gxe .is-play .s2-ok{animation-delay:.47s}
+  .gxe .is-play .s2-ok .s2-tap{animation:ex-tap .7s ease-out 1.3s both}
+  .gxe .is-play .s2-ok{animation:ex-up .6s var(--e-ease) .47s both,ex-press .3s ease 1.3s}
+  .gxe .is-play .s2-sent{animation:ex-up .7s var(--e-ease) 1.8s both}
+  .js .gxe .ex-card:not(.is-play) .s2-foot>*{opacity:0}
+  .gxe .is-play .s2-foot>*{animation:ex-up .6s var(--e-ease) 2.3s both}
+  /* story 3 */
+  .js .gxe .ex-card:not(.is-play) :is(.s3-row,.s3-foot>*){opacity:0}
+  .gxe .is-play .s3-row{animation:ex-up .6s var(--e-ease) both;animation-delay:calc(.2s + var(--r) * .14s)}
+  .gxe .is-play .s3-new{animation:ex-drop .8s var(--e-ease) 1s both}
+  .gxe .is-play .s3-foot>*{animation:ex-up .6s var(--e-ease) 1.8s both}
+}
+@keyframes ex-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes ex-scan{from{transform:translateY(-100%)}to{transform:translateY(260%)}}
+@keyframes ex-draw{from{opacity:0;transform:scale(1.12);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes ex-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ex-drop{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@keyframes ex-tap{0%{opacity:.9;transform:scale(0)}100%{opacity:0;transform:scale(5)}}
+@keyframes ex-press{50%{transform:scale(.96)}}
+@media (max-width:960px){.gxe .ex-art{padding:48px 28px}.gxe .ex-copy,.gxe .ex-flip .ex-copy{padding:36px 32px}}
+@media (max-width:480px){.gxe .s2-btn{font-size:11px}.gxe .ex-foot>:last-child{display:none}}
+@media (max-width:767px){.gxe .ex-card,.gxe .ex-card.ex-flip{grid-template-columns:1fr;min-height:0}.gxe .ex-card.ex-flip .ex-art{order:0}.gxe .ex-art{--x:16px;--y:16px;padding:44px 22px 52px;border-radius:22px}.gxe .ex-copy,.gxe .ex-flip .ex-copy{padding:28px 24px 30px}}
 </style>
 </head>
 <body>
@@ -708,32 +843,78 @@
     </script>
   </section>
 
-  <!-- EXPECTATIONS (surface band, 2 of 2; moment: pinned-chapters): the owner's approval in three steps, each
-       step's picture a frame of the Groom-X film -->
-  <section class="section ground-surface" id="expectations" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="expect-h">
-    <div class="wrap mo-pc__grid">
-      <div class="mo-pc__text">
-        <h2 id="expect-h">Pet owners approve the style before the groom</h2>
-        <ol class="mo-pc__steps">
-          <li class="mo-pc__step">
-            <h3>Show the pet's style preview</h3>
-            <p>Recommend a style at the desk, and Groom-X shows the owner an image of their own pet in it.</p>
-            <figure class="mo-pc__visual"><img src="../img/gx/gx-step-preview-1200.webp" srcset="../img/gx/gx-step-preview-640.webp 640w, ../img/gx/gx-step-preview-1200.webp 1200w" sizes="(max-width: 1023px) 92vw, 628px" alt="Bella's profile in Groom-X with her instructions and the style preview" width="1200" height="900" loading="lazy"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>The pet owner approves or asks for a change</h3>
-            <p>The owner approves on the spot or by email, or gives feedback until the image is right.</p>
-            <figure class="mo-pc__visual"><img src="../img/gx/gx-step-approve-1200.webp" srcset="../img/gx/gx-step-approve-640.webp 640w, ../img/gx/gx-step-approve-1200.webp 1200w" sizes="(max-width: 1023px) 92vw, 628px" alt="Bella's style preview on the owner's phone with Adjust and Approve buttons" width="1200" height="900" loading="lazy"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>Keep it on the pet's profile</h3>
-            <p>The approved image goes to the owner by email and stays on the profile for the next visit.</p>
-            <figure class="mo-pc__visual"><img src="../img/gx/gx-step-saved-1200.webp" srcset="../img/gx/gx-step-saved-640.webp 640w, ../img/gx/gx-step-saved-1200.webp 1200w" sizes="(max-width: 1023px) 92vw, 628px" alt="The Groom-X check-in list with approved, previewed and waiting pets" width="1200" height="900" loading="lazy"></figure>
-          </li>
-        </ol>
-      </div>
-      <div class="mo-pc__visuals frame"></div>
+  <!-- EXPECTATIONS: the home page's "Why Groom-X?" layout. Each step is a card: a lit art frame (gradient ground, rings,
+       drawn frame lines, corner marks, glow) holding a small card that plays its own short story, beside the copy. Cards
+       alternate sides; the art opens from a clip on scroll. The small cards use the real Groom-X preview and labels. -->
+  <section class="gxe" id="expectations" aria-labelledby="expect-h">
+    <div class="ex-wrap">
+      <div class="ex-head"><h2 id="expect-h">Pet owners approve the style before the groom</h2></div>
+      <ol class="ex-list">
+        <li class="ex-card ex-teal">
+          <div class="ex-art"><div class="ex-fx" aria-hidden="true"><div class="ex-bg"></div><div class="ex-glow"></div><div class="ex-rings"><i class="ex-ring"></i><i class="ex-ring ex-ring2"></i></div><i class="ex-line ex-t"></i><i class="ex-line ex-b"></i><i class="ex-line ex-l"></i><i class="ex-line ex-r"></i><i class="ex-mark ex-m1"></i><i class="ex-mark ex-m2"></i><i class="ex-mark ex-m3"></i><i class="ex-mark ex-m4"></i></div><div class="ex-float"><div class="ex-frag" aria-hidden="true">
+            <div class="ex-bar"><span>Groom-X</span><code>Style preview</code></div>
+            <div class="s1-body" data-replay><div class="s1-ins">Instructions: <b>Lion cut, long mane, lion tail</b></div><div class="s1-pic"><img src="../img/gx/gx-preview-dog.webp" width="660" height="450" alt="" loading="lazy" decoding="async"><i class="s1-scan"></i></div></div>
+            <div class="ex-foot s1-foot" data-replay><span class="ex-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Preview ready to show</span><span>At the desk</span></div>
+          </div></div></div>
+          <div class="ex-copy"><span class="ex-label">Step 1</span><h3>Show the pet's style preview</h3><p>Recommend a style at the desk, and Groom-X shows the owner an image of their own pet in it.</p></div>
+        </li>
+        <li class="ex-card ex-dark ex-flip">
+          <div class="ex-art"><div class="ex-fx" aria-hidden="true"><div class="ex-bg"></div><div class="ex-glow"></div><div class="ex-rings"><i class="ex-ring"></i><i class="ex-ring ex-ring2"></i></div><i class="ex-line ex-t"></i><i class="ex-line ex-b"></i><i class="ex-line ex-l"></i><i class="ex-line ex-r"></i><i class="ex-mark ex-m1"></i><i class="ex-mark ex-m2"></i><i class="ex-mark ex-m3"></i><i class="ex-mark ex-m4"></i></div><div class="ex-float"><div class="ex-frag" aria-hidden="true">
+            <div class="ex-bar"><span>Owner approval</span><code>At the desk or by email</code></div>
+            <div class="s2-body" data-replay><p class="s2-q"><b>Thank you, John Doe</b>Would you like to proceed with this style or make some changes?</p>
+              <div class="s2-btns"><span class="s2-btn s2-new">Generate New Image</span><span class="s2-btn s2-ok">Agreed Image<i class="s2-tap"></i></span></div>
+              <div class="s2-sent"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></i><span>Agreed image sent to the owner by email</span></div></div>
+            <div class="ex-foot s2-foot" data-replay><span class="ex-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Owner approved</span><span>Before the groom</span></div>
+          </div></div></div>
+          <div class="ex-copy"><span class="ex-label">Step 2</span><h3>The pet owner approves or asks for a change</h3><p>The owner approves on the spot or by email, or gives feedback until the image is right.</p></div>
+        </li>
+        <li class="ex-card ex-dawn">
+          <div class="ex-art"><div class="ex-fx" aria-hidden="true"><div class="ex-bg"></div><div class="ex-glow"></div><div class="ex-rings"><i class="ex-ring"></i><i class="ex-ring ex-ring2"></i></div><i class="ex-line ex-t"></i><i class="ex-line ex-b"></i><i class="ex-line ex-l"></i><i class="ex-line ex-r"></i><i class="ex-mark ex-m1"></i><i class="ex-mark ex-m2"></i><i class="ex-mark ex-m3"></i><i class="ex-mark ex-m4"></i></div><div class="ex-float"><div class="ex-frag" aria-hidden="true">
+            <div class="ex-bar"><span>Pet profile</span><code>Past sessions</code></div>
+            <div class="s3-body" data-replay>
+              <div class="s3-row s3-new"><span><b>Bella</b> · Today</span><span class="s3-chip">Approved image</span><span class="s3-dup">Duplicate</span></div>
+              <div class="s3-row" style="--r:0"><span><b>Snuggles</b> · John Doe</span><span class="s3-chip">Completed</span><span class="s3-dup">Duplicate</span></div>
+              <div class="s3-row" style="--r:1"><span><b>Mochi</b> · Jack Smith</span><span class="s3-chip">Completed</span><span class="s3-dup">Duplicate</span></div>
+              <div class="s3-row" style="--r:2"><span><b>Coco</b> · Michael John</span><span class="s3-chip">Completed</span><span class="s3-dup">Duplicate</span></div>
+            </div>
+            <div class="ex-foot s3-foot" data-replay><span class="ex-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Saved for the next visit</span><span>On the profile</span></div>
+          </div></div></div>
+          <div class="ex-copy"><span class="ex-label">Step 3</span><h3>Keep it on the pet's profile</h3><p>The approved image goes to the owner by email and stays on the profile for the next visit.</p></div>
+        </li>
+      </ol>
     </div>
+    <script>
+    (() => {
+      const sec = document.getElementById('expectations'), cards = [...sec.querySelectorAll('.ex-card')];
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (still) { cards.forEach(c => c.classList.add('is-on', 'is-play')); return; }
+      const play = c => { c.classList.remove('is-play'); void c.offsetWidth; c.classList.add('is-play'); c._done = false; clearTimeout(c._t); c._t = setTimeout(() => c._done = true, 3000); };
+      const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add('is-on'); setTimeout(() => play(e.target), 550); }), { rootMargin: '0px 0px -12% 0px' });
+      cards.forEach(c => io.observe(c));
+      cards.forEach(c => c.addEventListener('pointerenter', e => {
+        if (e.pointerType !== 'mouse' || !c._done || c._busy) return;
+        c._busy = true; c._done = false; c.classList.add('is-fading');
+        setTimeout(() => { c.classList.remove('is-fading'); play(c); c._busy = false; }, 200);
+      }));
+      // scroll-linked: the art opens from an inset clip and its ground settles; the small card and the rings drift apart
+      let raf = 0;
+      const tick = () => {
+        raf = 0; const vh = innerHeight, n = innerWidth < 768;
+        cards.forEach(c => {
+          const r = c.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+          const end = vh * (n ? .62 : .52), t = Math.min(1, Math.max(0, (vh - r.top) / (vh - end)));
+          const a = n ? [4, 6] : [14, 16];
+          c.querySelector('.ex-art').style.clipPath = `inset(${(a[0] * (1 - t)).toFixed(2)}% ${(a[1] * (1 - t)).toFixed(2)}% ${(a[0] * (1 - t)).toFixed(2)}% ${(a[1] * (1 - t)).toFixed(2)}% round ${16 + 6 * t}px)`;
+          c.querySelector('.ex-bg').style.transform = `scale(${(1.3 - .3 * t).toFixed(3)})`;
+          const k = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))), o = n ? 8 : 20;
+          c.querySelector('.ex-float').style.translate = `0 ${Math.round(o - 2 * o * k)}px`;
+          c.querySelector('.ex-rings').style.translate = `0 ${(-.6 * o + 1.2 * o * k).toFixed(1)}px`;
+        });
+      };
+      addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+      addEventListener('resize', tick); tick();
+    })();
+    </script>
   </section>
 
   <!-- PLANS (pricing as a price list): the six plans of the live page as rows, monthly or annual, beside what every
