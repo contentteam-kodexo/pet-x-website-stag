@@ -744,7 +744,7 @@
 
 /* FAQ (section 8): the home page FAQ layout. The left column stays in place while the questions scroll past; the question
    at the middle of the screen is in full ink and the others rest lighter; a bar under the heading counts through them */
-#faq{min-height:0;padding-block:clamp(48px,5.5vw,80px)}
+#faq{min-height:0;height:auto;padding-block:clamp(48px,5.5vw,80px)}
 .gx-contacts{list-style:none;margin:var(--s-5) 0 0;padding:0;display:grid;gap:var(--s-4)}
 .gx-contacts li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:var(--s-3);align-items:center}
 .gx-contacts .ic{width:48px;height:48px;padding:12px;border-radius:12px;background:var(--surface)}
@@ -1268,7 +1268,7 @@
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
-        <h2 id="close-h">Try Groom-X free for 30 days</h2>
+        <h2 id="close-h">Try <span style="white-space:nowrap">Groom-X</span> free for 30 days</h2>
         <p>Pick any of the six plans when the trial ends, or move up a plan later.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="https://app.groomx.net/auth/signup">Start a free trial<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
