@@ -1002,7 +1002,7 @@ main.bp{--ink:#14122e;--ease:cubic-bezier(.16,1,.3,1)}
 .bp .helps2 .line::after{content:"";position:absolute;left:16px;top:15px;height:2px;width:calc(100% - 32px);background:var(--sp);transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease)}
 .bp .helps2.in .line::after{transform:scaleX(1)}
 .bp .helps2 .m{position:relative;padding-top:50px}
-.bp .helps2 .m::before{content:attr(data-n);position:absolute;top:0;left:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13.5px;font-weight:600;background:#fff;color:var(--sp);box-shadow:inset 0 0 0 2px var(--sp);transition:background .4s,color .4s}
+.bp .helps2 .m::before{content:attr(data-step);position:absolute;top:0;left:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13.5px;font-weight:600;background:#fff;color:var(--sp);box-shadow:inset 0 0 0 2px var(--sp);transition:background .4s,color .4s}
 .bp .helps2.in .m::before{background:var(--sp);color:#fff}
 .bp .helps2 .m:nth-child(2)::before{transition-delay:.5s}
 .bp .helps2 .m:nth-child(3)::before{transition-delay:1s}
@@ -1031,6 +1031,14 @@ main.bp{--ink:#14122e;--ease:cubic-bezier(.16,1,.3,1)}
 @media (prefers-reduced-motion:reduce){.bp .contents li,.bp .helps2 .line::after,.bp .ship .label{transition:none}
 .bp .contents li{opacity:1;translate:none}
 .bp .ship:not(.in) .label{rotate:-1.5deg;translate:none;opacity:1}}
+/* the closing glow starts as soon as the section comes into view, with a shorter hold */
+.bp #get-started.lf.is-live{height:240svh}
+.bp .more{padding-bottom:clamp(40px,4.5vw,64px)}
+/* step numbers as real elements (the pseudo text was clipped) */
+.bp .helps2 .m::before{content:none}
+.bp .helps2 .m .dot{position:absolute;z-index:2;top:0;left:0;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 14px/1 Poppins,system-ui,sans-serif;background:#fff;color:var(--sp);box-shadow:inset 0 0 0 2px var(--sp);transition:background .4s,color .4s}
+.bp .helps2.in .m .dot{background:var(--sp);color:#fff}
+.bp .helps2 .m:nth-child(2) .dot{transition-delay:.5s}.bp .helps2 .m:nth-child(3) .dot{transition-delay:1s}
 /* page colour on every section */
 .bp .ship{background:var(--deep)}
 .bp .more{background:var(--wash)}
@@ -1130,7 +1138,7 @@ main.bp{--ink:#14122e;--ease:cubic-bezier(.16,1,.3,1)}
 
   <section class="sec helps2" aria-label="How it helps"><div class="sw">
     <p class="big">Show the cut <span>before you pick up the clippers.</span></p><p class="for">For professional cat groomers, front-desk teams and grooming students. Clients see realistic images of each haircut before you pick up the clippers.</p>
-    <div class="line"><div class="m" data-n="1"><h3>Show the options at check-in</h3><p>Walk owners through the haircuts for their cat&#x27;s breed in a few pages.</p></div><div class="m" data-n="2"><h3>Let clients see the result</h3><p>Realistic images help owners picture the finished groom before it starts.</p></div><div class="m" data-n="3"><h3>Easier conversations</h3><p>Front-desk teams and groomers work from the same pictures and words.</p></div></div>
+    <div class="line"><div class="m"><span class="dot" aria-hidden="true">1</span><h3>Show the options at check-in</h3><p>Walk owners through the haircuts for their cat&#x27;s breed in a few pages.</p></div><div class="m"><span class="dot" aria-hidden="true">2</span><h3>Let clients see the result</h3><p>Realistic images help owners picture the finished groom before it starts.</p></div><div class="m"><span class="dot" aria-hidden="true">3</span><h3>Easier conversations</h3><p>Front-desk teams and groomers work from the same pictures and words.</p></div></div>
   </div></section>
 
   <section class="sec ship" aria-labelledby="ship-h"><div class="sw bgrid">
@@ -1285,7 +1293,7 @@ main.bp{--ink:#14122e;--ease:cubic-bezier(.16,1,.3,1)}
     raf = 0;
     if (!sec.classList.contains('is-live')) return;
     const r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight;
-    draw(clamp(-r.top / span));
+    draw(clamp((innerHeight - r.top) / sec.offsetHeight));
   };
   const mode = () => {
     const live = ok.matches;
