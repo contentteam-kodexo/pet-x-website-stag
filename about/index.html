@@ -888,25 +888,29 @@ main.ab{--ink:#14122e;--muted:#5d5b70;--line:#e4e1d9;--paper:#f7f5f0;--pink:#9c4
    rise as three colour panels. */
 .ab .story{background:var(--paper);color:var(--ink);position:relative;height:260svh}
 .ab .story .stick{position:sticky;top:0;height:100svh;display:flex;align-items:center}
-.ab .story .w{padding-top:60px}
+.ab .story .w{padding-top:64px;padding-bottom:24px}
 .ab .story .k{font-size:14px;font-weight:600;color:var(--pink)}
-.ab .story .big{margin-top:14px;font-size:clamp(28px,min(3.3vw,6.2svh),50px);font-weight:600;letter-spacing:-.04em;line-height:1.16;max-width:26ch}
+.ab .story .big{margin-top:14px;font-size:clamp(26px,min(2.9vw,5svh),46px);max-width:30ch;font-weight:600;letter-spacing:-.04em;line-height:1.16;max-width:26ch}
 .ab .story .big span{color:rgb(20 18 46/.14);transition:color .35s}
 .ab .story .big span.on{color:var(--ink)}
 .ab .story .big span.pk.on{color:var(--pink)}
 .ab .story{height:400svh}
 .ab .story .stick{overflow:hidden}
-.ab .story .stack{position:relative;height:clamp(230px,34svh,320px);margin-top:clamp(24px,3.5svh,44px)}
-.ab .story .card{position:absolute;inset:0;border-radius:28px;background:var(--c);color:#fff;padding:clamp(26px,3vw,40px) clamp(28px,3.4vw,48px);display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;align-items:center;box-shadow:0 -24px 40px -30px rgb(20 18 46/.45);transform:translateY(calc(var(--p,1) * 110svh - var(--b,0) * 14px)) scale(calc(1 - var(--b,0) * .05));transform-origin:top center;will-change:transform}
+.ab .story .sub{margin-top:12px;font-size:clamp(15px,1.15vw,17px);line-height:1.6;color:var(--muted);max-width:60ch}
+.ab .story .stack{position:relative;height:clamp(210px,29svh,280px);margin-top:clamp(64px,9.5svh,104px)}
+.ab .story .card{position:absolute;inset:0;border-radius:28px;background:var(--c);color:#fff;padding:clamp(26px,3vw,40px) clamp(28px,3.4vw,48px);display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;align-items:center;box-shadow:0 -24px 40px -30px rgb(20 18 46/.45);transform:translateY(calc(var(--p,1) * 110svh - var(--b,0) * 11px)) scale(calc(1 - var(--b,0) * .05));transform-origin:top center;will-change:transform}
 .ab .story .card small{font-size:14px;font-weight:600;color:rgb(255 255 255/.82)}
 .ab .story .card .n{font-size:clamp(64px,6.6vw,96px);font-weight:600;letter-spacing:-.06em;line-height:1;color:rgb(255 255 255/.25)}
-.ab .story .card h3{font-size:clamp(28px,3.4vw,52px);font-weight:600;letter-spacing:-.045em;line-height:1.05;color:#fff}
+.ab .story .card h3{font-size:clamp(24px,2.6vw,40px);font-weight:600;letter-spacing:-.045em;line-height:1.05;color:#fff}
+.ab .story .card h3.long{font-size:clamp(20px,1.9vw,30px);letter-spacing:-.03em;line-height:1.22}
 .ab .story .card p{margin-top:14px;font-size:16px;line-height:1.55;color:rgb(255 255 255/.86);max-width:46ch}
 
 /* FOUNDER */
 .ab .founder{background:#fff;color:var(--ink)}
 .ab .founder .g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,88px);align-items:center}
+.ab .founder .fh{font-size:14px;font-weight:600;letter-spacing:0;color:var(--pink);margin-bottom:18px}
 .ab .founder blockquote{font-size:clamp(28px,3vw,42px);font-weight:500;letter-spacing:-.035em;line-height:1.22}
+.ab .founder blockquote .q2{display:block;margin-top:16px;font-size:16.5px;font-weight:400;letter-spacing:0;line-height:1.65;color:var(--muted)}
 .ab .founder blockquote::before{content:"\201C";display:block;font-size:84px;line-height:.6;color:var(--pink);margin-bottom:14px}
 .ab .founder .by{margin-top:24px;display:flex;align-items:center;gap:14px}
 .ab .founder .mono{width:52px;height:52px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-weight:600}
@@ -917,12 +921,13 @@ main.ab{--ink:#14122e;--muted:#5d5b70;--line:#e4e1d9;--paper:#f7f5f0;--pink:#9c4
 
 /* TEAM */
 .ab .team{background:var(--paper);color:var(--ink)}
-.ab .team .grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:40px}
+.ab .team .grid5{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:40px}
+.ab .team .p{grid-column:span 2}.ab .team .p:nth-child(4){grid-column:2 / span 2}.ab .team .p:nth-child(5){grid-column:4 / span 2}
 .ab .team .p{background:#fff;border-radius:20px;padding:22px 20px 24px;box-shadow:inset 0 0 0 1px var(--line)}
 .ab .team .mono{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:18px;font-weight:600;color:#fff;background:var(--c)}
 .ab .team h3{margin-top:20px;font-size:17px;font-weight:600;letter-spacing:-.02em}
 .ab .team .role{margin-top:2px;font-size:13.5px;color:var(--c);font-weight:500}
-.ab .team .yrs{margin-top:14px;font-size:14px;line-height:1.55;color:var(--muted)}
+.ab .team .yrs{margin-top:14px;font-size:14.5px;line-height:1.6;color:var(--muted)}
 
 /* WHY */
 .ab .why{background:#fff;color:var(--ink)}
@@ -944,7 +949,7 @@ main.ab{--ink:#14122e;--muted:#5d5b70;--line:#e4e1d9;--paper:#f7f5f0;--pink:#9c4
 
 @media (max-width:960px){
   .ab .story .g,.ab .founder .g,.ab .where .g{grid-template-columns:minmax(0,1fr)}
-  .ab .team .grid5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab .team .grid5{grid-template-columns:repeat(2,minmax(0,1fr))}.ab .team .p,.ab .team .p:nth-child(4),.ab .team .p:nth-child(5){grid-column:auto}
   .ab .why .row{grid-template-columns:1fr 1fr;row-gap:24px}.ab .why .it{border-right:0}
 }
 @media (max-width:760px){.ab .fl{display:none}.ab .story{height:auto}.ab .story .stick{position:static;height:auto;padding:56px 0}.ab .story .w{padding-top:0}.ab .story .card{grid-template-columns:1fr;gap:10px}}
@@ -1023,55 +1028,57 @@ main.ab{--ink:#14122e;--muted:#5d5b70;--line:#e4e1d9;--paper:#f7f5f0;--pink:#9c4
     <img class="fl f4" data-d="36" src="../img/afghan-dryer-640.webp" width="640" height="427" alt="">
     <div class="in">
       <h1 id="about-h">Building connections,<br>one <span class="roll" aria-hidden="true"><span>pet</span><span>groomer</span><span>salon</span><span>client</span><span>pet</span></span><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">pet</span> at a time.</h1>
-      <p class="lead">Pet-X Solutions makes technology that helps pet professionals succeed, starting with Groom-X, the check-in assistant for grooming salons.</p>
+      <p class="lead">Advanced Technology That Helps Pet Professionals Succeed. 70+ years of experience at your service.</p>
       <div class="acts"><a class="btn-a b1" href="#team">Meet the team</a><a class="btn-a b2" href="../groomx/">See Groom-X</a></div>
     </div>
   </section>
 
   <section class="x story" id="who" aria-labelledby="who-h"><div class="stick"><div class="w">
     <p class="k" id="who-h">Who we are</p>
-    <p class="big js-words">Pet-X was founded on the passion and experience of our CEO and technical consultants, to help pet professionals <em>succeed and build customer loyalty.</em></p>
+    <p class="big js-words">Pet-X Solutions was born by the passion and experience of our CEO and Technical Consultants to help pet professionals <em>succeed and have happier and more loyal customers.</em></p>
+    <p class="sub">Our main product, Groom-X, uses advanced technology to bridge the gap in communication between pet owners and pet groomers.</p>
     <div class="stack js-stack">
-      <article class="card" style="--c:#9c4c97"><div><small>Our mission</small><div class="n" aria-hidden="true">01</div></div><div><h3>Building connections, one pet at a time.</h3><p>Easier communication between pet professionals and pet owners.</p></div></article>
-      <article class="card" style="--c:#1e97b7"><div><small>Our vision</small><div class="n" aria-hidden="true">02</div></div><div><h3>Clear conversations at every check-in.</h3><p>Groomers and owners agree on the look before the groom starts.</p></div></article>
-      <article class="card" style="--c:#158b51"><div><small>Our promise</small><div class="n" aria-hidden="true">03</div></div><div><h3>Tools that are easy, and fun, to use.</h3><p>So every groomer can use them from the first day.</p></div></article>
+      <article class="card" style="--c:#9c4c97"><div><small>Mission</small><div class="n" aria-hidden="true">01</div></div><div><h3>Building Connections, One Pet at a Time.</h3><p>We want to make it easy for pet professionals and pet owners to communicate and give every pet the best care.</p></div></article>
+      <article class="card" style="--c:#1e97b7"><div><small>Vision</small><div class="n" aria-hidden="true">02</div></div><div><h3 class="long">We want to create a world where pet professionals and pet owners connect effortlessly, ensuring that every pet receives the best care to be healthier and happier.</h3></div></article>
+      <article class="card" style="--c:#158b51"><div><small>Our Promise</small><div class="n" aria-hidden="true">03</div></div><div><h3 class="long">At Pet-X Solutions, we are committed to create easy-to-use tools that improve communication and build connections.</h3><p>We’re constantly finding new ways to serve the pet industry, improve our products, help our people excel, and pet professionals succeed.</p></div></article>
     </div>
   </div></div></section>
 
-  <section class="x sec founder" aria-label="From our founder"><div class="w g">
+  <section class="x sec founder" aria-labelledby="founder-h"><div class="w g">
     <div>
-      <blockquote>I wanted to create a solution extremely easy and fun to use.</blockquote>
-      <div class="by"><span class="mono" aria-hidden="true">A</span><div><b>Annalisa</b><span>Founder and CEO</span></div></div>
-      <p class="bio">More than 30 years in grooming, show dogs and pet retail leadership.</p>
+      <h2 id="founder-h" class="fh">About the Founder</h2>
+      <blockquote><span class="q1">I wanted to create a solution extremely easy and “fun” to use.</span> <span class="q2">Something that could make both groomers and pet parents visualize the grooming after discussing the pet coat and skin condition without increasing the time spent at check-in. Something that could also be used by receptionists and other professionals when a groomer isn’t available</span></blockquote>
+      <div class="by"><span class="mono" aria-hidden="true">A</span><div><b>Annalisa</b><span>Founder &amp; CEO, Pet-X</span></div></div>
+      <p class="bio">The idea for Pet-X started when our CEO, Annalisa, noticed a common problem in the pet grooming industry. With over 35 years of experience, with 15 years in pet services and retail environment as a breeder, groomer, show dog handler, and pet services leader in Italy and the United States.</p>
     </div>
     <div class="shot"><img src="../img/gx/gx-scr-style-preview-wide.webp" width="1200" height="660" loading="lazy" alt="The Groom-X style preview screen"></div>
   </div></section>
 
   <section class="x sec team" id="team" aria-labelledby="team-h"><div class="w">
-    <h2 id="team-h">Our team</h2>
-    <p class="lead">Groomers, salon owners and operators who have spent their careers in the pet industry.</p>
+    <h2 id="team-h">Our Team</h2>
+    <p class="lead">Our Team of experts brings over 70 years of combined experience in the pet industry and each one of us is committed to improve the lives of pet professionals and the organizations we support.</p>
     <div class="grid5">
-      <article class="p" style="--c:#9c4c97"><span class="mono" aria-hidden="true">A</span><h3>Annalisa</h3><p class="role">Founder and CEO</p><p class="yrs">30+ years in grooming, show dogs and pet retail leadership.</p></article>
-      <article class="p" style="--c:#1e97b7"><span class="mono" aria-hidden="true">G</span><h3>Gilbert</h3><p class="role">Co-Founder and CFO</p><p class="yrs">20+ years in operations and procurement.</p></article>
-      <article class="p" style="--c:#158b51"><span class="mono" aria-hidden="true">SP</span><h3>Samantha Palya</h3><p class="role">Business Development</p><p class="yrs">A groomer since 1996, and a consultant and educator.</p></article>
-      <article class="p" style="--c:#ae1fa1"><span class="mono" aria-hidden="true">DH</span><h3>Denise Heroux</h3><p class="role">Brand Ambassador Lead</p><p class="yrs">Nearly 30 years as a stylist. Owns three salons in Ohio.</p></article>
-      <article class="p" style="--c:#2aa7b1"><span class="mono" aria-hidden="true">SG</span><h3>Sharita Grady</h3><p class="role">Brand Ambassador</p><p class="yrs">23 years as a groomer. Owns Fluffy Tails Dog Grooming.</p></article>
+      <article class="p" style="--c:#9c4c97"><span class="mono" aria-hidden="true">A</span><h3>Annalisa</h3><p class="role">Founder &amp; CEO</p><p class="yrs">With over 30 years of experience in grooming, conformation shows, and multi-unit pet retail leadership, Annalisa started her career in Italy as award-winning Terrier breeder and later pioneering the breeder channel business at Mars, Inc.</p></article>
+      <article class="p" style="--c:#1e97b7"><span class="mono" aria-hidden="true">G</span><h3>Gilbert</h3><p class="role">Co-Founder &amp; CFO</p><p class="yrs">Gilbert began his career as a Product Manager before moving into manufacturing, where he developed strong expertise in forecasting, projections, and vendor negotiations. With over 20 years of experience in operations and procurement, he brings a fresh, outside-industry perspective to Pet-X Solutions, helping drive operational efficiency, smarter planning, and long-term strategic growth.</p></article>
+      <article class="p" style="--c:#158b51"><span class="mono" aria-hidden="true">SP</span><h3>Samantha Palya</h3><p class="role">Business Development</p><p class="yrs">Samantha Palya, an award-winning groomer and industry leader, started her career in 1996 and later founded Absolutely Pawfect Pet Styling, Inc. and The Enrichment Stylist Pet Business Consulting and Education. She is a passionate advocate for education and Enrichment Grooming and her extensive knowledge of the grooming industry makes her an invaluable consultant, helping our Mission become a reality.</p></article>
+      <article class="p" style="--c:#ae1fa1"><span class="mono" aria-hidden="true">DH</span><h3>Denise Heroux</h3><p class="role">Brand Ambassador Lead</p><p class="yrs">Denise Heroux is a veteran pet stylist, educator, and industry advocate with nearly 30 years of experience. She owns three Awesome Paws Pet Salon locations in Ohio and serves as founder and president of the Pet Stylist Relief Fund, earning the Barkleigh Honors Award. Through The Ambitious Groomer, she mentors salon owners nationwide, empowering groomers and strengthening industry connections.</p></article>
+      <article class="p" style="--c:#2aa7b1"><span class="mono" aria-hidden="true">SG</span><h3>Sharita Grady</h3><p class="role">Brand Ambassador</p><p class="yrs">Sharita Grady is a professional dog groomer, entrepreneur, and nonprofit founder with 23 years of industry experience. She is the owner of Fluffy Tails Dog Grooming and the founder of Diamond in the Ruff, focused on providing compassionate, high-quality care and access to grooming for underserved pets. Her hands-on expertise, empathy, and mission-driven leadership make her a meaningful addition to the team.</p></article>
     </div>
   </div></section>
 
   <section class="x sec why" aria-labelledby="why-h"><div class="w">
-    <h2 id="why-h">Why Pet-X Solutions</h2>
+    <h2 id="why-h">Why Pet-X Solutions?</h2>
     <div class="row">
-      <div class="it"><small>01</small><h3>Easy to use</h3><p>Simple to learn and quick to use at a busy front desk.</p></div>
-      <div class="it"><small>02</small><h3>We speak your language</h3><p>Built by people who groom, so the words and steps match how a salon works.</p></div>
-      <div class="it"><small>03</small><h3>Accessible anywhere</h3><p>Works on a computer, tablet or phone, on up to 4 devices at no extra cost.</p></div>
-      <div class="it"><small>04</small><h3>24/7 support</h3><p>Help is there whenever you need it.</p></div>
+      <div class="it"><small>01</small><h3>Easy to Use</h3><p>Simple &amp; Intuitive tools that anyone can use.</p></div>
+      <div class="it"><small>02</small><h3>We speak your language</h3><p>Our expertise in the pet industry helps us understand you and your clients like no other.</p></div>
+      <div class="it"><small>03</small><h3>Accessible Anywhere</h3><p>Use our solutions on your computer, tablet, or cell phone.</p></div>
+      <div class="it"><small>04</small><h3>24/7 Support</h3><p>Get the help you need, anytime you need it</p></div>
     </div>
   </div></section>
 
   <section class="x sec where" aria-labelledby="where-h"><div class="w g">
-    <div><h2 id="where-h">Where we work</h2><p class="lead">Groom-X is available to grooming businesses in these countries.</p></div>
-    <ul><li>United States <span>and Puerto Rico</span></li><li>Canada</li></ul>
+    <div><h2 id="where-h">Locations We Serve</h2><p class="lead">We are continuously expanding our reach to help more communities connect and ensure every pet receives the best care possible.</p><p class="lead">If you don’t see your area in our list, let us know!</p></div>
+    <ul><li>United States &amp; Puerto Rico</li><li>Canada</li></ul>
   </div></section>
 
   <script>
@@ -1127,7 +1134,7 @@ main.ab{--ink:#14122e;--muted:#5d5b70;--line:#e4e1d9;--paper:#f7f5f0;--pink:#9c4
       const p = Math.min(1, Math.max(0, -r.top / span)); const n = Math.round(Math.min(1, p / .3) * words.length);
       words.forEach((w, i) => w.classList.toggle('on', i < n));
       // cards: the first rises in with the end of the sentence, then each next one lands on top of the last
-      const q = Math.min(3, Math.max(0, (p - .22) / .26));
+      const q = Math.min(3, Math.max(0, (p - .2) / .22));
       const land = cards.map((c, i) => Math.min(1, Math.max(0, q - i)));
       cards.forEach((c, i) => { const above = land.slice(i + 1).reduce((a, v) => a + v, 0);
         c.style.setProperty('--p', (1 - land[i]).toFixed(3)); c.style.setProperty('--b', above.toFixed(3)); }); };
