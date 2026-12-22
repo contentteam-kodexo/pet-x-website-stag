@@ -949,6 +949,61 @@
 @media (max-width:900px){.gxs .sx-row{grid-template-columns:minmax(0,1fr)}.gxs .sx-row:nth-of-type(even) .sx-stage{order:0}.gxs .bk3{--w:180px!important}}
 @media (prefers-reduced-motion:reduce){.gxs .b3,.gxs .bk3::after,.gxs .sx-copy{transition:none}.gxs .sx-row .b3{--ry:24deg}.gxs .sx-row .bk3::after{width:110%}.gxs .sx-row.is-in .bk3{animation:none}.gxs .sx-row:not(.is-in) .sx-copy{opacity:1;translate:none}}
 </style>
+
+<style>
+/* WHICH BOOK FITS: three answers; the book that matches is marked. Desktop shows the three books side by side; tablet
+   and phone turn them into a swipe row that the answers scroll, with dots below. */
+#books-fit.gxw{min-height:0;height:auto;margin:0;padding:clamp(64px,8vw,112px) 0}
+.gxw{--ink:#14122e;--muted:#5d5b70;--line:#e4e1d9;--ease:cubic-bezier(.16,1,.3,1);background:#fff;color:var(--ink);font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative;isolation:isolate;overflow:hidden}
+.gxw *{box-sizing:border-box}
+.gxw h2,.gxw h3,.gxw p,.gxw dl,.gxw dd,.gxw a,.gxw button{font-family:inherit;text-transform:none;letter-spacing:normal}
+.gxw .wx-w{width:min(100% - 2*clamp(20px,4vw,48px),1200px);margin-inline:auto}
+.gxw h2{margin:0;font-size:clamp(32px,3.6vw,46px);font-weight:600;letter-spacing:-.04em;line-height:1.05;color:var(--ink)}
+.gxw .wx-lead{margin:14px 0 0;font-size:17px;line-height:1.6;color:var(--muted);max-width:52ch}
+.gxw .wx-q{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gxw .wx-q p{margin:0 8px 0 0;font-size:15px;color:var(--muted)}
+.gxw .wx-chips{display:flex;gap:10px;flex-wrap:wrap}
+.gxw .wx-chip{border:0;font-size:14.5px;font-weight:500;padding:11px 18px;border-radius:999px;background:#f7f5f0;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;white-space:nowrap;min-height:0;transition:background .3s,color .3s,box-shadow .3s}
+.gxw .wx-chip:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.gxw .wx-chip[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.gxw .wx-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px;padding-top:8px}
+.gxw .wx-col{background:#f7f5f0;border-radius:22px;padding:22px 24px 24px;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;transition:box-shadow .45s,opacity .45s,translate .45s var(--ease),background .45s}
+.gxw.has .wx-col{opacity:.5}
+.gxw .wx-col.pick{opacity:1;background:#fff;box-shadow:inset 0 0 0 2px var(--ink);translate:0 -6px}
+.gxw .wx-tag{height:22px;font-size:12.5px;font-weight:600;opacity:0;transition:opacity .3s}
+.gxw .wx-col.pick .wx-tag{opacity:1}
+.gxw .wx-top{display:flex;gap:16px;align-items:flex-end;margin-top:4px}
+.gxw .wx-top img{width:70px;height:auto;border-radius:2px 4px 4px 2px;box-shadow:0 12px 20px -12px rgb(20 18 46/.5)}
+.gxw h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}
+.gxw dl{margin:20px 0 0;flex:1}
+.gxw dt{font-size:12.5px;color:var(--muted);margin-top:14px}
+.gxw dd{margin:3px 0 0;font-size:15px;line-height:1.45}
+.gxw .wx-pr{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+.gxw .wx-pr b{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.gxw .wx-pr small{font-size:13px;color:var(--muted)}
+.gxw .wx-btn{display:flex;align-items:center;justify-content:center;height:46px;margin-top:16px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;background:var(--ink);color:#fff;transition:background .25s}
+.gxw .wx-btn:hover{background:#2a2750}
+.gxw .wx-dots{display:none}
+/* tablet and phone: one row of answers that scrolls sideways, books as a swipe row */
+@media (max-width:1024px){
+  .gxw .wx-q{display:block}
+  .gxw .wx-q p{margin:0 0 12px}
+  .gxw .wx-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*clamp(20px,4vw,48px));padding-inline:clamp(20px,4vw,48px);scroll-padding-inline:clamp(20px,4vw,48px)}
+  .gxw .wx-chips::-webkit-scrollbar{display:none}
+  .gxw .wx-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*clamp(20px,4vw,48px));padding:12px clamp(20px,4vw,48px) 6px;scroll-padding-inline:clamp(20px,4vw,48px)}
+  .gxw .wx-track::-webkit-scrollbar{display:none}
+  .gxw .wx-col{flex:0 0 min(46%,400px);scroll-snap-align:start}
+  .gxw .wx-col.pick{translate:none}
+  .gxw .wx-dots{display:flex;justify-content:center;gap:6px;margin-top:18px}
+  .gxw .wx-dots button{width:22px;height:4px;min-height:0;padding:0;border:0;border-radius:4px;background:rgb(20 18 46/.18);cursor:pointer;transition:width .4s var(--ease),background .4s}
+  .gxw .wx-dots button[aria-current=true]{width:40px;background:var(--ink)}
+}
+@media (max-width:640px){
+  .gxw .wx-col{flex-basis:86%}
+  .gxw .wx-top img{width:60px}
+}
+@media (prefers-reduced-motion:reduce){.gxw .wx-col,.gxw .wx-chip{transition:none}.gxw .wx-track{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 <!-- type: software (check-in assistant app for pet groomers; site-kind software)
@@ -1092,6 +1147,44 @@
       if (!('IntersectionObserver' in window)) { rows.forEach(r => r.classList.add('is-in')); return; }
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.3 });
       rows.forEach(r => io.observe(r));
+    })();
+    </script>
+  </section>
+
+  <!-- WHICH BOOK FITS: three answers; picking one marks the matching book (desktop) or scrolls to it and marks it
+       (tablet and phone swipe row). -->
+  <section class="gxw" id="books-fit" aria-labelledby="fit-h">
+    <div class="wx-w">
+      <h2 id="fit-h">Which book fits your salon?</h2>
+      <p class="wx-lead">Choose what you need most. The book that matches is marked below.</p>
+      <div class="wx-q"><p>I need help with</p><div class="wx-chips"><button class="wx-chip" type="button" aria-pressed="false">Showing dog styles to clients</button><button class="wx-chip" type="button" aria-pressed="false">Showing cat haircuts to clients</button><button class="wx-chip" type="button" aria-pressed="false">Talking with clients</button></div></div>
+      <div class="wx-track">
+        <article class="wx-col"><span class="wx-tag">The best fit for you</span><div class="wx-top"><img src="../img/book-groomx-360.webp" width="360" height="466" loading="lazy" alt="Cover of The Groom-X Book"><h3>The Groom-X Book</h3></div><dl><dt>Type of book</dt><dd>Visual style reference</dd><dt>What's inside</dt><dd>250+ salon style images across 60+ breeds, a Doodle section and Poodle pet trims</dd><dt>Who it is for</dt><dd>Salon owners, groomers and grooming students</dd><dt>Length</dt><dd>90 pages</dd></dl><div class="wx-pr"><b>$46.99</b><small>Ebook · Print $69.99</small></div><a class="wx-btn" href="https://petxusa.com/groomx-book/">Get your ebook</a></article>
+        <article class="wx-col"><span class="wx-tag">The best fit for you</span><div class="wx-top"><img src="../img/book-cat-360.webp" width="360" height="540" loading="lazy" alt="Cover of Groom-X Book, Cat Edition"><h3>Groom-X Book, Cat Edition</h3></div><dl><dt>Type of book</dt><dd>Visual haircut guide</dd><dt>What's inside</dt><dd>24 cat breeds, 6 haircut styles for each longhair breed, and fantasy cuts</dd><dt>Who it is for</dt><dd>Cat groomers, front-desk teams and grooming students</dd><dt>Length</dt><dd>50 pages</dd></dl><div class="wx-pr"><b>$30.99</b><small>Ebook · Print $43.99</small></div><a class="wx-btn" href="https://petxusa.com/groomx-book-cat-edition/">Get your ebook</a></article>
+        <article class="wx-col"><span class="wx-tag">The best fit for you</span><div class="wx-top"><img src="../img/book-puppy-360.webp" width="360" height="506" loading="lazy" alt="Cover of The Puppy Cut"><h3>The Puppy Cut</h3></div><dl><dt>Type of book</dt><dd>Communication guide</dd><dt>What's inside</dt><dd>Wording for everyday client conversations, real salon examples, setting expectations and building trust</dd><dt>Who it is for</dt><dd>New and experienced groomers</dd><dt>Length</dt><dd>Written groomer to groomer</dd></dl><div class="wx-pr"><b>$49.99</b><small>Ebook · Print $59.99</small></div><a class="wx-btn" href="https://petxusa.com/puppy-cut/">Get your ebook</a></article>
+      </div>
+      <div class="wx-dots" aria-label="Books"><button type="button" aria-label="The Groom-X Book" aria-current="true"></button><button type="button" aria-label="Groom-X Book, Cat Edition"></button><button type="button" aria-label="The Puppy Cut"></button></div>
+    </div>
+    <script>
+    (() => {
+      const sec = document.getElementById('books-fit'); if (!sec) return;
+      const chips = [...sec.querySelectorAll('.wx-chip')], cols = [...sec.querySelectorAll('.wx-col')], dots = [...sec.querySelectorAll('.wx-dots button')], track = sec.querySelector('.wx-track');
+      const swipe = () => getComputedStyle(track).display === 'flex';
+      const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      const show = i => track.scrollTo({ left: cols[i].offsetLeft - parseFloat(getComputedStyle(track).paddingLeft), behavior: smooth });
+      chips.forEach((c, i) => c.addEventListener('click', () => {
+        const on = c.getAttribute('aria-pressed') !== 'true';
+        chips.forEach(x => x.setAttribute('aria-pressed', 'false')); c.setAttribute('aria-pressed', on);
+        sec.classList.toggle('has', on); cols.forEach((col, j) => col.classList.toggle('pick', on && j === i));
+        if (on && swipe()) { show(i); const row = c.parentElement; row.scrollTo({ left: c.offsetLeft - row.offsetLeft - parseFloat(getComputedStyle(row).paddingLeft), behavior: smooth }); }
+      }));
+      dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
+      let raf = 0;
+      track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
+        const x = track.scrollLeft; let n = 0, best = 1e9;
+        cols.forEach((c, i) => { const d = Math.abs(c.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft) - x); if (d < best) { best = d; n = i; } });
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) n = cols.length - 1;
+        dots.forEach((d, i) => d.setAttribute('aria-current', i === n)); }); }, { passive: true });
     })();
     </script>
   </section>
