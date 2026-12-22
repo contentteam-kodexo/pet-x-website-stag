@@ -884,16 +884,24 @@ main.ab{--ink:#14122e;--muted:#5d5b70;--line:#e4e1d9;--paper:#f7f5f0;--pink:#9c4
 .ab .f3{width:clamp(130px,11vw,180px);aspect-ratio:14/17;right:4%;top:14%;animation-delay:.24s!important}
 .ab .f4{width:clamp(100px,8vw,140px);aspect-ratio:11/13;right:8%;bottom:10%;animation-delay:.36s!important}
 
-/* WHO WE ARE */
-.ab .story{background:var(--paper);color:var(--ink)}
-.ab .story .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
-.ab .story .big{margin-top:22px;font-size:clamp(23px,2.3vw,31px);font-weight:500;letter-spacing:-.03em;line-height:1.32}
-.ab .story .big em{font-style:normal;color:var(--pink)}
-.ab .story .r{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
-.ab .story .r:last-child{border-bottom:1px solid var(--line)}
-.ab .story dt{font-size:14px;font-weight:600;color:var(--pink)}
-.ab .story dd{font-size:16px;line-height:1.6;color:var(--muted)}
-.ab .story dd b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em;color:var(--ink);margin-bottom:4px}
+/* WHO WE ARE: the section holds while the founding sentence fills in word by word; then mission, vision and promise
+   rise as three colour panels. */
+.ab .story{background:var(--paper);color:var(--ink);position:relative;height:260svh}
+.ab .story .stick{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.ab .story .w{padding-top:60px}
+.ab .story .k{font-size:14px;font-weight:600;color:var(--pink)}
+.ab .story .big{margin-top:14px;font-size:clamp(28px,min(3.3vw,6.2svh),50px);font-weight:600;letter-spacing:-.04em;line-height:1.16;max-width:26ch}
+.ab .story .big span{color:rgb(20 18 46/.14);transition:color .35s}
+.ab .story .big span.on{color:var(--ink)}
+.ab .story .big span.pk.on{color:var(--pink)}
+.ab .story{height:400svh}
+.ab .story .stick{overflow:hidden}
+.ab .story .stack{position:relative;height:clamp(230px,34svh,320px);margin-top:clamp(24px,3.5svh,44px)}
+.ab .story .card{position:absolute;inset:0;border-radius:28px;background:var(--c);color:#fff;padding:clamp(26px,3vw,40px) clamp(28px,3.4vw,48px);display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;align-items:center;box-shadow:0 -24px 40px -30px rgb(20 18 46/.45);transform:translateY(calc(var(--p,1) * 110svh - var(--b,0) * 14px)) scale(calc(1 - var(--b,0) * .05));transform-origin:top center;will-change:transform}
+.ab .story .card small{font-size:14px;font-weight:600;color:rgb(255 255 255/.82)}
+.ab .story .card .n{font-size:clamp(64px,6.6vw,96px);font-weight:600;letter-spacing:-.06em;line-height:1;color:rgb(255 255 255/.25)}
+.ab .story .card h3{font-size:clamp(28px,3.4vw,52px);font-weight:600;letter-spacing:-.045em;line-height:1.05;color:#fff}
+.ab .story .card p{margin-top:14px;font-size:16px;line-height:1.55;color:rgb(255 255 255/.86);max-width:46ch}
 
 /* FOUNDER */
 .ab .founder{background:#fff;color:var(--ink)}
@@ -939,10 +947,11 @@ main.ab{--ink:#14122e;--muted:#5d5b70;--line:#e4e1d9;--paper:#f7f5f0;--pink:#9c4
   .ab .team .grid5{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ab .why .row{grid-template-columns:1fr 1fr;row-gap:24px}.ab .why .it{border-right:0}
 }
-@media (max-width:760px){.ab .fl{display:none}}
+@media (max-width:760px){.ab .fl{display:none}.ab .story{height:auto}.ab .story .stick{position:static;height:auto;padding:56px 0}.ab .story .w{padding-top:0}.ab .story .card{grid-template-columns:1fr;gap:10px}}
+.ab .story.flat{height:auto}.ab .story.flat .stick{position:static;height:auto;padding:64px 0}.ab .story.flat .stack{height:auto;display:grid;gap:14px}.ab .story.flat .card{position:relative;transform:none}
 @media (max-width:600px){
   .ab .team .grid5,.ab .why .row{grid-template-columns:1fr}
-  .ab .story .r{grid-template-columns:1fr;gap:6px}
+  
 }
 /* closing glow starts on entry, shorter hold (as on the book pages) */
 .ab #get-started.lf.is-live{height:240svh}
@@ -1019,17 +1028,15 @@ main.ab{--ink:#14122e;--muted:#5d5b70;--line:#e4e1d9;--paper:#f7f5f0;--pink:#9c4
     </div>
   </section>
 
-  <section class="x sec story" aria-labelledby="who-h"><div class="w g">
-    <div>
-      <h2 id="who-h">Who we are</h2>
-      <p class="big">Pet-X was founded on the passion and experience of our CEO and technical consultants, to help pet professionals <em>succeed and build customer loyalty.</em></p>
+  <section class="x story" id="who" aria-labelledby="who-h"><div class="stick"><div class="w">
+    <p class="k" id="who-h">Who we are</p>
+    <p class="big js-words">Pet-X was founded on the passion and experience of our CEO and technical consultants, to help pet professionals <em>succeed and build customer loyalty.</em></p>
+    <div class="stack js-stack">
+      <article class="card" style="--c:#9c4c97"><div><small>Our mission</small><div class="n" aria-hidden="true">01</div></div><div><h3>Building connections, one pet at a time.</h3><p>Easier communication between pet professionals and pet owners.</p></div></article>
+      <article class="card" style="--c:#1e97b7"><div><small>Our vision</small><div class="n" aria-hidden="true">02</div></div><div><h3>Clear conversations at every check-in.</h3><p>Groomers and owners agree on the look before the groom starts.</p></div></article>
+      <article class="card" style="--c:#158b51"><div><small>Our promise</small><div class="n" aria-hidden="true">03</div></div><div><h3>Tools that are easy, and fun, to use.</h3><p>So every groomer can use them from the first day.</p></div></article>
     </div>
-    <dl>
-      <div class="r"><dt>Mission</dt><dd><b>Building connections, one pet at a time.</b>Making communication between pet professionals and pet owners easier.</dd></div>
-      <div class="r"><dt>Vision</dt><dd><b>Clear conversations at every check-in.</b>Groomers and owners agree on the look before the groom starts.</dd></div>
-      <div class="r"><dt>Promise</dt><dd><b>Tools that are easy, and fun, to use.</b>So every groomer can use them from the first day.</dd></div>
-    </dl>
-  </div></section>
+  </div></div></section>
 
   <section class="x sec founder" aria-label="From our founder"><div class="w g">
     <div>
@@ -1101,6 +1108,31 @@ main.ab{--ink:#14122e;--muted:#5d5b70;--line:#e4e1d9;--paper:#f7f5f0;--pink:#9c4
     hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
     if ('IntersectionObserver' in window) new IntersectionObserver(es => { on = es[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }).observe(hero);
     raf = requestAnimationFrame(frame);
+  })();
+  </script>
+
+
+  <script>
+  (() => {
+    const sec = document.getElementById('who'); if (!sec) return;
+    const big = sec.querySelector('.js-words'), cards = [...sec.querySelectorAll('.js-stack .card')];
+    const parts = [...big.childNodes]; big.textContent = '';
+    parts.forEach(n => { const pink = n.nodeType === 1; (n.textContent || '').split(/\s+/).filter(Boolean).forEach(w => {
+      const s = document.createElement('span'); s.textContent = w + ' '; if (pink) s.className = 'pk'; big.appendChild(s); }); });
+    const words = [...big.children];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(max-width: 760px)').matches;
+    if (still) { words.forEach(w => w.classList.add('on')); sec.classList.add('flat'); return; }
+    let raf = 0;
+    const tick = () => { raf = 0; const r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / span)); const n = Math.round(Math.min(1, p / .3) * words.length);
+      words.forEach((w, i) => w.classList.toggle('on', i < n));
+      // cards: the first rises in with the end of the sentence, then each next one lands on top of the last
+      const q = Math.min(3, Math.max(0, (p - .22) / .26));
+      const land = cards.map((c, i) => Math.min(1, Math.max(0, q - i)));
+      cards.forEach((c, i) => { const above = land.slice(i + 1).reduce((a, v) => a + v, 0);
+        c.style.setProperty('--p', (1 - land[i]).toFixed(3)); c.style.setProperty('--b', above.toFixed(3)); }); };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+    addEventListener('resize', tick); tick();
   })();
   </script>
 
