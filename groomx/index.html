@@ -841,7 +841,7 @@
   .pf-sunrise[data-awake] .pf-glow::after { animation: pf-ember 9s ease-in-out infinite alternate; }
   @keyframes pf-ember { from { opacity: .7; transform: scale(.9); } to { opacity: 1; transform: scale(1.1); } }
   .pf-word { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; margin: 0; white-space: nowrap;
-    font: 400 18cqw/1 var(--brand-display); letter-spacing: -.02em; color: #fff7fd; translate: 0 .2em; }
+    font: 400 18cqw/1 var(--brand-display); letter-spacing: -.02em; color: #fff7fd; translate: 0 .2em; opacity: .32; }
   .pf-word > span { display: inline-block; padding-top: .06em; will-change: transform; transform: translateY(var(--y, 0%));
     background: linear-gradient(180deg, #fff7fd 34%, #f2c4ea 84%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   html.pf-js .pf [data-pf-in] { opacity: 0; transition: opacity .9s var(--pf-ease); transition-delay: calc(var(--pf-i, 0) * 80ms); }
