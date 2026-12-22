@@ -834,10 +834,10 @@
   .pf-legal a { font-size: calc(13px * var(--sc, 1)); text-decoration: underline; text-decoration-color: rgba(255,240,252,.25); text-underline-offset: 3px; }
   /* the sunrise: a pink sun under the bottom edge, the name standing in it, cut by the page's end */
   .pf-sunrise { position: relative; height: clamp(150px, 25vw, 400px); margin: clamp(40px, 5vw, 72px) -24px 0; pointer-events: none; user-select: none; container-type: inline-size; }
-  .pf-glow { position: absolute; z-index: -1; left: -30%; right: -30%; bottom: -110%; height: 220%; transform-origin: 50% 50%; will-change: transform, opacity;
-    background: radial-gradient(closest-side, #ffe3fa 0%, #f2c4ea 10%, #d98ccf 26%, #b862ad 40%, #9C4C97 54%, rgba(88,38,96,.72) 70%, rgba(35,32,74,.36) 86%, rgba(11,10,22,0) 100%);
+  .pf-glow { position: absolute; z-index: -1; left: -20%; right: -20%; bottom: -100%; height: 170%; transform-origin: 50% 50%; will-change: transform, opacity;
+    background: radial-gradient(closest-side, #d9a3d2 0%, #b46aab 16%, #8f4589 34%, rgba(102,44,104,.62) 52%, rgba(52,30,82,.3) 74%, rgba(11,10,22,0) 100%);
     transform: translateY(var(--pf-gy, 0%)) scale(var(--pf-gx, 1), var(--pf-gs, 1)); opacity: var(--pf-go, 1); }
-  .pf-glow::after { content: ""; position: absolute; inset: 28% 30%; background: radial-gradient(closest-side, rgba(255,236,252,.7) 0%, rgba(240,180,230,.32) 45%, rgba(230,160,220,0) 100%); }
+  .pf-glow::after { content: ""; position: absolute; inset: 28% 30%; background: radial-gradient(closest-side, rgba(255,236,252,.22) 0%, rgba(240,180,230,.1) 45%, rgba(230,160,220,0) 100%); }
   .pf-sunrise[data-awake] .pf-glow::after { animation: pf-ember 9s ease-in-out infinite alternate; }
   @keyframes pf-ember { from { opacity: .7; transform: scale(.9); } to { opacity: 1; transform: scale(1.1); } }
   .pf-word { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; margin: 0; white-space: nowrap;
@@ -1413,7 +1413,7 @@
     glow.style.setProperty('--pf-gy', (14 * (1 - g)).toFixed(2) + '%');
     glow.style.setProperty('--pf-gx', (.72 + .28 * g).toFixed(4));
     glow.style.setProperty('--pf-gs', (.42 + .58 * g).toFixed(4));
-    glow.style.setProperty('--pf-go', (.55 + .45 * g).toFixed(3));
+    glow.style.setProperty('--pf-go', (.45 + .3 * g).toFixed(3));
     letters.forEach((l, i) => { const t = cl((p - .12 - Math.abs(i - mid) * each) / .5); l.style.setProperty('--y', (104 * (1 - o3(t))).toFixed(2) + '%'); });
   };
   const tick = now => {
