@@ -865,12 +865,12 @@
 .gxb .bx-btn{display:inline-flex;align-items:center;height:48px;margin-top:32px;padding:0 22px;border-radius:999px;font-size:14.5px;font-weight:600;background:#fff;color:#14122e;text-decoration:none;transition:background .25s}
 .gxb .bx-btn:hover{background:var(--gold)}
 .gxb .bx-sub{margin:16px 0 0;font-size:17px;line-height:1.6;max-width:40ch;color:rgb(255 255 255/.75)}
-.gxb .bx-shelf{position:relative;min-height:440px;display:flex;align-items:flex-end;justify-content:center;gap:6px;padding:0 24px 28px}
+.gxb .bx-shelf{position:relative;min-height:440px;display:flex;align-items:flex-end;justify-content:center;gap:14px;padding:0 24px 28px}
 .gxb .bx-shelf::before{content:"";position:absolute;left:3%;right:3%;bottom:20px;height:9px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,rgb(255 255 255/.2),rgb(255 255 255/.09));clip-path:polygon(1.2% 0,98.8% 0,100% 100%,0 100%)}
 .gxb .bx-shelf::after{content:"";position:absolute;left:3%;right:3%;bottom:6px;height:14px;border-radius:0 0 3px 3px;background:linear-gradient(180deg,rgb(255 255 255/.14) 0 1px,rgb(0 0 0/.22) 1px,rgb(0 0 0/.34));box-shadow:0 14px 24px -10px rgb(0 0 0/.45)}
-.gxb .bk3{--w:200px;--r:1.3;--d:20px;--h:calc(var(--w)*var(--r));perspective:1600px;width:var(--w);height:var(--h);position:relative;flex:none;cursor:pointer;transition:margin .9s var(--ease),translate .9s var(--ease);background:none;border:0;padding:0}
+.gxb .bk3{--w:200px;--r:1.3;--d:20px;--h:calc(var(--w)*var(--r));perspective:1600px;width:calc((var(--w) + var(--d)) * .74);height:var(--h);position:relative;flex:none;cursor:pointer;transition:width 1s var(--ease),margin .9s var(--ease),translate .9s var(--ease);background:none;border:0;padding:0}
 .gxb .bk3:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:4px}
-.gxb .b3{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(4deg) rotateY(var(--ry,88deg));transition:transform 1s var(--ease)}
+.gxb .b3{position:absolute;top:0;bottom:0;left:50%;width:var(--w);margin-left:calc(var(--w) / -2);transform-style:preserve-3d;transform:rotateX(4deg) rotateY(var(--ry,45deg));transition:transform 1s var(--ease)}
 .gxb .b3>*{position:absolute;display:block}
 .gxb .b3 .fr{inset:0;transform:translateZ(calc(var(--d)/2));border-radius:2px 5px 5px 2px;overflow:hidden;background:#fff}
 .gxb .b3 .fr img{width:100%;height:100%;object-fit:cover;display:block}
@@ -883,15 +883,16 @@
 .gxb .b3 .pt{transform:rotateX(90deg) translateZ(calc(var(--h)/2 - 2px))}
 .gxb .b3 .pb{transform:rotateX(-90deg) translateZ(calc(var(--h)/2 - 2px))}
 .gxb .bk3{z-index:1}
-.gxb .bk3::after{content:"";position:absolute;z-index:-1;left:50%;bottom:-7px;width:calc(var(--d) + 18px);height:12px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.5),transparent);transition:width .9s var(--ease),opacity .6s}
+.gxb .bk3::after{content:"";position:absolute;z-index:-1;left:50%;bottom:-7px;width:calc((var(--w) + var(--d)) * .74);height:12px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.5),transparent);transition:width .9s var(--ease),opacity .6s}
 .gxb .bk3.on::after{width:calc(var(--w) * 1.08);height:18px;bottom:-9px;background:radial-gradient(closest-side,rgb(0 0 0/.42),transparent)}
 .gxb .bk3:not(.on):hover::after{opacity:.55}
-.gxb .bk3.on{margin:0 44px;animation:bx-lift 1.15s var(--ease) both}
-.gxb .bk3.on .b3{--ry:20deg;transition-delay:.2s}
+.gxb .bk3.on{width:var(--w);margin:0 14px;animation:bx-lift 1.15s var(--ease),bx-float 6s ease-in-out 1.2s infinite}
+.gxb .bk3.on .b3{--ry:12deg;transition-delay:.2s}
 .gxb .bk3:not(.on):hover{translate:0 -12px}
 @keyframes bx-lift{0%{transform:none}30%{transform:translateY(-22px)}100%{transform:none}}
+@keyframes bx-float{0%,100%{transform:none}50%{transform:translateY(-8px)}}
 @media (max-width:900px){.gxb .bx-wrap{grid-template-columns:minmax(0,1fr)}.gxb .bx-shelf{min-height:360px;order:-1}.gxb .bx-txt{padding-bottom:0}}
-@media (max-width:560px){.gxb h1 span{white-space:normal}.gxb .bx-shelf{min-height:0;padding:20px 0 28px;gap:4px}.gxb .bk3{--w:118px!important;--d:20px!important}.gxb .bk3.on{margin:0 22px}}
+@media (max-width:560px){.gxb h1 span{white-space:normal}.gxb .bx-shelf{min-height:0;padding:20px 0 28px;gap:4px}.gxb .bk3{--w:118px!important;--d:20px!important}.gxb .bk3.on{margin:0 8px}.gxb .bx-shelf{gap:8px}}
 @media (prefers-reduced-motion:reduce){.gxb,.gxb .b3,.gxb .bk3{transition:none}.gxb .bk3.on{animation:none}}
 </style>
 
@@ -1115,8 +1116,9 @@
       };
       const loop = () => { clearInterval(t); if (!still) t = setInterval(() => go((k + 1) % 3), 5000); };
       bks.forEach((b, i) => b.addEventListener('click', () => { go(i); loop(); }));
-      sec.addEventListener('pointerenter', () => clearInterval(t));
-      sec.addEventListener('pointerleave', loop);
+      let seen = true;
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; seen && !document.hidden ? loop() : clearInterval(t); }).observe(sec);
+      document.addEventListener('visibilitychange', () => { document.hidden || !seen ? clearInterval(t) : loop(); });
       sec.querySelector('.bx-shelf').addEventListener('keydown', e => {
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
         const n = (k + (e.key === 'ArrowRight' ? 1 : 2)) % 3; go(n); bks[n].focus(); loop(); e.preventDefault(); });
