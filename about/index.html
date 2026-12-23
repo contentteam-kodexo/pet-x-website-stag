@@ -937,15 +937,44 @@ main.ab{--ink:#14122e;--muted:#5d5b70;--line:#e4e1d9;--paper:#f7f5f0;--pink:#9c4
 }
 @media (prefers-reduced-motion:reduce){.ab .poster .pill{scale:1;transition:none}.ab .poster .pcard{transition:none}}
 
-/* TEAM */
-.ab .team{background:var(--paper);color:var(--ink)}
-.ab .team .grid5{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:40px}
-.ab .team .p{grid-column:span 2}.ab .team .p:nth-child(4){grid-column:2 / span 2}.ab .team .p:nth-child(5){grid-column:4 / span 2}
-.ab .team .p{background:#fff;border-radius:20px;padding:22px 20px 24px;box-shadow:inset 0 0 0 1px var(--line)}
-.ab .team .mono{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:18px;font-weight:600;color:#fff;background:var(--c)}
-.ab .team h3{margin-top:20px;font-size:17px;font-weight:600;letter-spacing:-.02em}
-.ab .team .role{margin-top:2px;font-size:13.5px;color:var(--c);font-weight:500}
-.ab .team .yrs{margin-top:14px;font-size:14.5px;line-height:1.6;color:var(--muted)}
+/* TEAM: expanding photo panels on a dark band */
+.ab .team{background:#14122e;color:#fff}
+.ab .team .lead{color:rgb(255 255 255/.72)}
+.ab .team .row{display:flex;gap:12px;height:clamp(500px,64svh,560px);margin-top:44px}
+.ab .team .pn{position:relative;flex:1;min-width:0;border:0;padding:0;margin:0;border-radius:24px;overflow:hidden;cursor:pointer;background:#22203d;color:#fff;font:inherit;text-align:left;transition:flex .8s cubic-bezier(.16,1,.3,1);opacity:0;translate:0 40px}
+.ab .team.in .pn{opacity:1;translate:0 0;transition:flex .8s cubic-bezier(.16,1,.3,1),opacity .7s ease calc(var(--i) * 90ms),translate .9s cubic-bezier(.16,1,.3,1) calc(var(--i) * 90ms)}
+.ab .team .pn.on{flex:3.4;cursor:default}
+.ab .team .pn:focus-visible{outline:2px solid #9be3f2;outline-offset:3px}
+.ab .team .pn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(.65) brightness(.62);scale:1.06;transition:filter .7s,scale 1.2s cubic-bezier(.16,1,.3,1)}
+.ab .team .pn.on img{filter:none;scale:1}
+.ab .team .pn:not(.on):hover img{filter:grayscale(.3) brightness(.8)}
+.ab .team .lab{position:absolute;left:50%;bottom:22px;translate:-50% 0;writing-mode:vertical-rl;rotate:180deg;font-size:17px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;transition:opacity .3s}
+.ab .team .pn.on .lab{opacity:0}
+.ab .team .bio{position:absolute;left:0;right:0;bottom:0;padding:110px 28px 26px;background:linear-gradient(transparent,rgb(11 10 22/.94) 42%);opacity:0;translate:0 24px;transition:opacity .3s,translate .3s;pointer-events:none}
+.ab .team .pn.on .bio{opacity:1;translate:0 0;transition:opacity .5s .25s,translate .8s cubic-bezier(.16,1,.3,1) .25s}
+.ab .team .bio h3{font-size:clamp(22px,2vw,28px);font-weight:600;letter-spacing:-.03em}
+.ab .team .bio .role{display:block;margin-top:2px;font-size:14px;font-weight:600;color:var(--c2)}
+.ab .team .bio p{margin-top:12px;font-size:15px;line-height:1.6;color:rgb(255 255 255/.9);max-width:58ch}
+.ab .team .dots{display:flex;gap:6px;margin-top:20px}
+.ab .team .dots i{height:3px;flex:0 0 28px;border-radius:2px;background:rgb(255 255 255/.18);overflow:hidden}
+.ab .team .dots i.on::after{content:"";display:block;height:100%;background:#fff;animation:ab-bar var(--dur,6s) linear forwards}
+.ab .team.paused .dots i.on::after{animation-play-state:paused}
+@keyframes ab-bar{from{width:0}to{width:100%}}
+@media (max-width:760px){
+  .ab .team .row{flex-direction:column;height:auto;gap:10px}
+  .ab .team .pn,.ab .team .pn.on{flex:none}
+  .ab .team .pn{height:88px;transition:height .7s cubic-bezier(.16,1,.3,1)}
+  .ab .team .pn.on{height:auto}
+  .ab .team .pn img{object-position:50% 20%}
+  .ab .team .pn.on img{position:relative;height:300px}
+  .ab .team .lab{writing-mode:horizontal-tb;rotate:none;left:20px;bottom:auto;top:50%;translate:0 -50%}
+  .ab .team .pn.on .bio{position:relative;padding:20px 20px 22px;background:#1d1b38}
+  .ab .team .pn:not(.on) .bio{display:none}
+  .ab .team .pn:not(.on)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(11 10 22/.75),transparent 70%)}
+  .ab .team .lab{z-index:1}
+  .ab .team .dots{display:none}
+}
+@media (prefers-reduced-motion:reduce){.ab .team .pn,.ab .team .pn img,.ab .team .bio{transition:none}.ab .team .pn{opacity:1;translate:none}.ab .team .dots{display:none}}
 
 /* WHY */
 .ab .why{background:#fff;color:var(--ink)}
@@ -967,13 +996,12 @@ main.ab{--ink:#14122e;--muted:#5d5b70;--line:#e4e1d9;--paper:#f7f5f0;--pink:#9c4
 
 @media (max-width:960px){
   .ab .story .g,.ab .where .g{grid-template-columns:minmax(0,1fr)}
-  .ab .team .grid5{grid-template-columns:repeat(2,minmax(0,1fr))}.ab .team .p,.ab .team .p:nth-child(4),.ab .team .p:nth-child(5){grid-column:auto}
   .ab .why .row{grid-template-columns:1fr 1fr;row-gap:24px}.ab .why .it{border-right:0}
 }
 @media (max-width:760px){.ab .fl{display:none}.ab .story{height:auto}.ab .story .stick{position:static;height:auto;padding:56px 0}.ab .story .w{padding-top:0}.ab .story .card{grid-template-columns:1fr;gap:10px}}
 .ab .story.flat{height:auto}.ab .story.flat .stick{position:static;height:auto;padding:64px 0}.ab .story.flat .stack{height:auto;display:grid;gap:14px}.ab .story.flat .card{position:relative;transform:none}
 @media (max-width:600px){
-  .ab .team .grid5,.ab .why .row{grid-template-columns:1fr}
+  .ab .why .row{grid-template-columns:1fr}
   
 }
 /* closing glow starts on entry, shorter hold (as on the book pages) */
@@ -1095,14 +1123,41 @@ main.ab{--ink:#14122e;--muted:#5d5b70;--line:#e4e1d9;--paper:#f7f5f0;--pink:#9c4
   <section class="x sec team" id="team" aria-labelledby="team-h"><div class="w">
     <h2 id="team-h">Our Team</h2>
     <p class="lead">Our Team of experts brings over 70 years of combined experience in the pet industry and each one of us is committed to improve the lives of pet professionals and the organizations we support.</p>
-    <div class="grid5">
-      <article class="p" style="--c:#9c4c97"><span class="mono" aria-hidden="true">A</span><h3>Annalisa</h3><p class="role">Founder &amp; CEO</p><p class="yrs">With over 30 years of experience in grooming, conformation shows, and multi-unit pet retail leadership, Annalisa started her career in Italy as award-winning Terrier breeder and later pioneering the breeder channel business at Mars, Inc.</p></article>
-      <article class="p" style="--c:#1e97b7"><span class="mono" aria-hidden="true">G</span><h3>Gilbert</h3><p class="role">Co-Founder &amp; CFO</p><p class="yrs">Gilbert began his career as a Product Manager before moving into manufacturing, where he developed strong expertise in forecasting, projections, and vendor negotiations. With over 20 years of experience in operations and procurement, he brings a fresh, outside-industry perspective to Pet-X Solutions, helping drive operational efficiency, smarter planning, and long-term strategic growth.</p></article>
-      <article class="p" style="--c:#158b51"><span class="mono" aria-hidden="true">SP</span><h3>Samantha Palya</h3><p class="role">Business Development</p><p class="yrs">Samantha Palya, an award-winning groomer and industry leader, started her career in 1996 and later founded Absolutely Pawfect Pet Styling, Inc. and The Enrichment Stylist Pet Business Consulting and Education. She is a passionate advocate for education and Enrichment Grooming and her extensive knowledge of the grooming industry makes her an invaluable consultant, helping our Mission become a reality.</p></article>
-      <article class="p" style="--c:#ae1fa1"><span class="mono" aria-hidden="true">DH</span><h3>Denise Heroux</h3><p class="role">Brand Ambassador Lead</p><p class="yrs">Denise Heroux is a veteran pet stylist, educator, and industry advocate with nearly 30 years of experience. She owns three Awesome Paws Pet Salon locations in Ohio and serves as founder and president of the Pet Stylist Relief Fund, earning the Barkleigh Honors Award. Through The Ambitious Groomer, she mentors salon owners nationwide, empowering groomers and strengthening industry connections.</p></article>
-      <article class="p" style="--c:#2aa7b1"><span class="mono" aria-hidden="true">SG</span><h3>Sharita Grady</h3><p class="role">Brand Ambassador</p><p class="yrs">Sharita Grady is a professional dog groomer, entrepreneur, and nonprofit founder with 23 years of industry experience. She is the owner of Fluffy Tails Dog Grooming and the founder of Diamond in the Ruff, focused on providing compassionate, high-quality care and access to grooming for underserved pets. Her hands-on expertise, empathy, and mission-driven leadership make her a meaningful addition to the team.</p></article>
+    <div class="row" role="list">
+      <div class="pn on" role="listitem" tabindex="0" aria-expanded="true" style="--i:0;--c2:#f3b6ec"><img src="../img/annalisa.webp" alt="Annalisa, Founder &amp; CEO" width="800" height="1000" loading="lazy"><span class="lab" aria-hidden="true">Annalisa</span><div class="bio"><h3>Annalisa</h3><span class="role">Founder &amp; CEO</span><p>With over 30 years of experience in grooming, conformation shows, and multi-unit pet retail leadership, Annalisa started her career in Italy as award-winning Terrier breeder and later pioneering the breeder channel business at Mars, Inc.</p></div></div>
+      <div class="pn" role="listitem" tabindex="0" aria-expanded="false" style="--i:1;--c2:#9be3f2"><img src="../img/team-gilbert.webp" alt="Gilbert, Co-Founder &amp; CFO" width="800" height="1000" loading="lazy"><span class="lab" aria-hidden="true">Gilbert</span><div class="bio"><h3>Gilbert</h3><span class="role">Co-Founder &amp; CFO</span><p>Gilbert began his career as a Product Manager before moving into manufacturing, where he developed strong expertise in forecasting, projections, and vendor negotiations. With over 20 years of experience in operations and procurement, he brings a fresh, outside-industry perspective to Pet-X Solutions, helping drive operational efficiency, smarter planning, and long-term strategic growth.</p></div></div>
+      <div class="pn" role="listitem" tabindex="0" aria-expanded="false" style="--i:2;--c2:#9fe0bd"><img src="../img/team-samantha.webp" alt="Samantha Palya, Business Development" width="800" height="1000" loading="lazy"><span class="lab" aria-hidden="true">Samantha</span><div class="bio"><h3>Samantha Palya</h3><span class="role">Business Development</span><p>Samantha Palya, an award-winning groomer and industry leader, started her career in 1996 and later founded Absolutely Pawfect Pet Styling, Inc. and The Enrichment Stylist Pet Business Consulting and Education. She is a passionate advocate for education and Enrichment Grooming and her extensive knowledge of the grooming industry makes her an invaluable consultant, helping our Mission become a reality.</p></div></div>
+      <div class="pn" role="listitem" tabindex="0" aria-expanded="false" style="--i:3;--c2:#f3b6ec"><img src="../img/team-denise.webp" alt="Denise Heroux, Brand Ambassador Lead" width="800" height="1000" loading="lazy"><span class="lab" aria-hidden="true">Denise</span><div class="bio"><h3>Denise Heroux</h3><span class="role">Brand Ambassador Lead</span><p>Denise Heroux is a veteran pet stylist, educator, and industry advocate with nearly 30 years of experience. She owns three Awesome Paws Pet Salon locations in Ohio and serves as founder and president of the Pet Stylist Relief Fund, earning the Barkleigh Honors Award. Through The Ambitious Groomer, she mentors salon owners nationwide, empowering groomers and strengthening industry connections.</p></div></div>
+      <div class="pn" role="listitem" tabindex="0" aria-expanded="false" style="--i:4;--c2:#a8eef0"><img src="../img/team-sharita.webp" alt="Sharita Grady, Brand Ambassador" width="800" height="1000" loading="lazy"><span class="lab" aria-hidden="true">Sharita</span><div class="bio"><h3>Sharita Grady</h3><span class="role">Brand Ambassador</span><p>Sharita Grady is a professional dog groomer, entrepreneur, and nonprofit founder with 23 years of industry experience. She is the owner of Fluffy Tails Dog Grooming and the founder of Diamond in the Ruff, focused on providing compassionate, high-quality care and access to grooming for underserved pets. Her hands-on expertise, empathy, and mission-driven leadership make her a meaningful addition to the team.</p></div></div>
     </div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   </div></section>
+
+  <script>
+  (() => {
+    const sec = document.getElementById('team'); if (!sec) return;
+    const ps = [...sec.querySelectorAll('.pn')], ds = [...sec.querySelectorAll('.dots i')];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0, timer = 0, inView = false, hover = false;
+    const show = i => { cur = i; ps.forEach((p, j) => { p.classList.toggle('on', j === i); p.setAttribute('aria-expanded', j === i); });
+      ds.forEach((d, j) => { d.classList.remove('on'); if (j === i) { void d.offsetWidth; d.classList.add('on'); } }); };
+    const stop = () => { clearInterval(timer); timer = 0; };
+    const run = () => { stop(); if (still || !inView || hover || document.hidden || innerWidth <= 760) { sec.classList.add('paused'); return; }
+      sec.classList.remove('paused'); timer = setInterval(() => show((cur + 1) % ps.length), 6000); };
+    ps.forEach((p, i) => {
+      p.addEventListener('mouseenter', () => { if (innerWidth > 760 && cur !== i) show(i); });
+      p.addEventListener('click', () => { if (cur !== i) show(i); run(); });
+      p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); run(); }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); ps[(i + 1) % ps.length].focus(); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); ps[(i + ps.length - 1) % ps.length].focus(); } });
+    });
+    const row = sec.querySelector('.row');
+    row.addEventListener('mouseenter', () => { hover = true; run(); }); row.addEventListener('mouseleave', () => { hover = false; show(cur); run(); });
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) sec.classList.add('in'); if (inView) show(cur); run(); }, { threshold: .35 }).observe(sec);
+    document.addEventListener('visibilitychange', run); addEventListener('resize', run);
+    show(0);
+  })();
+  </script>
 
   <section class="x sec why" aria-labelledby="why-h"><div class="w">
     <h2 id="why-h">Why Pet-X Solutions?</h2>
