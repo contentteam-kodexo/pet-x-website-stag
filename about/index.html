@@ -976,14 +976,29 @@ main.ab{--ink:#14122e;--muted:#5d5b70;--line:#e4e1d9;--paper:#f7f5f0;--pink:#9c4
 }
 @media (prefers-reduced-motion:reduce){.ab .team .pn,.ab .team .pn img,.ab .team .bio{transition:none}.ab .team .pn{opacity:1;translate:none}.ab .team .dots{display:none}}
 
-/* WHY */
-.ab .why{background:#fff;color:var(--ink)}
-.ab .why .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border-top:1.5px solid var(--ink)}
-.ab .why .it{padding:24px 24px 0 0;border-right:1px solid var(--line);margin-right:24px}
-.ab .why .it:last-child{border-right:0;margin-right:0}
-.ab .why .it small{font-size:13px;color:var(--pink);font-weight:600}
-.ab .why h3{margin-top:10px;font-size:19px;font-weight:600;letter-spacing:-.02em}
-.ab .why .it p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--muted)}
+/* WHY: numbers that fill */
+.ab .why{background:var(--paper);color:var(--ink)}
+.ab .why .rows{margin-top:40px;border-top:1.5px solid var(--ink)}
+.ab .why .r{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.ab .why .r::before{content:"";position:absolute;inset:0 -100vw;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.16,1,.3,1);z-index:0}
+.ab .why .r>*{position:relative;z-index:1}
+.ab .why .n{font-size:clamp(72px,8vw,120px);font-weight:700;line-height:.9;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--c);background:linear-gradient(var(--c),var(--c)) left bottom/100% 0 no-repeat;-webkit-background-clip:text;background-clip:text;transition:background-size 1.1s cubic-bezier(.16,1,.3,1),-webkit-text-stroke-color .4s}
+.ab .why .r.seen .n{background-size:100% 100%}
+.ab .why h3{font-size:clamp(24px,2.4vw,34px);font-weight:600;letter-spacing:-.035em;translate:0 20px;opacity:0;transition:translate .8s cubic-bezier(.16,1,.3,1) .15s,opacity .6s .15s,color .4s}
+.ab .why .r p{font-size:16px;line-height:1.6;color:var(--muted);translate:0 20px;opacity:0;transition:translate .8s cubic-bezier(.16,1,.3,1) .25s,opacity .6s .25s,color .4s}
+.ab .why .r.seen h3,.ab .why .r.seen p{translate:0 0;opacity:1}
+@media (hover:hover){
+  .ab .why .r:hover::before{transform:scaleX(1)}
+  .ab .why .r:hover h3,.ab .why .r:hover p{color:#fff}
+  .ab .why .r:hover .n{-webkit-text-stroke-color:#fff;background-image:linear-gradient(#fff,#fff)}
+}
+@media (max-width:760px){
+  .ab .why .r{grid-template-columns:84px minmax(0,1fr);gap:4px 16px;padding:22px 0}
+  .ab .why .n{grid-row:span 2;font-size:64px;align-self:start}
+  .ab .why .r p{grid-column:2;font-size:15px}
+  .ab .why h3{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){.ab .why .n,.ab .why h3,.ab .why .r p{transition:none}.ab .why h3,.ab .why .r p{translate:none;opacity:1}.ab .why .n{background-size:100% 100%}}
 
 /* WHERE */
 .ab .where{background:#0e3c4c;color:#fff}
@@ -996,12 +1011,11 @@ main.ab{--ink:#14122e;--muted:#5d5b70;--line:#e4e1d9;--paper:#f7f5f0;--pink:#9c4
 
 @media (max-width:960px){
   .ab .story .g,.ab .where .g{grid-template-columns:minmax(0,1fr)}
-  .ab .why .row{grid-template-columns:1fr 1fr;row-gap:24px}.ab .why .it{border-right:0}
 }
 @media (max-width:760px){.ab .fl{display:none}.ab .story{height:auto}.ab .story .stick{position:static;height:auto;padding:56px 0}.ab .story .w{padding-top:0}.ab .story .card{grid-template-columns:1fr;gap:10px}}
 .ab .story.flat{height:auto}.ab .story.flat .stick{position:static;height:auto;padding:64px 0}.ab .story.flat .stack{height:auto;display:grid;gap:14px}.ab .story.flat .card{position:relative;transform:none}
 @media (max-width:600px){
-  .ab .why .row{grid-template-columns:1fr}
+
   
 }
 /* closing glow starts on entry, shorter hold (as on the book pages) */
@@ -1161,13 +1175,22 @@ main.ab{--ink:#14122e;--muted:#5d5b70;--line:#e4e1d9;--paper:#f7f5f0;--pink:#9c4
 
   <section class="x sec why" aria-labelledby="why-h"><div class="w">
     <h2 id="why-h">Why Pet-X Solutions?</h2>
-    <div class="row">
-      <div class="it"><small>01</small><h3>Easy to Use</h3><p>Simple &amp; Intuitive tools that anyone can use.</p></div>
-      <div class="it"><small>02</small><h3>We speak your language</h3><p>Our expertise in the pet industry helps us understand you and your clients like no other.</p></div>
-      <div class="it"><small>03</small><h3>Accessible Anywhere</h3><p>Use our solutions on your computer, tablet, or cell phone.</p></div>
-      <div class="it"><small>04</small><h3>24/7 Support</h3><p>Get the help you need, anytime you need it</p></div>
+    <div class="rows">
+      <div class="r" style="--c:#9c4c97"><span class="n" aria-hidden="true">01</span><h3>Easy to Use</h3><p>Simple &amp; Intuitive tools that anyone can use.</p></div>
+      <div class="r" style="--c:#1e97b7"><span class="n" aria-hidden="true">02</span><h3>We speak your language</h3><p>Our expertise in the pet industry helps us understand you and your clients like no other.</p></div>
+      <div class="r" style="--c:#158b51"><span class="n" aria-hidden="true">03</span><h3>Accessible Anywhere</h3><p>Use our solutions on your computer, tablet, or cell phone.</p></div>
+      <div class="r" style="--c:#ae1fa1"><span class="n" aria-hidden="true">04</span><h3>24/7 Support</h3><p>Get the help you need, anytime you need it</p></div>
     </div>
   </div></section>
+
+  <script>
+  (() => {
+    const rows = document.querySelectorAll('.ab .why .r'); if (!rows.length) return;
+    if (!('IntersectionObserver' in window)) { rows.forEach(r => r.classList.add('seen')); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -20% 0px' });
+    rows.forEach(r => io.observe(r));
+  })();
+  </script>
 
   <section class="x sec where" aria-labelledby="where-h"><div class="w g">
     <div><h2 id="where-h">Locations We Serve</h2><p class="lead">We are continuously expanding our reach to help more communities connect and ensure every pet receives the best care possible.</p><p class="lead">If you don’t see your area in our list, let us know!</p></div>
