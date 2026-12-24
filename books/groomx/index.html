@@ -1133,7 +1133,7 @@ header.nav.nav--float{position:fixed;inset:16px 0 auto 0;height:auto;background:
     let light = null;
     for (const x of [r.left + 40, r.left + r.width / 2, r.right - 40]) {
       const els = document.elementsFromPoint(x, y).filter(e => !h.contains(e));
-      for (const e of els) { if (/^(IMG|VIDEO|CANVAS|PICTURE|svg)$/i.test(e.tagName)) { light = light ?? false; break; }
+      for (const e of els) { if (/^(IMG|VIDEO|CANVAS|PICTURE|svg)$/i.test(e.tagName)) { const t = e.closest('[data-tone]'); light = t ? (light ?? 0) + (t.dataset.tone === 'light' ? 1 : 0) : (light ?? false); break; }
         let n = e, v = null; while (n && n !== document.documentElement) { const cs = getComputedStyle(n); v = lum(cs.backgroundColor); if (v === null && cs.backgroundImage !== 'none') { const cols = cs.backgroundImage.match(/rgba?\([^)]*\)/g) || []; const ls = cols.map(lum).filter(x => x !== null); v = ls.length ? ls.reduce((a, b) => a + b, 0) / ls.length : .2; } if (v !== null) break; n = n.parentElement; }
         if (v === null) v = lum(getComputedStyle(document.body).backgroundColor) ?? 1;
         light = (light ?? 0) + (v > .6 ? 1 : 0); break; }
