@@ -1629,27 +1629,112 @@ header.nav.nav--float{position:fixed;inset:16px 0 auto 0;height:auto;background:
 
   <!-- REVIEWS: the client's three published reviews as a stack of cards on the near-black brand ground; the front card's
        quote mark pops, then it swipes off to the left and the stack steps forward. Pauses on hover and focus. -->
-  <section class="section gx-rev" id="reviews" aria-labelledby="reviews-h" data-rv="3500">
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rv-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E97B7"/><stop offset=".55" stop-color="#444798"/><stop offset="1" stop-color="#9C4C97"/></linearGradient></defs></svg>
-    <div class="wrap">
-      <div class="rv-head"><h2 id="reviews-h">Client Reviews</h2></div>
-      <div class="rv-stack" aria-live="polite">
-          <figure class="rv-card"><div class="rv-mark" aria-hidden="true"><svg class="rv-q" viewBox="0 0 34 26"><path d="M0 26V15.6C0 6.6 4.6 1.4 13.6 0l1.4 3.6C9.8 5 7.4 8 7.2 12.2H14V26zm19 0V15.6C19 6.6 23.6 1.4 32.6 0L34 3.6C28.8 5 26.4 8 26.2 12.2H33V26z"/></svg></div><blockquote class="rv-quote">“Groom-X has made a huge difference in my grooming business. The AI tool eliminates confusion and helps pet parents visualize the end result before we even start. This has led to happier clients and more repeat business. Highly recommended!”</blockquote><figcaption class="rv-person"><span class="rv-ava" style="background:#1e97b7" aria-hidden="true">LB</span><span><span class="rv-name">Laura Bennett</span></span></figcaption></figure>
-          <figure class="rv-card"><div class="rv-mark" aria-hidden="true"><svg class="rv-q" viewBox="0 0 34 26"><path d="M0 26V15.6C0 6.6 4.6 1.4 13.6 0l1.4 3.6C9.8 5 7.4 8 7.2 12.2H14V26zm19 0V15.6C19 6.6 23.6 1.4 32.6 0L34 3.6C28.8 5 26.4 8 26.2 12.2H33V26z"/></svg></div><blockquote class="rv-quote">“The team at Pet-X Solutions truly understands the needs of pet owners and groomers. Groom-X has transformed the way I communicate with my clients, ensuring every grooming session meets expectations. My customers love the results, and my business has never been better!”</blockquote><figcaption class="rv-person"><span class="rv-ava" style="background:#158b51" aria-hidden="true">MP</span><span><span class="rv-name">Michael Peterson</span></span></figcaption></figure>
-          <figure class="rv-card"><div class="rv-mark" aria-hidden="true"><svg class="rv-q" viewBox="0 0 34 26"><path d="M0 26V15.6C0 6.6 4.6 1.4 13.6 0l1.4 3.6C9.8 5 7.4 8 7.2 12.2H14V26zm19 0V15.6C19 6.6 23.6 1.4 32.6 0L34 3.6C28.8 5 26.4 8 26.2 12.2H33V26z"/></svg></div><blockquote class="rv-quote">“Annalisa deeply understands the evolving pet grooming industry and the daily challenges groomers face, from client management to operational efficiency. By leveraging innovation, she has created a game-changing tool that streamlines check-ins, enhances customer retention, and improves overall performance, ultimately positioning grooming businesses for long-term success.”</blockquote><figcaption class="rv-person"><span class="rv-ava" style="background:#9c4c97" aria-hidden="true">CB</span><span><span class="rv-name">Connie Bailey</span></span></figcaption></figure>
+  <section class="section gx-rk" id="reviews" aria-labelledby="reviews-h">
+<style id="rk-style">
+#reviews.gx-rk{--rk-ink:#14122e;--rk-ease:cubic-bezier(.16,1,.3,1);display:block;min-height:0 !important;height:auto !important;margin-block:0;padding-block:clamp(72px,8vw,112px);background:#fff;color:var(--rk-ink)}
+#reviews.gx-rk .rk-w{width:min(100% - 48px,1160px);margin:0 auto}
+#reviews.gx-rk h2{margin:0;font-size:clamp(32px,3.4vw,46px);font-weight:600;letter-spacing:-.04em;line-height:1.06;color:var(--rk-ink)}
+#reviews.gx-rk .rk-pan{margin-top:48px;display:flex;gap:14px;height:470px}
+#reviews.gx-rk .rk-p{position:relative;flex:1 1 0;min-width:0;border-radius:26px;overflow:hidden;cursor:pointer;color:#fff;transition:flex-grow .9s var(--rk-ease),min-height .8s var(--rk-ease)}
+#reviews.gx-rk .rk-p.is-on{flex-grow:4.2;cursor:default}
+#reviews.gx-rk .rk-p:focus-visible{outline:3px solid #444798;outline-offset:3px}
+#reviews.gx-rk .rk-bg,#reviews.gx-rk .rk-tex{position:absolute;inset:0;pointer-events:none}
+#reviews.gx-rk .rk-tex{background:repeating-linear-gradient(115deg,rgb(255 255 255/.045) 0 2px,transparent 2px 22px)}
+#reviews.gx-rk .rk-ini{position:absolute;right:22px;bottom:18px;font-size:clamp(70px,8vw,120px);font-weight:700;letter-spacing:-.06em;line-height:.8;opacity:.22;pointer-events:none;transition:opacity .6s}
+#reviews.gx-rk .rk-p.is-on .rk-ini{opacity:.14}
+#reviews.gx-rk .rk-vn{position:absolute;left:28px;top:28px;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600;font-size:17px;white-space:nowrap;transition:opacity .4s}
+#reviews.gx-rk .rk-p.is-on .rk-vn{opacity:0}
+#reviews.gx-rk .rk-body{position:absolute;inset:0;margin:0;padding:40px 44px;display:flex;flex-direction:column;gap:24px;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+#reviews.gx-rk .rk-p.is-on .rk-body{opacity:1;visibility:visible;transition:opacity .4s .35s,visibility 0s}
+#reviews.gx-rk .rk-qm{width:40px;height:31px;flex:none}
+#reviews.gx-rk blockquote{margin:0;flex:1;max-width:58ch;font-size:clamp(18px,1.7vw,22px);line-height:1.58;font-weight:500;clip-path:inset(0 0 100% 0);transform:translateY(16px);transition:clip-path 1.1s var(--rk-ease),transform 1.1s var(--rk-ease)}
+#reviews.gx-rk .rk-p.is-on blockquote{clip-path:inset(0 0 -10% 0);transform:none;transition-delay:.35s}
+#reviews.gx-rk .rk-who{display:flex;align-items:center;gap:14px;font-weight:600}
+#reviews.gx-rk .rk-ava{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;background:rgb(255 255 255/.18);border:1.5px solid rgb(255 255 255/.5)}
+#reviews.gx-rk .rk-tm{position:absolute;left:0;top:0;height:3px;width:100%;background:rgb(255 255 255/.25)}
+#reviews.gx-rk .rk-tm i{display:block;height:100%;width:0;background:#fff}
+#reviews.gx-rk .rk-p.is-on .rk-tm i{animation:rk-fill 8s linear forwards}
+#reviews.gx-rk.is-paused .rk-p.is-on .rk-tm i{animation-play-state:paused}
+@keyframes rk-fill{to{width:100%}}
+#reviews.gx-rk .rk-pt{margin-top:72px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center}
+#reviews.gx-rk .rk-pt h3{margin:0;font-size:15px;font-weight:600;color:var(--rk-ink)}
+#reviews.gx-rk .rk-logos{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+#reviews.gx-rk .rk-logos a{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:18px;background:#f7f5f0;overflow:hidden;transition:transform .5s var(--rk-ease)}
+#reviews.gx-rk .rk-logos img{max-width:78%;max-height:70%;width:auto;height:auto;object-fit:contain;transition:transform .6s var(--rk-ease)}
+#reviews.gx-rk .rk-logos a:hover{transform:translateY(-6px)}
+#reviews.gx-rk .rk-logos a:hover img{transform:scale(1.08)}
+#reviews.gx-rk .rk-logos a:focus-visible{outline:2px solid #9c4c97;outline-offset:3px}
+#reviews.gx-rk .rk-logos span{position:absolute;left:0;right:0;bottom:0;padding:6px 4px;font-size:11px;font-weight:600;text-align:center;color:var(--rk-ink);background:#fff;transform:translateY(100%);transition:transform .45s var(--rk-ease)}
+#reviews.gx-rk .rk-logos a:hover span,#reviews.gx-rk .rk-logos a:focus-visible span{transform:none}
+@media (max-width:900px){
+ #reviews.gx-rk .rk-w{width:min(100% - 40px,1160px)}
+ #reviews.gx-rk .rk-pan{flex-direction:column;height:auto;margin-top:32px}
+ #reviews.gx-rk .rk-p{flex:none;min-height:72px}
+ #reviews.gx-rk .rk-p.is-on{min-height:0}
+ #reviews.gx-rk .rk-p.is-on .rk-body{position:relative}
+ #reviews.gx-rk .rk-vn{writing-mode:horizontal-tb;transform:none;top:24px;left:24px}
+ #reviews.gx-rk .rk-ini{font-size:60px;right:20px;bottom:10px}
+ #reviews.gx-rk .rk-body{padding:28px 24px}
+ #reviews.gx-rk blockquote{font-size:17px}
+ #reviews.gx-rk .rk-pt{grid-template-columns:1fr;margin-top:48px}
+ #reviews.gx-rk .rk-logos{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #reviews.gx-rk .rk-logos span{display:none}
+}
+@media (prefers-reduced-motion:reduce){#reviews.gx-rk *{transition:none !important;animation:none !important}#reviews.gx-rk blockquote{clip-path:none;transform:none}}
+</style>
+    <div class="rk-w">
+      <h2 id="reviews-h">Client Reviews</h2>
+      <div class="rk-pan">
+        <div class="rk-p is-on" role="button" tabindex="0" aria-expanded="true" aria-label="Review by Laura Bennett"><span class="rk-bg" style="background:linear-gradient(160deg,#1e97b7,#14566e)"></span><span class="rk-tex"></span><span class="rk-tm" aria-hidden="true"><i></i></span><span class="rk-ini" aria-hidden="true">LB</span><span class="rk-vn" aria-hidden="true">Laura Bennett</span>
+          <figure class="rk-body"><svg class="rk-qm" viewBox="0 0 44 34" aria-hidden="true"><path fill="#fff" d="M0 34V20Q0 6 13 0l3 5Q8 10 8 17h9v17zm25 0V20q0-14 13-20l3 5q-8 5-8 12h9v17z"/></svg><blockquote>“Groom-X has made a huge difference in my grooming business. The AI tool eliminates confusion and helps pet parents visualize the end result before we even start. This has led to happier clients and more repeat business. Highly recommended!”</blockquote><figcaption class="rk-who"><span class="rk-ava" aria-hidden="true">LB</span>Laura Bennett</figcaption></figure></div>
+        <div class="rk-p" role="button" tabindex="0" aria-expanded="false" aria-label="Review by Michael Peterson"><span class="rk-bg" style="background:linear-gradient(160deg,#1a9a5c,#0e5533)"></span><span class="rk-tex"></span><span class="rk-tm" aria-hidden="true"><i></i></span><span class="rk-ini" aria-hidden="true">MP</span><span class="rk-vn" aria-hidden="true">Michael Peterson</span>
+          <figure class="rk-body"><svg class="rk-qm" viewBox="0 0 44 34" aria-hidden="true"><path fill="#fff" d="M0 34V20Q0 6 13 0l3 5Q8 10 8 17h9v17zm25 0V20q0-14 13-20l3 5q-8 5-8 12h9v17z"/></svg><blockquote>“The team at Pet-X Solutions truly understands the needs of pet owners and groomers. Groom-X has transformed the way I communicate with my clients, ensuring every grooming session meets expectations. My customers love the results, and my business has never been better!”</blockquote><figcaption class="rk-who"><span class="rk-ava" aria-hidden="true">MP</span>Michael Peterson</figcaption></figure></div>
+        <div class="rk-p" role="button" tabindex="0" aria-expanded="false" aria-label="Review by Connie Bailey"><span class="rk-bg" style="background:linear-gradient(160deg,#9c4c97,#4d2a63)"></span><span class="rk-tex"></span><span class="rk-tm" aria-hidden="true"><i></i></span><span class="rk-ini" aria-hidden="true">CB</span><span class="rk-vn" aria-hidden="true">Connie Bailey</span>
+          <figure class="rk-body"><svg class="rk-qm" viewBox="0 0 44 34" aria-hidden="true"><path fill="#fff" d="M0 34V20Q0 6 13 0l3 5Q8 10 8 17h9v17zm25 0V20q0-14 13-20l3 5q-8 5-8 12h9v17z"/></svg><blockquote>“Annalisa deeply understands the evolving pet grooming industry and the daily challenges groomers face, from client management to operational efficiency. By leveraging innovation, she has created a game-changing tool that streamlines check-ins, enhances customer retention, and improves overall performance, ultimately positioning grooming businesses for long-term success.”</blockquote><figcaption class="rk-who"><span class="rk-ava" aria-hidden="true">CB</span>Connie Bailey</figcaption></figure></div>
       </div>
-      <div class="rv-foot"><span class="rv-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-      <h3 class="gx-partners-h">Our Partners</h3>
-      <div class="gx-logos" role="list" aria-label="Our Partners">
-        <a role="listitem" href="https://thedoggurus.com/" target="_blank" rel="noopener"><img width="400" height="400" src="img/TDG-Logo-Transparent-1-400x400-1.webp" alt="The Dog Gurus" loading="lazy"></a>
-        <a role="listitem" href="https://www.theambitiousgroomer.com/" target="_blank" rel="noopener"><img width="150" height="150" src="img/Untitled-3.png" alt="The Ambitious Groomer" loading="lazy"></a>
-        <a role="listitem" href="https://snaptgear.com/" target="_blank" rel="noopener"><img width="150" height="150" src="img/Untitled-3.1.png" alt="Snapt Pet Gear" loading="lazy"></a>
-        <a role="listitem" href="https://diamondintheruff.my.canva.site/" target="_blank" rel="noopener"><img width="150" height="150" src="img/Untitled-3.2.png" alt="Diamond in the Ruff" loading="lazy"></a>
-        <a role="listitem" href="https://www.cosmosbathingsystems.com/" target="_blank" rel="noopener"><img width="150" height="150" src="img/Untitled-3.3.png" alt="Cosmos Bathing Systems" loading="lazy"></a>
-        <a role="listitem" href="https://www.facebook.com/enrichmentstylist/" target="_blank" rel="noopener"><img width="150" height="150" src="img/Untitled-3.4.png" alt="T.E.S." loading="lazy"></a>
-        <a role="listitem" href="https://prettypawsacademy.com/" target="_blank" rel="noopener"><img width="150" height="150" src="img/Untitled-3.5.png" alt="Pretty Paws Academy" loading="lazy"></a>
+      <div class="rk-pt">
+        <h3>Our Partners</h3>
+        <div class="rk-logos" role="list" aria-label="Our Partners">
+          <a role="listitem" href="https://thedoggurus.com/" target="_blank" rel="noopener"><img width="400" height="400" src="img/TDG-Logo-Transparent-1-400x400-1.webp" alt="The Dog Gurus" loading="lazy"><span aria-hidden="true">The Dog Gurus</span></a>
+          <a role="listitem" href="https://www.theambitiousgroomer.com/" target="_blank" rel="noopener"><img width="150" height="150" src="img/Untitled-3.png" alt="The Ambitious Groomer" loading="lazy"><span aria-hidden="true">The Ambitious Groomer</span></a>
+          <a role="listitem" href="https://snaptgear.com/" target="_blank" rel="noopener"><img width="150" height="150" src="img/Untitled-3.1.png" alt="Snapt Pet Gear" loading="lazy"><span aria-hidden="true">Snapt Pet Gear</span></a>
+          <a role="listitem" href="https://diamondintheruff.my.canva.site/" target="_blank" rel="noopener"><img width="150" height="150" src="img/Untitled-3.2.png" alt="Diamond in the Ruff" loading="lazy"><span aria-hidden="true">Diamond in the Ruff</span></a>
+          <a role="listitem" href="https://www.cosmosbathingsystems.com/" target="_blank" rel="noopener"><img width="150" height="150" src="img/Untitled-3.3.png" alt="Cosmos Bathing Systems" loading="lazy"><span aria-hidden="true">Cosmos Bathing Systems</span></a>
+          <a role="listitem" href="https://www.facebook.com/enrichmentstylist/" target="_blank" rel="noopener"><img width="150" height="150" src="img/Untitled-3.4.png" alt="T.E.S." loading="lazy"><span aria-hidden="true">T.E.S.</span></a>
+          <a role="listitem" href="https://prettypawsacademy.com/" target="_blank" rel="noopener"><img width="150" height="150" src="img/Untitled-3.5.png" alt="Pretty Paws Academy" loading="lazy"><span aria-hidden="true">Pretty Paws Academy</span></a>
+        </div>
       </div>
     </div>
+<script id="rk-js">
+// reviews: expanding panels. The open panel's quote reveals upward; a timer bar runs across its top and the next
+// panel opens when it ends. Click or Enter opens a panel; hover or focus pauses; it starts only once in view.
+(() => {
+  const sec = document.querySelector('#reviews.gx-rk');
+  if (!sec) return;
+  const P = [...sec.querySelectorAll('.rk-p')];
+  let k = 0;
+  const go = i => {
+    k = i;
+    P.forEach((p, j) => {
+      p.classList.toggle('is-on', j === i);
+      p.setAttribute('aria-expanded', String(j === i));
+      const t = p.querySelector('.rk-tm i'); t.style.animation = 'none'; t.offsetWidth; t.style.animation = '';
+    });
+  };
+  P.forEach((p, i) => {
+    p.addEventListener('click', () => { if (i !== k) go(i); });
+    p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(i); } });
+    p.querySelector('.rk-tm i').addEventListener('animationend', () => { if (i === k) go((k + 1) % P.length); });
+  });
+  const pause = v => sec.classList.toggle('is-paused', v);
+  sec.addEventListener('mouseenter', () => pause(true));
+  sec.addEventListener('mouseleave', () => pause(sec.contains(document.activeElement)));
+  sec.addEventListener('focusin', () => pause(true));
+  sec.addEventListener('focusout', () => setTimeout(() => pause(sec.matches(':hover') || sec.contains(document.activeElement)), 0));
+  pause(true);
+  new IntersectionObserver(es => es.forEach(e => { if (!sec.matches(':hover')) pause(!e.isIntersecting); }), { threshold: .35 }).observe(sec.querySelector('.rk-pan'));
+})();
+</script>
   </section>
 
 
