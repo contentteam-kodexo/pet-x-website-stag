@@ -1342,52 +1342,96 @@ header.nav.nav--float{position:fixed;inset:16px 0 auto 0;height:auto;background:
        the section holds for three screens; the four benefits play in order at the left (the active one open, its rail
        filling) while the frame at the right changes to that benefit's photograph and what it adds, and the chip below
        rolls to its name. Narrow screens: the frame stays at the top while the steps scroll under it. -->
-  <section class="section gx-ba" id="features" aria-labelledby="feat-h">
-    <div class="ba-stage">
-      <div class="ba-grid">
-        <div class="ba-side">
-          <div class="ba-head">
-            <span class="eyebrow"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="3" width="17" height="14" rx="3.5" fill="currentColor"/><path d="M10 8.6V17" stroke="#fff" stroke-width="1.4"/><path d="M1.5 8.6h17" stroke="#fff" stroke-width="1" opacity=".55"/><path d="M10 .9v2.1M10 17v2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="13" r="2.3" fill="#fff"/><circle cx="10" cy="13" r="1.1" fill="currentColor"/></svg>Benefits of Groom-X</span>
-            <h2 id="feat-h">The First Check-In Assistant Tool for Pet Grooming</h2>
-            <p class="ba-lead">We’re proud to introduce the world’s first Check-In Assistant application designed specifically for the pet industry. Our flagship product, Groom-X, empowers pet professionals by improving communication with pet owners through realistic images of grooming styles, helping clients visualize outcomes, set clear expectations, and enhance satisfaction.</p>
-          </div>
-          <ol class="ba-steps">
-            <li class="ba-step"><span class="ba-rail" aria-hidden="true"><i></i></span><button type="button"><span class="ba-title">Precision Grooming Style Simulation</span></button><span class="ba-desc">Groom-X uses an advanced software technology to show how a pet will look after grooming by analyzing its breed, coat type and following groomers’ instructions. This helps choose the best style with accuracy and avoid disappointing surprises.</span></li>
-            <li class="ba-step"><span class="ba-rail" aria-hidden="true"><i></i></span><button type="button"><span class="ba-title">Duplicate Grooming Sessions</span></button><span class="ba-desc">Groom-X makes it easy to duplicate sessions when your recurring customers love the style they got previously. This makes the check-in process easier after a thorough pet assessment of skin and coat.</span></li>
-            <li class="ba-step"><span class="ba-rail" aria-hidden="true"><i></i></span><button type="button"><span class="ba-title">Equipment Monitoring</span></button><span class="ba-desc">Groom-X tracks the tools used for each grooming session and predicts when they need to be maintained or replaced to avoid pet injuries and unexpected breakdowns.</span></li>
-            <li class="ba-step"><span class="ba-rail" aria-hidden="true"><i></i></span><button type="button"><span class="ba-title">A Snapshot of your business</span></button><span class="ba-desc">Groom-X allows business owners and managers to have a quick overview of their business trends in a easy to read dashboard, providing insights and year-over-year comparisons.</span></li>
-          </ol>
+  <!-- BENEFITS (sticky screen story): the Groom-X app window stays on the left while the four benefits scroll past on
+       the right; the benefit nearest the middle of the screen lights up and the window shows its real screen. -->
+  <section class="section gx-ss" id="features" aria-labelledby="feat-h">
+    <style>
+      #features.gx-ss{display:block;height:auto;min-height:0;background:#f7f5f0;color:#14122e;padding:clamp(72px,9vw,120px) 0 clamp(40px,5vw,64px)}
+      .gx-ss .ss-w{width:min(100% - 2*clamp(20px,4vw,48px),1200px);margin-inline:auto}
+      .gx-ss h2{font-size:clamp(32px,3.4vw,48px);font-weight:600;letter-spacing:-.04em;line-height:1.06;margin:0;max-width:24ch;color:#14122e}
+      .gx-ss .ss-lead{margin:16px 0 0;font-size:16.5px;line-height:1.65;color:#5d5b70;max-width:62ch}
+      .gx-ss .ss-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,5vw,72px);margin-top:clamp(36px,4vw,56px);align-items:start}
+      .gx-ss .ss-stick{position:sticky;top:calc(16px + 66px + 28px)}
+      .gx-ss .ss-win{background:#fff;border-radius:16px;border:1px solid #e7e4ee;overflow:hidden}
+      .gx-ss .ss-bar{height:34px;display:flex;align-items:center;gap:6px;padding:0 14px;border-bottom:1px solid #e7e4ee;background:#fbfafd}
+      .gx-ss .ss-bar i{width:9px;height:9px;border-radius:50%;background:#e2dfe8}
+      .gx-ss .ss-bar span{margin-left:10px;font-size:12px;color:#8a879a}
+      .gx-ss .ss-scr{position:relative;aspect-ratio:1200/800;background:#fff}
+      .gx-ss .ss-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 0;opacity:0;transform:scale(1.03);transition:opacity .6s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+      .gx-ss .ss-scr img.on{opacity:1;transform:none}
+      .gx-ss .ss-dots{display:flex;gap:6px;margin-top:16px}
+      .gx-ss .ss-dots i{height:3px;flex:1;border-radius:2px;background:rgb(20 18 46/.1);overflow:hidden;position:relative}
+      .gx-ss .ss-dots i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#444798,#9c4c97);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+      .gx-ss .ss-dots i.on::after{transform:none}
+      .gx-ss .ss-steps{list-style:none;margin:0;padding:0}
+      .gx-ss .ss-st{min-height:68vh;display:flex;flex-direction:column;justify-content:center;border-left:2px solid #e4e1d9;padding-left:28px;opacity:.35;transition:opacity .4s,border-color .4s}
+      .gx-ss .ss-st.on{opacity:1;border-left-color:#9c4c97}
+      .gx-ss .ss-st:first-child{min-height:52vh;justify-content:flex-start;padding-top:8px}
+      .gx-ss .ss-n{font-size:14px;font-weight:600;color:#9c4c97}
+      .gx-ss .ss-st h3{margin:8px 0 0;font-size:clamp(24px,2.4vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.15;color:#14122e}
+      .gx-ss .ss-st p{margin:12px 0 0;font-size:16.5px;line-height:1.65;color:#5d5b70}
+      .gx-ss .ss-st .ss-shot{display:none}
+      .gx-ss .ss-mdots,.gx-ss .ss-hint{display:none}
+      @media (max-width:900px){
+        .gx-ss .ss-g{grid-template-columns:minmax(0,1fr);margin-top:28px}
+        .gx-ss .ss-stick{display:none}
+        /* phones and tablets: the four benefits become cards you swipe sideways, each with its screen on top */
+        .gx-ss .ss-steps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(20px,4vw,48px);
+          margin-inline:calc(-1 * clamp(20px,4vw,48px));padding:4px clamp(20px,4vw,48px) 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+        .gx-ss .ss-steps::-webkit-scrollbar{display:none}
+        .gx-ss .ss-st,.gx-ss .ss-st:first-child{flex:0 0 min(86%,420px);min-height:0;scroll-snap-align:start;opacity:1;border:1px solid #e7e4ee;border-radius:20px;background:#fff;padding:0 20px 22px;justify-content:flex-start;overflow:hidden}
+        .gx-ss .ss-st.on{border-color:#e7e4ee}
+        .gx-ss .ss-st .ss-shot{display:block;order:-1;margin:0 -20px 18px;aspect-ratio:4/3;overflow:hidden;background:#f4f4f8;border-bottom:1px solid #e7e4ee}
+        .gx-ss .ss-st .ss-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--op,0 0)}
+        .gx-ss .ss-st h3{font-size:21px;margin-top:6px}
+        .gx-ss .ss-st p{font-size:15px;line-height:1.6;margin-top:8px}
+        .gx-ss .ss-mdots{display:flex;align-items:center;gap:8px;margin-top:14px}
+        .gx-ss .ss-mdots i{width:8px;height:8px;border-radius:999px;background:rgb(20 18 46/.18);transition:width .35s cubic-bezier(.16,1,.3,1),background-color .3s}
+        .gx-ss .ss-mdots i.on{width:26px;background:#9c4c97}
+        .gx-ss .ss-hint{display:block;margin-left:auto;font-size:13px;font-weight:500;color:#8a879a}
+      }
+      @media (prefers-reduced-motion:reduce){.gx-ss .ss-scr img,.gx-ss .ss-st,.gx-ss .ss-dots i::after{transition:none}}
+    </style>
+    <div class="ss-w">
+      <h2 id="feat-h">The First Check-In Assistant Tool for Pet Grooming</h2>
+      <p class="ss-lead">We’re proud to introduce the world’s first Check-In Assistant application designed specifically for the pet industry. Our flagship product, Groom-X, empowers pet professionals by improving communication with pet owners through realistic images of grooming styles, helping clients visualize outcomes, set clear expectations, and enhance satisfaction.</p>
+      <div class="ss-g">
+        <div class="ss-stick">
+          <div class="ss-win"><div class="ss-bar" aria-hidden="true"><i></i><i></i><i></i><span>Groom-X</span></div><div class="ss-scr">
+            <img src="img/gx/gx-scr-style-preview.webp" width="1200" height="760" alt="The Groom-X style preview screen, with the generated image and the grooming instructions" loading="lazy" class="on">
+            <img src="img/gx/gx-scr-past-sessions.webp" width="1200" height="760" alt="The Groom-X Past Session History list, with a Duplicate button on each session" loading="lazy">
+            <img src="img/gx/gx-scr-tools.webp" width="1200" height="760" alt="The Groom-X Tools Management list, with each tool’s remaining limit and status" loading="lazy">
+            <img src="img/gx/gx-scr-dashboard-chart.webp" width="1200" height="760" alt="The Groom-X dashboard chart of repeating customers against first-time customers" loading="lazy">
+          </div></div>
+          <div class="ss-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
         </div>
-        <div class="ba-frame">
-          <div class="ba-screen">
-          <div class="ba-slide" aria-hidden="true"><img class="ba-photo" src="img/golden-groomed-1200.webp" srcset="img/golden-groomed-640.webp 640w, img/golden-groomed-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 800px" width="1200" height="1204" alt="" style="object-position:50% 22%" loading="lazy">
-        <div class="ba-over">
-        <div class="ba-card"><div class="ba-row"><span class="ba-ico ba-ico--teal"><svg viewBox="0 0 16 16"><circle cx="5" cy="5" r="1.4"/><circle cx="11" cy="5" r="1.4"/><circle cx="3" cy="8.6" r="1.2"/><circle cx="13" cy="8.6" r="1.2"/><path d="M8 8.5c-2.2 0-3.6 2.4-3.1 3.8.4 1 1.6.9 3.1.9s2.7.1 3.1-.9c.5-1.4-.9-3.8-3.1-3.8Z"/></svg></span><span><small>Breed</small><br><b>Analyzed</b></span></div></div>
-        <div class="ba-card"><div class="ba-row"><span class="ba-ico ba-ico--teal"><svg viewBox="0 0 16 16"><path d="M8 2.5v3M8 10.5v3M2.5 8h3M10.5 8h3M4.2 4.2l2 2M9.8 9.8l2 2M11.8 4.2l-2 2M6.2 9.8l-2 2"/></svg></span><span><small>Coat type</small><br><b>Analyzed</b></span></div></div>
-        <div class="ba-card"><div class="ba-row"><span class="ba-ico"><svg viewBox="0 0 16 16"><path d="M4 2.5h6l2.5 2.5v8.5H4Z"/><path d="M6.5 8h4M6.5 10.5h3"/></svg></span><span><small>Groomers’ instructions</small><br><b>Followed</b></span></div></div>
-        </div></div>
-          <div class="ba-slide" aria-hidden="true"><img class="ba-photo" src="img/poodle-groomer-900.webp" srcset="img/poodle-groomer-640.webp 640w, img/poodle-groomer-900.webp 900w" sizes="(max-width: 900px) 92vw, 800px" width="900" height="900" alt="" style="object-position:40% 30%" loading="lazy">
-        <div class="ba-over">
-        <div class="ba-card"><small>Previous session</small><b>The style they loved</b></div>
-        <div class="ba-card"><div class="ba-row"><span class="ba-ico"><svg viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M3.5 10.5h-.2A1.3 1.3 0 0 1 2 9.2V3.3C2 2.6 2.6 2 3.3 2h5.9c.7 0 1.3.6 1.3 1.3v.2"/></svg></span><b>Session duplicated</b></div></div>
-        <div class="ba-card"><div class="ba-row"><span class="ba-ico ba-ico--green"><svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg></span><span><small>Before check-in</small><br><b>Skin and coat assessment</b></span></div></div>
-        </div></div>
-          <div class="ba-slide" aria-hidden="true"><img class="ba-photo" src="img/afghan-dryer-960.webp" srcset="img/afghan-dryer-640.webp 640w, img/afghan-dryer-960.webp 960w" sizes="(max-width: 900px) 92vw, 800px" width="960" height="640" alt="" style="object-position:30% 40%" loading="lazy">
-        <div class="ba-over">
-        <div class="ba-card"><div class="ba-row"><span class="ba-ico ba-ico--teal"><svg viewBox="0 0 16 16"><path d="M10.5 2.5a3 3 0 0 0-2.8 4L2.5 11.7l1.8 1.8 5.2-5.2a3 3 0 0 0 4-2.8l-1.8 1.8-1.6-.4-.4-1.6Z"/></svg></span><b>Tools used this session</b></div></div>
-        <div class="ba-card"><small>Maintain</small><div class="ba-meter"><i style="--w:72%"></i></div></div>
-        <div class="ba-card"><small>Replace</small><div class="ba-meter"><i style="--w:38%"></i></div></div>
-        </div></div>
-          <div class="ba-slide" aria-hidden="true"><img class="ba-photo" src="img/cat-bath-1024.webp" srcset="img/cat-bath-640.webp 640w, img/cat-bath-1024.webp 1024w" sizes="(max-width: 900px) 92vw, 800px" width="1024" height="1024" alt="" style="object-position:40% 40%" loading="lazy">
-        <div class="ba-over">
-        <div class="ba-card"><div class="ba-row"><span class="ba-ico"><svg viewBox="0 0 16 16"><path d="M2.5 13.5h11M4.5 11V8M8 11V4.5M11.5 11V6.5"/></svg></span><b>Business trends</b></div><div class="ba-bars" aria-hidden="true"><i style="--h:38%"></i><i style="--h:46%"></i><i style="--h:44%"></i><i style="--h:58%"></i><i style="--h:52%"></i><i style="--h:70%"></i><i style="--h:64%"></i><i style="--h:86%"></i></div></div>
-        <div class="ba-card"><div class="ba-row"><span class="ba-ico ba-ico--green"><svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg></span><b>Year-over-year comparisons</b></div></div>
-        </div></div>
-          </div>
-          <span class="ba-chip" aria-hidden="true"><b>Style simulation</b><b>Duplicate sessions</b><b>Equipment monitoring</b><b>Business snapshot</b></span>
-        </div>
+        <ol class="ss-steps">
+          <li class="ss-st on"><span class="ss-n">01</span><h3>Precision Grooming Style Simulation</h3><p>Groom-X uses an advanced software technology to show how a pet will look after grooming by analyzing its breed, coat type and following groomers’ instructions. This helps choose the best style with accuracy and avoid disappointing surprises.</p></li>
+          <li class="ss-st"><span class="ss-n">02</span><h3>Duplicate Grooming Sessions</h3><p>Groom-X makes it easy to duplicate sessions when your recurring customers love the style they got previously. This makes the check-in process easier after a thorough pet assessment of skin and coat.</p></li>
+          <li class="ss-st"><span class="ss-n">03</span><h3>Equipment Monitoring</h3><p>Groom-X tracks the tools used for each grooming session and predicts when they need to be maintained or replaced to avoid pet injuries and unexpected breakdowns.</p></li>
+          <li class="ss-st"><span class="ss-n">04</span><h3>A Snapshot of your business</h3><p>Groom-X allows business owners and managers to have a quick overview of their business trends in a easy to read dashboard, providing insights and year-over-year comparisons.</p></li>
+        </ol>
       </div>
     </div>
+    <script>
+    (() => {
+      const sec = document.getElementById('features'); if (!sec || !sec.classList.contains('gx-ss')) return;
+      const sts = [...sec.querySelectorAll('.ss-st')], imgs = [...sec.querySelectorAll('.ss-scr img')], dots = [...sec.querySelectorAll('.ss-dots i')];
+      // phones: each benefit carries its own screen under its text
+      const OP = ['0 12%', '0 0', '0 0', '50% 0'];
+      sts.forEach((st, i) => { const d = document.createElement('div'); d.className = 'ss-shot'; d.style.setProperty('--op', OP[i]); d.innerHTML = '<img src="' + imgs[i].getAttribute('src') + '" alt="" loading="lazy" width="1200" height="760">'; st.appendChild(d); });
+      const list = sec.querySelector('.ss-steps'), md = document.createElement('div'); md.className = 'ss-mdots'; md.setAttribute('aria-hidden', 'true');
+      md.innerHTML = sts.map((_, i) => '<i' + (i ? '' : ' class="on"') + '></i>').join('') + '<span class="ss-hint">1 / ' + sts.length + '</span>'; list.after(md);
+      const mdi = [...md.querySelectorAll('i')], hint = md.querySelector('.ss-hint'); let mraf = 0;
+      list.addEventListener('scroll', () => { if (mraf) return; mraf = requestAnimationFrame(() => { mraf = 0; const l = list.getBoundingClientRect().left; let k = 0, d = 1e9;
+        sts.forEach((s, i) => { const x = Math.abs(s.getBoundingClientRect().left - l - parseFloat(getComputedStyle(list).scrollPaddingLeft || 0)); if (x < d) { d = x; k = i; } });
+        mdi.forEach((m, i) => m.classList.toggle('on', i === k)); hint.textContent = (k + 1) + ' / ' + sts.length; }); }, { passive: true });
+      let on = 0, raf = 0;
+      const set = k => { if (k === on) return; on = k; sts.forEach((s, i) => s.classList.toggle('on', i === k)); imgs.forEach((m, i) => m.classList.toggle('on', i === k)); dots.forEach((d, i) => d.classList.toggle('on', i <= k)); };
+      const tick = () => { raf = 0; let k = 0; sts.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .5) k = i; }); set(k); };
+      addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true }); tick();
+    })();
+    </script>
   </section>
 
 
