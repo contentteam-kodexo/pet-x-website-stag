@@ -930,7 +930,7 @@ header.nav.nav--float{position:fixed;inset:16px 0 auto 0;height:auto;background:
     let light = null;
     for (const x of [r.left + 40, r.left + r.width / 2, r.right - 40]) {
       const els = document.elementsFromPoint(x, y).filter(e => !h.contains(e));
-      for (const e of els) { if (/^(IMG|VIDEO|CANVAS|PICTURE|svg)$/i.test(e.tagName)) { light = light ?? false; break; }
+      for (const e of els) { if (/^(IMG|VIDEO|CANVAS|PICTURE|svg)$/i.test(e.tagName)) { const t = e.closest('[data-tone]'); light = t ? (light ?? 0) + (t.dataset.tone === 'light' ? 1 : 0) : (light ?? false); break; }
         let n = e, v = null; while (n && n !== document.documentElement) { const cs = getComputedStyle(n); v = lum(cs.backgroundColor); if (v === null && cs.backgroundImage !== 'none') { const cols = cs.backgroundImage.match(/rgba?\([^)]*\)/g) || []; const ls = cols.map(lum).filter(x => x !== null); v = ls.length ? ls.reduce((a, b) => a + b, 0) / ls.length : .2; } if (v !== null) break; n = n.parentElement; }
         if (v === null) v = lum(getComputedStyle(document.body).backgroundColor) ?? 1;
         light = (light ?? 0) + (v > .6 ? 1 : 0); break; }
@@ -1032,9 +1032,32 @@ header.nav.nav--float{position:fixed;inset:16px 0 auto 0;height:auto;background:
 </header>
 
 <main id="top">
-  <!-- HERO: dark, centred headline over the Groom-X product tour (57 s, every app screen) in a brand panel that tilts
+  <!-- HERO: light, centred headline over the Groom-X product tour (57 s, every app screen) in a brand panel that tilts
        flat as it scrolls up; plays muted while on screen, with sound, pause and a full-screen "Watch with sound" -->
   <div class="gxh">
+<style id="hx-light">
+/* hero, light: soft lavender paper above, white below. The white starts partway down the film, so the film sits
+   across the edge and reads as part of the page; the Check-in section below is white too. */
+.gxh .hx-hero{--bg:#f4f1f8;--on:#14122e;--on-2:#4a4858;--on-3:#6b6880;--line:rgb(20 18 46/.08);--line-2:rgb(20 18 46/.16);
+  color:var(--on);background:linear-gradient(180deg,#efeaf6 0%,#f6f3f9 38%,#f8f6f3 100%)}
+.gxh .hx-hero .hx-h1{color:var(--on)}
+.gxh .hx-hero h1 .hx-gt{color:#9c4c97}
+.gxh .hx-hero .hx-badge{background:rgb(255 255 255/.7)}
+.gxh .hx-hero .hx-badge:hover{background:#fff}
+.gxh .hx-hero .hx-badge__new{background:#14122e;color:#fff}
+.gxh .hx-hero .hx-badge__go{background:rgb(20 18 46/.06)}
+.gxh .hx-hero .hx-guides::before,.gxh .hx-hero .hx-guides::after{background:rgb(20 18 46/.07)}
+.gxh .hx-hero .hx-hr i::before,.gxh .hx-hero .hx-hr i::after{background:rgb(20 18 46/.28)}
+.gxh .hx-hero .hx-stage{isolation:isolate}
+.gxh .hx-hero .hx-stage::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;transform:translateX(-50%);top:52%;bottom:-400px;background:#fff;border-top:1px solid rgb(20 18 46/.07)}
+.gxh .hx-hero .hx-panel--film{padding:10px;border-radius:28px;background:#fff;box-shadow:0 0 0 1px rgb(20 18 46/.09)}
+.gxh .hx-hero .hx-panel--film::before{content:none}
+.gxh .hx-hero .hx-screen{border-radius:19px;background:#f5f6fa;box-shadow:0 0 0 1px rgb(20 18 46/.07)}
+.gxh .hx-hero .hx-vprog{background:rgb(20 18 46/.08)}
+.gxh .hx-hero .hx-vprog i{background:linear-gradient(90deg,#444798,#9c4c97)}
+#hero.hx-hero{padding-bottom:clamp(40px,5vw,72px)}
+@media (max-width:700px){.gxh .hx-hero .hx-panel--film{padding:6px;border-radius:20px}.gxh .hx-hero .hx-screen{border-radius:15px}}
+</style>
 <section class="hx-hero" id="hero" aria-labelledby="h1">
   <div class="hx-guides" aria-hidden="true"></div>
   
@@ -1059,7 +1082,7 @@ header.nav.nav--float{position:fixed;inset:16px 0 auto 0;height:auto;background:
   <div class="hx-wrap hx-stage" data-in style="--d:4">
     <div class="hx-tilt" id="tilt">
      <div class="hx-panel hx-panel--film">
-      <div class="hx-screen">
+      <div class="hx-screen" data-tone="light">
         <video id="hv" muted loop playsinline preload="metadata" poster="../video/groomx-tour-poster-1280.jpg" aria-label="Groom-X product tour, the complete app: sign-up, dashboard, clients and pets, adding a session in two steps, the style image and its approval, starting sessions, post-session notes, equipment alerts, staff and the subscription plan">
           <source src="../video/groomx-tour-1080.mp4" type="video/mp4" media="(min-width: 1000px)">
           <source src="../video/groomx-tour-720.mp4" type="video/mp4">
