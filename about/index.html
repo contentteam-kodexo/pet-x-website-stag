@@ -1134,6 +1134,57 @@ header.nav.nav--float{position:fixed;inset:16px 0 auto 0;height:auto;background:
   addEventListener('scroll', go, { passive: true }); addEventListener('resize', go); addEventListener('load', go); document.addEventListener('DOMContentLoaded', go);
 })();
 </script>
+<style id="btn-system">
+/* SITE BUTTONS (chosen 24 Dec 2026): one primary and one secondary, used on every page.
+   Primary = "Interactive hover" (after Magic UI's Interactive Hover Button): a white pill with a small brand-gradient dot;
+   on hover the dot grows to fill the pill, the label slides away and comes back in white with an arrow.
+   Secondary = "Underline draw": no box, the words with a short underline that draws out to full width on hover, and an arrow.
+   The script below gives each button the inner parts; these rules win over each page's older button styles. */
+.xb-p{position:relative !important;isolation:isolate;overflow:hidden !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:10px;
+  height:50px !important;min-height:0 !important;padding:0 30px 0 46px !important;border:0 !important;border-radius:999px !important;
+  background:#fff !important;color:#14122e !important;box-shadow:inset 0 0 0 1.5px rgb(20 18 46/.14) !important;
+  font-family:Poppins,system-ui,sans-serif !important;font-size:15.5px !important;font-weight:500 !important;letter-spacing:0 !important;line-height:1 !important;text-transform:none !important;
+  text-decoration:none !important;white-space:nowrap;cursor:pointer;transition:box-shadow .3s,transform .2s !important;filter:none !important}
+.xb-p::before,.xb-p::after{content:none !important;display:none !important}
+.xb-p .xb-dot{position:absolute;left:22px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:linear-gradient(90deg,#444798,#9c4c97);z-index:-1;transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.xb-p .xb-t{display:inline-block;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .3s}
+.xb-p .xb-t2{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;transform:translateX(30px);opacity:0;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .3s}
+.xb-p .xb-t2 svg,.xb-s .xb-ar{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.xb-p:hover .xb-dot,.xb-p:focus-visible .xb-dot{transform:scale(46)}
+.xb-p:hover .xb-t,.xb-p:focus-visible .xb-t{transform:translateX(40px);opacity:0}
+.xb-p:hover .xb-t2,.xb-p:focus-visible .xb-t2{transform:none;opacity:1}
+.xb-p:hover{box-shadow:none !important}
+.xb-p:active{transform:scale(.97)}
+.xb-p:focus-visible,.xb-s:focus-visible{outline:2px solid #1e97b7 !important;outline-offset:3px !important}
+.xb-s{position:relative !important;display:inline-flex !important;align-items:center !important;justify-content:center;gap:10px;height:auto !important;min-height:0 !important;padding:8px 0 !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;
+  background:none !important;color:inherit !important;
+  font-family:Poppins,system-ui,sans-serif !important;font-size:15.5px !important;font-weight:600 !important;letter-spacing:0 !important;line-height:1.2 !important;text-transform:none !important;
+  text-decoration:none !important;white-space:nowrap;cursor:pointer;filter:none !important}
+.xb-s::before,.xb-s::after{content:none !important;display:none !important}
+.xb-s .xb-u{padding-bottom:6px;background:linear-gradient(currentColor,currentColor) left bottom/30% 2px no-repeat;transition:background-size .45s cubic-bezier(.16,1,.3,1)}
+.xb-s .xb-ar{transition:transform .35s cubic-bezier(.16,1,.3,1);margin-bottom:6px}
+.xb-s:hover .xb-u,.xb-s:focus-visible .xb-u{background-size:100% 2px}
+.xb-s:hover .xb-ar{transform:translateX(3px)}
+@media (max-width:1023px){.nav:not(.is-open) .nav__actions .xb-p{height:44px !important;padding:0 18px 0 36px !important;font-size:14.5px !important}.nav:not(.is-open) .nav__actions .xb-p .xb-dot{left:17px;width:8px;height:8px;margin-top:-4px}.nav.is-open .nav__actions .xb-p{width:100%}}
+@media (prefers-reduced-motion:reduce){.xb-p *,.xb-s,.xb-s *{transition:none !important}}
+</style>
+<script id="btn-system-js">
+(() => {
+  const P = '.btn--primary, .pg-btn--primary, .hx-btn--p, .bx-btn, .sx-btn.solid, .wx-btn, .cta.js-cta, .btn-a.b1, .send, .btn-g';
+  const S = '.gx-btn-light, .btn-a.b2, .hx-btn--g, .pg-btn:not(.pg-btn--primary), .btn--secondary';
+  const AR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const label = el => (el.getAttribute('data-xb-label') || el.textContent).replace(/\s+/g, ' ').trim();
+  const run = () => {
+    document.querySelectorAll(P).forEach(el => { if (el.classList.contains('xb-p') || el.closest('.nav__menu')) return;
+      const t = label(el); if (!t) return; el.setAttribute('data-xb-label', t);
+      el.classList.add('xb-p'); el.innerHTML = '<span class="xb-dot" aria-hidden="true"></span><span class="xb-t">' + t + '</span><span class="xb-t2" aria-hidden="true">' + t + ' ' + AR + '</span>'; });
+    document.querySelectorAll(S).forEach(el => { if (el.classList.contains('xb-s') || el.classList.contains('xb-p')) return;
+      const t = label(el); if (!t) return; el.setAttribute('data-xb-label', t);
+      el.classList.add('xb-s'); el.innerHTML = '<span class="xb-u">' + t + '</span>' + AR.replace('<svg ', '<svg class="xb-ar" '); });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+</script>
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="../" aria-label="Pet-X Solutions home"><img src="../img/logo-petx-162.webp" alt="Pet-X Solutions" width="81" height="36"></a>
